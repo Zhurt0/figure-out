@@ -1,0 +1,44 @@
+[
+ {
+  "title": "Stata's default",
+  "why": "Everything is there, and nothing says what matters: a coloured frame, a legend with variable names, an axis called t.",
+  "title_zh": "Stata 默认图",
+  "why_zh": "信息都在，但看不出重点：带底色的边框、写着变量名的图例、一条叫 t 的坐标轴。"
+ },
+ {
+  "title": "Take away the decoration",
+  "why": "White background, no legend, no box. What is left is data.",
+  "title_zh": "去掉装饰",
+  "why_zh": "白色背景，不要图例和外框，剩下的都是数据。"
+ },
+ {
+  "title": "Draw the comparison",
+  "why": "A dashed line at zero and one at the event: the reader now sees no effect before, and an effect after.",
+  "title_zh": "画出比较的基准",
+  "why_zh": "在零和事件发生处各加一条虚线，读者立刻看到：事件前没有效应，事件后有。"
+ },
+ {
+  "title": "One ink, clear marks",
+  "why": "Colour carried no information, so it goes. Hollow circles lie over the intervals and are easy to find.",
+  "title_zh": "一种墨色，清楚的标记",
+  "why_zh": "颜色没有传达信息，所以去掉。空心圆压在区间上，一眼就能找到。"
+ },
+ {
+  "title": "Name every period",
+  "why": "One label per period, with a sign, and the pooled early years marked “<-6”. Numbers on the y-axis stand upright.",
+  "title_zh": "标出每一期",
+  "why_zh": "每期一个标签，带正负号，合并的早期年份标为“<-6”。纵轴数字改为横排。"
+ },
+ {
+  "title": "Say what is measured",
+  "why": "Both axes get words and a unit. The figure can now be read without the text.",
+  "title_zh": "写明量的是什么",
+  "why_zh": "两条轴都写上文字和单位，不看正文也能读懂这张图。"
+ },
+ {
+  "title": "Give the one number",
+  "why": "The average effect goes into the empty corner, the source under the figure. This is design 2026-01.",
+  "title_zh": "给出最重要的数字",
+  "why_zh": "平均效应写在空白的角落，来源写在图下。这就是 2026-01 的设计。"
+ }
+]

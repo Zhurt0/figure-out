@@ -1,5 +1,5 @@
 """Builds the site: index.html, figures.json, the skill and its zip, from content/ (charts.json, types.json, notes/, SKILL.src.md) and do/, png/.   python3 build.py"""
-import html, io, json, re, zipfile
+import difflib, html, io, json, re, zipfile
 from pathlib import Path
 R = Path(__file__).resolve().parent; C = R / "content"; e = html.escape
 SITE = json.loads((C / "site.json").read_text())
@@ -49,8 +49,23 @@ def card(f, zh):
 <ul>{"".join(f"<li>{e(w)}</li>" for w in n["why"])}</ul>
 <p class="chg"><b>{s("Change first:")}</b> {e(n["change"])}</p>{differs}
 <p class="cite"><b>{s("Design after")} {e(f["figure"])}{s(" of")}</b> {cite}<br>{link(f["aea_page"], s("Original chart at the AEA"))}{pack}</p></div>
-<details class="code"><summary>{s("Stata code")}</summary><div class="bar"><button type="button" class="copy">{s("Copy")}</button><a href="{root}{f["do_file"]}" download>{s("Download")} {f["id"]}.do</a></div><pre><code>{e((R / f["do_file"]).read_text())}</code></pre></details>
+<details class="code" data-box><summary>{s("Stata code")}</summary><div class="bar"><button type="button" class="copy">{s("Copy")}</button><a href="{root}{f["do_file"]}" download>{s("Download")} {f["id"]}.do</a></div><pre><code>{e((R / f["do_file"]).read_text())}</code></pre></details>
 </article>'''
+
+
+def steps(zh):
+    """The seven steps from Stata's default to a finished figure: what is shown is the code of steps/<k>.do that drew steps/<k>.png."""
+    root, z = ("../", "_zh") if zh else ("", ""); L = json.loads((C / "steps.json").read_text()); pics = says = nav = ""; old = []
+    c, s_ = next(f for f in F if f["id"] == "2026-01"), (lambda x: ZH["cards"][x]) if zh else (lambda x: x)      # the design that the steps end in
+    for k, s in enumerate(L, 1):
+        new = (R / "steps" / f"{k}.do").read_text().split("* THE FIGURE\n")[1].split("graph export")[0].strip().split("\n")
+        flat = lambda code: [re.sub(r",?\s*///$", "", x).strip() for x in code]      # a line that only got another line after it has not changed
+        same = {i for b in difflib.SequenceMatcher(None, flat(old), flat(new), False).get_matching_blocks() for i in range(b.b, b.b + b.size)}
+        code = "".join(f"<span{'' if k == 1 or i in same else ' class="new"'}>{e(x)}</span>" for i, x in enumerate(new)); old = new; on = ' class="on"' if k == 1 else ""
+        pics += f'<img{on} src="{root}steps/{k}.png" width="1300" height="945" alt="{e(s["title" + z])}">'
+        says += f'<div{on}><h3>{k}. {e(s["title" + z])}</h3><p>{e(s["why" + z])}</p><pre><code>{code}</code></pre></div>'
+        nav += f'<button type="button" data-k aria-label="{k}. {e(s["title" + z])}"{' aria-current="step"' if k == 1 else ""}>{k}</button>'
+    return f'<div class="nav"><button type="button" class="play">{{{{PLAY}}}}</button>{nav}</div>\n<div class="stage"><div class="pics">{pics}</div><div class="says">{says}</div></div>\n<p class="cite"><b>{s_("Design after")} <a href="#f{c["id"]}">{e(c["figure"])}</a>{s_(" of")}</b> {e(c["citation"])} {link(c["doi"], e(c["doi"].replace("https://doi.org/", "doi:")))}</p>'
 
 
 def write(zh):
@@ -62,7 +77,7 @@ def write(zh):
     s = (lambda x: ZH["cards"][x]) if zh else (lambda x: x)
     for k, v in {"NAME": e(SITE["name"]), "TAGLINE": e(SITE["tagline_zh" if zh else "tagline"]), "TITLE": e(SITE["tagline_zh" if zh else "tagline"].rstrip(".。")), "SELF": SITE["url"] + ("zh/" if zh else ""), "URL": SITE["url"], "ROOT": "../" if zh else "", "LANG": "zh-CN" if zh else "en",
                  "OTHER": "../" if zh else "zh/", "OTHERLANG": "en" if zh else "zh-CN", "OTHERNAME": "English" if zh else "中文", "N": str(len(F)), "YEARS": yrs.replace(" to ", " 至 ") if zh else yrs, "CHIPS": opts,
-                 "ONE": s(" figure"), "MANY": s(" figures"), "COPY": s("Copy"), "COPIED": s("Copied"), "PRESS": s("Press Ctrl+C"),
+                 "ONE": s(" figure"), "MANY": s(" figures"), "COPY": s("Copy"), "COPIED": s("Copied"), "PRESS": s("Press Ctrl+C"), "STEPS": steps(zh), "PLAY": s("Play"), "PAUSE": s("Pause"),
                  "YOPTS": "".join(f"<option>{y}</option>" for y in sorted({f["list_year"] for f in F}, reverse=True)), "ZIP_KB": f"{len(buf.getvalue()) / 1000:.0f}"}.items():
         out = out.replace("{{" + k + "}}", v)
     assert not re.search(r"\{\{(?!CARDS)[A-Z]", out); out = out.replace("{{CARDS}}", "\n".join(card(f, zh) for f in F))

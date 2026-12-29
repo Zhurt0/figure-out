@@ -25,13 +25,27 @@ h1 { font: 700 clamp(2.1rem, 6vw, 3.3rem)/1.1 var(--serif); margin: 6px 0 12px; 
 :lang(zh) .tag, :lang(zh) em { font-style: normal; }
 .note { font-size: .92rem; color: var(--soft); max-width: 54em; margin-top: 12px; }
 .skill { background: var(--pale); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); padding: 34px 0; }
-.skill .w { display: grid; grid-template-columns: 1fr 1fr; gap: 14px 48px; }
+.skill .w { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); gap: 20px 48px; }
 h2 { font: 700 1.6rem/1.25 var(--serif); margin-bottom: 10px; }
-.skill h2, .skill .get { grid-column: 1; }
 .skill p + p { margin-top: 10px; }
-.skill ol { grid-column: 2; grid-row: 1 / span 3; padding-left: 1.2em; }
-.skill li { margin-bottom: 9px; }
 .get { display: flex; flex-wrap: wrap; gap: 10px 18px; align-items: center; }
+.skill p.get { margin-top: 18px; }
+.lab { font-weight: 600; font-size: .92rem; } .hint { font-size: .86rem; color: var(--soft); } .hint + .lab { margin-top: 18px !important; }
+.cmd { display: flex; align-items: flex-start; gap: 12px; margin: 7px 0; padding: 12px; background: #fff; border: 1px solid var(--line); border-radius: 6px; }
+.cmd code { flex: 1; min-width: 0; overflow-wrap: anywhere; line-height: 1.5; }
+.steps { padding-top: 36px; padding-bottom: 36px; }
+.nav { display: flex; flex-wrap: wrap; gap: 8px; margin: 16px 0; }
+.nav button { font: inherit; font-size: .9rem; min-width: 38px; min-height: 38px; padding: 4px 12px; border: 1px solid #aeb6c2; border-radius: 6px; background: #fff; color: inherit; cursor: pointer; }
+.nav button[aria-current="step"] { background: var(--acc); border-color: var(--acc); color: #fff; }
+.nav .play { border-color: var(--acc); color: var(--acc); font-weight: 600; min-width: 6.5em; }
+.stage { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 0 36px; align-items: start; }
+.pics, .says { display: grid; min-width: 0; }
+.pics > *, .says > * { grid-area: 1 / 1; opacity: 0; visibility: hidden; transition: opacity .5s, visibility .5s; min-width: 0; }
+.pics > .on, .says > .on { opacity: 1; visibility: visible; }
+.pics img { width: 100%; height: auto; display: block; border: 1px solid var(--line); }
+.says pre { max-height: none; margin-top: 12px; padding: 10px 0; font-size: 11.5px; line-height: 1.45; } .says pre span { display: block; padding: 0 12px; width: max-content; min-width: 100%; }
+.says .new { background: #d5ecef; box-shadow: inset 3px 0 var(--acc); }
+@media (prefers-reduced-motion: reduce) { .pics > *, .says > * { transition: none; } html { scroll-behavior: auto; } }
 .btn { display: inline-block; background: var(--acc); color: #fff; text-decoration: none; font-weight: 600; padding: 11px 20px; border-radius: 6px; }
 .btn:hover { background: #084854; }
 code { font: .88em var(--mono); }
@@ -59,7 +73,7 @@ summary { cursor: pointer; font-weight: 600; color: var(--acc); width: max-conte
 pre { background: var(--pale); border: 1px solid var(--line); border-radius: 6px; padding: 16px; overflow: auto; max-height: 560px; font-size: 13px; line-height: 1.5; } pre code { font-size: inherit; }
 .none { padding: 50px 0; color: var(--soft); }
 footer { padding: 36px 0 60px; font-size: .9rem; color: var(--soft); } footer p { max-width: 62em; margin-bottom: 8px; }
-@media (max-width: 800px) { .skill .w, .fig { grid-template-columns: minmax(0, 1fr); } .skill ol { grid-column: 1; grid-row: auto; } .txt { margin-top: 14px; } .w { padding: 0 16px; } .chips { flex-wrap: nowrap; overflow-x: auto; padding-bottom: 8px; } .chip { flex: none; } }
+@media (max-width: 800px) { .skill .w, .fig { grid-template-columns: minmax(0, 1fr); } .stage { grid-template-columns: minmax(0, 1fr); gap: 16px 0; } .txt { margin-top: 14px; } .w { padding: 0 16px; } .chips { flex-wrap: nowrap; overflow-x: auto; padding-bottom: 8px; } .chip { flex: none; } }
 </style>
 </head>
 <body>
@@ -71,13 +85,21 @@ footer { padding: 36px 0 60px; font-size: .9rem; color: var(--soft); } footer p 
 <p class="note">The pictures here are redrawn from made-up data, so they show the form and no finding. This site is not affiliated with the AEA. If your figure follows one of these charts, cite its paper.</p>
 </div></header>
 <section class="skill" id="skill"><div class="w">
-<h2>Give it to your AI agent</h2>
-<div><p>The AEA featured graph skill holds all {{N}} programs, and tells the agent how to choose a design for your question, put in your data and check the picture.</p></div>
-<p class="get"><a class="btn" href="{{ROOT}}aea-featured-graph.zip" download>Download the skill</a> <span>{{ZIP_KB}} KB · <a href="{{ROOT}}SKILL.md">read it first</a></span></p>
-<ol><li>Unzip into your agent's skills folder. For Claude Code: <code>~/.claude/skills/</code></li>
-<li>Ask, for example: <em>“Draw my event study in the design of figure 2026-01”</em>, or <em>“Which AEA featured graph fits these estimates?”</em></li>
-<li>The agent hands you a do-file. You run it on your own data.</li></ol>
+<div><h2>Give it to your AI agent</h2>
+<p>The AEA featured graph skill holds all {{N}} programs, and tells the agent how to choose a design for your question, put in your data and check the picture.</p>
+<p>Then ask, for example: <em>“Draw my event study in the design of figure 2026-01”</em>, or <em>“Which AEA featured graph fits these estimates?”</em></p>
+<p class="get"><a class="btn" href="{{ROOT}}aea-featured-graph.zip" download>Download the skill</a> <span>{{ZIP_KB}} KB · <a href="{{ROOT}}SKILL.md">read it first</a></span></p></div>
+<div><p class="lab">Install it: paste into a terminal</p>
+<div class="cmd" data-box><code>git clone --depth 1 https://github.com/Zhurt0/figure-out ~/.claude/skills/aea-featured-graph</code><button type="button" class="copy">{{COPY}}</button></div>
+<p class="hint">This is the folder of Claude Code. For another agent, change the folder.</p>
+<p class="lab">Or without installing: paste into any agent that can read web pages</p>
+<div class="cmd" data-box><code>Read {{URL}}SKILL.md and follow it. Improve my figure to the level of a top economics journal. My do-file and data are here: </code><button type="button" class="copy">{{COPY}}</button></div></div>
 </div></section>
+<section class="steps w" id="steps" aria-label="From basic Stata to a journal figure">
+<h2>From basic Stata to a journal figure</h2>
+<p>The same made-up estimates, seven times. Each step changes one thing; the lines that change are marked.</p>
+{{STEPS}}
+</section>
 <div class="tools"><div class="w"><input id="q" type="search" placeholder="Search a design, an author, a topic" aria-label="Search the figures" autocomplete="off"><select id="y" aria-label="Year of the list"><option value="">All years</option>{{YOPTS}}</select><span class="count" id="n" aria-live="polite">{{N}}{{MANY}}</span></div></div>
 <main class="w">
 <div class="chips" role="group" aria-label="Kind of figure"><button type="button" class="chip" data-t="" aria-pressed="true">All <i>{{N}}</i></button>{{CHIPS}}</div>
@@ -103,9 +125,17 @@ footer { padding: 36px 0 60px; font-size: .9rem; color: var(--soft); } footer p 
   chips.forEach(function (c) { if (c.dataset.t && location.hash === '#' + c.dataset.t) { c.click(); document.querySelector('main').scrollIntoView(); } });   // old links to a type of chart
   document.addEventListener('click', function (ev) {
     if (!ev.target.classList.contains('copy')) return;
-    var b = ev.target, code = b.closest('.code').querySelector('code').textContent;
-    navigator.clipboard.writeText(code).then(function () { b.textContent = '{{COPIED}}'; }, function () { b.textContent = '{{PRESS}}'; var r = document.createRange(); r.selectNodeContents(b.closest('.code').querySelector('code')); getSelection().removeAllRanges(); getSelection().addRange(r); }).then(function () { setTimeout(function () { b.textContent = '{{COPY}}'; }, 1800); });
+    var b = ev.target, box = b.closest('[data-box]').querySelector('code'), code = box.textContent;
+    navigator.clipboard.writeText(code).then(function () { b.textContent = '{{COPIED}}'; }, function () { b.textContent = '{{PRESS}}'; var r = document.createRange(); r.selectNodeContents(box); getSelection().removeAllRanges(); getSelection().addRange(r); }).then(function () { setTimeout(function () { b.textContent = '{{COPY}}'; }, 1800); });
   });
+  /* the seven steps: they play once when they come into view, and stop when the reader takes over */
+  var S = document.getElementById('steps'), nav = [].slice.call(S.querySelectorAll('.nav [data-k]')), play = S.querySelector('.play'), last = nav.length - 1, k = 0, timer = 0;
+  function step(n) { k = n; nav.forEach(function (b, i) { if (i === n) b.setAttribute('aria-current', 'step'); else b.removeAttribute('aria-current'); }); ['.pics', '.says'].forEach(function (c) { [].forEach.call(S.querySelector(c).children, function (x, i) { x.classList.toggle('on', i === n); }); }); }
+  function stop() { clearInterval(timer); timer = 0; play.textContent = '{{PLAY}}'; }
+  function start() { if (k === last) step(0); play.textContent = '{{PAUSE}}'; timer = setInterval(function () { step(k + 1); if (k === last) stop(); }, 4000); }
+  play.onclick = function () { if (timer) stop(); else start(); };
+  nav.forEach(function (b, i) { b.onclick = function () { stop(); step(i); }; });
+  if (window.IntersectionObserver && !matchMedia('(prefers-reduced-motion: reduce)').matches) { var seen = new IntersectionObserver(function (x) { if (x[0].isIntersecting) { seen.disconnect(); if (!timer && k === 0) start(); } }, { threshold: .6 }); seen.observe(S.querySelector('.pics')); }
 })();
 </script>
 </body>

@@ -34,7 +34,9 @@
   "Press Ctrl+C": "请按 Ctrl+C",
   "Download": "下载",
   " figure": " 张图",
-  " figures": " 张图"
+  " figures": " 张图",
+  "Play": "播放",
+  "Pause": "暂停"
  },
  "page": [
   [
@@ -56,18 +58,6 @@
   [
    "read it first",
    "先看内容"
-  ],
-  [
-   "Unzip into your agent's skills folder. For Claude Code:",
-   "解压到 AI 助手的 skills 文件夹。Claude Code 用户放在："
-  ],
-  [
-   "<li>Ask, for example: <em>“Draw my event study in the design of figure 2026-01”</em>, or <em>“Which AEA featured graph fits these estimates?”</em></li>",
-   "<li>然后直接提要求，例如<em>“按 2026-01 的设计画我的事件研究图”</em>，或<em>“这组估计值适合哪张 AEA featured graph？”</em></li>"
-  ],
-  [
-   "The agent hands you a do-file. You run it on your own data.",
-   "AI 助手会给你一个 do 文件，你在自己的数据上运行。"
   ],
   [
    "Search a design, an author, a topic",
@@ -120,6 +110,42 @@
   [
    "The programs are our own work, written after looking at the published figures; they are not the authors' code. The original charts belong to the AEA and the authors and are linked, not copied.",
    "程序是我们看着已发表的图自己写的，不是作者的代码。原图版权属于 AEA 和作者，这里只给链接，没有复制。"
+  ],
+  [
+   "<p>Then ask, for example: <em>“Draw my event study in the design of figure 2026-01”</em>, or <em>“Which AEA featured graph fits these estimates?”</em></p>",
+   "<p>装好后直接提要求，例如<em>“按 2026-01 的设计画我的事件研究图”</em>，或<em>“这组估计值适合哪张 AEA featured graph？”</em></p>"
+  ],
+  [
+   "Install it: paste into a terminal",
+   "安装：粘贴到终端"
+  ],
+  [
+   "This is the folder of Claude Code. For another agent, change the folder.",
+   "这是 Claude Code 的文件夹；其他 AI 助手请换成它自己的文件夹。"
+  ],
+  [
+   "Or without installing: paste into any agent that can read web pages",
+   "或者不安装：粘贴给任何能读网页的 AI 助手"
+  ],
+  [
+   "and follow it. Improve my figure to the level of a top economics journal. My do-file and data are here: </code>",
+   "并照着做，把我的图改到经济学顶刊的水准。我的 do 文件和数据在：</code>"
+  ],
+  [
+   "<code>Read {{URL}}SKILL.md",
+   "<code>请阅读 {{URL}}SKILL.md"
+  ],
+  [
+   "aria-label=\"From basic Stata to a journal figure\"",
+   "aria-label=\"从 Stata 默认图到期刊水准\""
+  ],
+  [
+   "<h2>From basic Stata to a journal figure</h2>",
+   "<h2>从 Stata 默认图到期刊水准</h2>"
+  ],
+  [
+   "The same made-up estimates, seven times. Each step changes one thing; the lines that change are marked.",
+   "同一组虚构估计值，画七次。每一步只改一件事，改动的代码行有标记。"
   ]
  ]
 }

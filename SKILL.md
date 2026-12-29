@@ -13,7 +13,7 @@ Beside this file: `figures.json` (one entry per figure: id, type, title, what it
 
 ## 1. Ask
 
-Skip what the request already answers; if it names a figure id, go to step 3. Otherwise find out, or ask in one message: the question the figure must answer; the outcome and its unit; who is compared with whom; the date or cutoff, if there is one; what one row of the data is; where the figure goes (paper, slides, column width). For a cutoff also: which side is treated, whether a unit exactly at the cutoff is, and whether the running variable has only whole numbers (then draw one dot per value). If the researcher shows a figure they like, match it to the closest design.
+Skip what the request already answers; if it names a figure id, go to step 3. Otherwise find out, or ask in one message: the question the figure must answer; the outcome and its unit; who is compared with whom; the date or cutoff, if there is one; what one row of the data is; where the figure goes (paper, slides, column width). For a cutoff also: which side is treated, whether a unit exactly at the cutoff is, and whether the running variable has only whole numbers (then draw one dot per value). If the researcher shows a figure they like, match it to the closest design. If they bring a figure or do-file of their own to improve, look at it first, name what hides the message, keep their estimates and sample as they are, and change only the drawing; show the old and the new picture side by side.
 
 ## 2. Choose
 
