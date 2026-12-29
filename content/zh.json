@@ -116,18 +116,6 @@
    "这是 Claude Code 的文件夹；其他 AI 助手请换成它自己的文件夹。"
   ],
   [
-   "Or without installing: paste into any agent that can read web pages",
-   "或者不安装：粘贴给任何能读网页的 AI 助手"
-  ],
-  [
-   "and follow it. Improve my figure to the level of a top economics journal. My do-file and data are here: </code>",
-   "并照着做，把我的图改到经济学顶刊的水准。我的 do 文件和数据在：</code>"
-  ],
-  [
-   "<code>Read {{URL}}SKILL.md",
-   "<code>请阅读 {{URL}}SKILL.md"
-  ],
-  [
    "aria-label=\"From basic Stata to a journal figure\"",
    "aria-label=\"从 Stata 默认图到期刊水准\""
   ],
