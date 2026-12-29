@@ -112,14 +112,14 @@ footer { padding: 36px 0 60px; font-size: .9rem; color: var(--soft); } footer p 
 <h2>From basic Stata to a journal figure</h2>
 <p>The same made-up estimates, seven times. Each step changes one thing; the lines that change are marked. The circle at -1 has no interval: it is the base period, set to zero, and every other period is compared with it.</p>
 <div class="nav"><button type="button" class="play">Play</button><button type="button" data-k aria-label="1. Stata&#x27;s default" aria-current="step">1</button><button type="button" data-k aria-label="2. Take away the decoration">2</button><button type="button" data-k aria-label="3. Draw the comparison">3</button><button type="button" data-k aria-label="4. One ink, clear marks">4</button><button type="button" data-k aria-label="5. Name every period">5</button><button type="button" data-k aria-label="6. Say what is measured">6</button><button type="button" data-k aria-label="7. Give the one number">7</button></div>
-<div class="stage"><div class="pics"><img class="on" src="steps/1.png" width="1300" height="945" alt="Stata&#x27;s default"><img src="steps/2.png" width="1300" height="945" alt="Take away the decoration"><img src="steps/3.png" width="1300" height="945" alt="Draw the comparison"><img src="steps/4.png" width="1300" height="945" alt="One ink, clear marks"><img src="steps/5.png" width="1300" height="945" alt="Name every period"><img src="steps/6.png" width="1300" height="945" alt="Say what is measured"><img src="steps/7.png" width="1300" height="945" alt="Give the one number"></div><div class="says"><div class="on"><h3>1. Stata&#x27;s default</h3><p>Everything is there, and nothing says what matters: a coloured frame, a legend with variable names, an axis called t.</p><pre><code><span>set scheme s2color</span><span>twoway (scatter b t) (rcap lo hi t)</span></code></pre></div><div><h3>2. Take away the decoration</h3><p>White background, no legend, no box. What is left is data.</p><pre><code><span class="new">set scheme s1color</span><span>twoway (scatter b t) (rcap lo hi t), ///</span><span class="new">    legend(off) graphregion(color(white)) plotregion(lstyle(none))</span></code></pre></div><div><h3>3. Draw the comparison</h3><p>A dashed line at zero and one at the event: the reader now sees no effect before, and an effect after.</p><pre><code><span>set scheme s1color</span><span>twoway (scatter b t) (rcap lo hi t), ///</span><span>    legend(off) graphregion(color(white)) plotregion(lstyle(none))       ///</span><span class="new">    yline(0, lcolor(&quot;145 145 145&quot;) lpattern(dash))                       ///</span><span class="new">    xline(0, lcolor(&quot;145 145 145&quot;) lpattern(dash))</span></code></pre></div><div><h3>4. One ink, clear marks</h3><p>Colour carried no information, so it goes. Hollow circles lie over the intervals and are easy to find.</p><pre><code><span>set scheme s1color</span><span class="new">twoway (rcap lo hi t, lcolor(&quot;49 49 49&quot;) lwidth(medthick) msize(medium)) ///</span><span class="new">    (scatter b t, msymbol(Oh) msize(large) mlwidth(medthick)             ///</span><span class="new">        mcolor(&quot;49 49 49&quot;)),                                             ///</span><span>    legend(off) graphregion(color(white)) plotregion(lstyle(none))       ///</span><span>    yline(0, lcolor(&quot;145 145 145&quot;) lpattern(dash))                       ///</span><span>    xline(0, lcolor(&quot;145 145 145&quot;) lpattern(dash))</span></code></pre></div><div><h3>5. Name every period</h3><p>One label per period, with a sign, so nobody has to count. Numbers on the y-axis stand upright.</p><pre><code><span>set scheme s1color</span><span>twoway (rcap lo hi t, lcolor(&quot;49 49 49&quot;) lwidth(medthick) msize(medium)) ///</span><span>    (scatter b t, msymbol(Oh) msize(large) mlwidth(medthick)             ///</span><span>        mcolor(&quot;49 49 49&quot;)),                                             ///</span><span>    legend(off) graphregion(color(white)) plotregion(lstyle(none))       ///</span><span>    yline(0, lcolor(&quot;145 145 145&quot;) lpattern(dash))                       ///</span><span>    xline(0, lcolor(&quot;145 145 145&quot;) lpattern(dash))                       ///</span><span class="new">    xlabel(-6 &quot;-6&quot; -5 &quot;-5&quot; -4 &quot;-4&quot; -3 &quot;-3&quot; -2 &quot;-2&quot; -1 &quot;-1&quot; 0 &quot;0&quot; ///</span><span class="new">        1 &quot;+1&quot; 2 &quot;+2&quot; 3 &quot;+3&quot; 4 &quot;+4&quot; 5 &quot;+5&quot; 6 &quot;+6&quot; 7 &quot;+7&quot; 8 &quot;+8&quot;          ///</span><span class="new">        9 &quot;+9&quot; 10 &quot;+10&quot;, angle(45) labsize(small))                       ///</span><span class="new">    ylabel(, angle(0) labsize(small) nogrid)</span></code></pre></div><div><h3>6. Say what is measured</h3><p>Both axes get words and a unit. The figure can now be read without the text.</p><pre><code><span>set scheme s1color</span><span>twoway (rcap lo hi t, lcolor(&quot;49 49 49&quot;) lwidth(medthick) msize(medium)) ///</span><span>    (scatter b t, msymbol(Oh) msize(large) mlwidth(medthick)             ///</span><span>        mcolor(&quot;49 49 49&quot;)),                                             ///</span><span>    legend(off) graphregion(color(white)) plotregion(lstyle(none))       ///</span><span>    yline(0, lcolor(&quot;145 145 145&quot;) lpattern(dash))                       ///</span><span>    xline(0, lcolor(&quot;145 145 145&quot;) lpattern(dash))                       ///</span><span>    xlabel(-6 &quot;-6&quot; -5 &quot;-5&quot; -4 &quot;-4&quot; -3 &quot;-3&quot; -2 &quot;-2&quot; -1 &quot;-1&quot; 0 &quot;0&quot; ///</span><span>        1 &quot;+1&quot; 2 &quot;+2&quot; 3 &quot;+3&quot; 4 &quot;+4&quot; 5 &quot;+5&quot; 6 &quot;+6&quot; 7 &quot;+7&quot; 8 &quot;+8&quot;          ///</span><span>        9 &quot;+9&quot; 10 &quot;+10&quot;, angle(45) labsize(small))                       ///</span><span>    ylabel(, angle(0) labsize(small) nogrid)                             ///</span><span class="new">    xtitle(&quot;Years since the event&quot;)                                      ///</span><span class="new">    ytitle(&quot;Effect on the outcome (percentage points)&quot;)</span></code></pre></div><div><h3>7. Give the one number</h3><p>The average effect goes into the empty corner, the source under the figure. This is design 2026-01 with one base period; the original has two.</p><pre><code><span>set scheme s1color</span><span>twoway (rcap lo hi t, lcolor(&quot;49 49 49&quot;) lwidth(medthick) msize(medium)) ///</span><span>    (scatter b t, msymbol(Oh) msize(large) mlwidth(medthick)             ///</span><span>        mcolor(&quot;49 49 49&quot;)),                                             ///</span><span>    legend(off) graphregion(color(white)) plotregion(lstyle(none))       ///</span><span>    yline(0, lcolor(&quot;145 145 145&quot;) lpattern(dash))                       ///</span><span>    xline(0, lcolor(&quot;145 145 145&quot;) lpattern(dash))                       ///</span><span>    xlabel(-6 &quot;-6&quot; -5 &quot;-5&quot; -4 &quot;-4&quot; -3 &quot;-3&quot; -2 &quot;-2&quot; -1 &quot;-1&quot; 0 &quot;0&quot; ///</span><span>        1 &quot;+1&quot; 2 &quot;+2&quot; 3 &quot;+3&quot; 4 &quot;+4&quot; 5 &quot;+5&quot; 6 &quot;+6&quot; 7 &quot;+7&quot; 8 &quot;+8&quot;          ///</span><span>        9 &quot;+9&quot; 10 &quot;+10&quot;, angle(45) labsize(small))                       ///</span><span>    ylabel(, angle(0) labsize(small) nogrid)                             ///</span><span>    xtitle(&quot;Years since the event&quot;)                                      ///</span><span>    ytitle(&quot;Effect on the outcome (percentage points)&quot;)                  ///</span><span class="new">    text(-.4 10 &quot;Average effect: 1.07&quot;, placement(w) size(small))        ///</span><span class="new">    note(&quot;Made-up data. Design after Andersen, Colmsjö, Parise, and Peijnenburg (2026), Figure 1.&quot;, ///</span><span class="new">        size(vsmall) color(gs8)) xsize(6.5) ysize(4.8)</span></code></pre></div></div></div>
+<div class="stage"><div class="pics"><img class="on" src="steps/1.png?v=19980be6" width="1300" height="945" alt="Stata&#x27;s default"><img src="steps/2.png?v=a97b5ba6" width="1300" height="945" alt="Take away the decoration"><img src="steps/3.png?v=f5afa76b" width="1300" height="945" alt="Draw the comparison"><img src="steps/4.png?v=8ab20cd4" width="1300" height="945" alt="One ink, clear marks"><img src="steps/5.png?v=0f9e8f8a" width="1300" height="945" alt="Name every period"><img src="steps/6.png?v=1fd5fd40" width="1300" height="945" alt="Say what is measured"><img src="steps/7.png?v=7d505bef" width="1300" height="945" alt="Give the one number"></div><div class="says"><div class="on"><h3>1. Stata&#x27;s default</h3><p>Everything is there, and nothing says what matters: a coloured frame, a legend with variable names, an axis called t.</p><pre><code><span>set scheme s2color</span><span>twoway (scatter b t) (rcap lo hi t)</span></code></pre></div><div><h3>2. Take away the decoration</h3><p>White background, no legend, no box. What is left is data.</p><pre><code><span class="new">set scheme s1color</span><span>twoway (scatter b t) (rcap lo hi t), ///</span><span class="new">    legend(off) graphregion(color(white)) plotregion(lstyle(none))</span></code></pre></div><div><h3>3. Draw the comparison</h3><p>A dashed line at zero and one at the event: the reader now sees no effect before, and an effect after.</p><pre><code><span>set scheme s1color</span><span>twoway (scatter b t) (rcap lo hi t), ///</span><span>    legend(off) graphregion(color(white)) plotregion(lstyle(none))       ///</span><span class="new">    yline(0, lcolor(&quot;145 145 145&quot;) lpattern(dash))                       ///</span><span class="new">    xline(0, lcolor(&quot;145 145 145&quot;) lpattern(dash))</span></code></pre></div><div><h3>4. One ink, clear marks</h3><p>Colour carried no information, so it goes. Hollow circles lie over the intervals and are easy to find.</p><pre><code><span>set scheme s1color</span><span class="new">twoway (rcap lo hi t, lcolor(&quot;49 49 49&quot;) lwidth(medthick) msize(medium)) ///</span><span class="new">    (scatter b t, msymbol(Oh) msize(large) mlwidth(medthick)             ///</span><span class="new">        mcolor(&quot;49 49 49&quot;)),                                             ///</span><span>    legend(off) graphregion(color(white)) plotregion(lstyle(none))       ///</span><span>    yline(0, lcolor(&quot;145 145 145&quot;) lpattern(dash))                       ///</span><span>    xline(0, lcolor(&quot;145 145 145&quot;) lpattern(dash))</span></code></pre></div><div><h3>5. Name every period</h3><p>One label per period, with a sign, so nobody has to count. Numbers on the y-axis stand upright.</p><pre><code><span>set scheme s1color</span><span>twoway (rcap lo hi t, lcolor(&quot;49 49 49&quot;) lwidth(medthick) msize(medium)) ///</span><span>    (scatter b t, msymbol(Oh) msize(large) mlwidth(medthick)             ///</span><span>        mcolor(&quot;49 49 49&quot;)),                                             ///</span><span>    legend(off) graphregion(color(white)) plotregion(lstyle(none))       ///</span><span>    yline(0, lcolor(&quot;145 145 145&quot;) lpattern(dash))                       ///</span><span>    xline(0, lcolor(&quot;145 145 145&quot;) lpattern(dash))                       ///</span><span class="new">    xlabel(-6 &quot;-6&quot; -5 &quot;-5&quot; -4 &quot;-4&quot; -3 &quot;-3&quot; -2 &quot;-2&quot; -1 &quot;-1&quot; 0 &quot;0&quot; ///</span><span class="new">        1 &quot;+1&quot; 2 &quot;+2&quot; 3 &quot;+3&quot; 4 &quot;+4&quot; 5 &quot;+5&quot; 6 &quot;+6&quot; 7 &quot;+7&quot; 8 &quot;+8&quot;          ///</span><span class="new">        9 &quot;+9&quot; 10 &quot;+10&quot;, angle(45) labsize(small))                       ///</span><span class="new">    ylabel(, angle(0) labsize(small) nogrid)</span></code></pre></div><div><h3>6. Say what is measured</h3><p>Both axes get words and a unit. The figure can now be read without the text.</p><pre><code><span>set scheme s1color</span><span>twoway (rcap lo hi t, lcolor(&quot;49 49 49&quot;) lwidth(medthick) msize(medium)) ///</span><span>    (scatter b t, msymbol(Oh) msize(large) mlwidth(medthick)             ///</span><span>        mcolor(&quot;49 49 49&quot;)),                                             ///</span><span>    legend(off) graphregion(color(white)) plotregion(lstyle(none))       ///</span><span>    yline(0, lcolor(&quot;145 145 145&quot;) lpattern(dash))                       ///</span><span>    xline(0, lcolor(&quot;145 145 145&quot;) lpattern(dash))                       ///</span><span>    xlabel(-6 &quot;-6&quot; -5 &quot;-5&quot; -4 &quot;-4&quot; -3 &quot;-3&quot; -2 &quot;-2&quot; -1 &quot;-1&quot; 0 &quot;0&quot; ///</span><span>        1 &quot;+1&quot; 2 &quot;+2&quot; 3 &quot;+3&quot; 4 &quot;+4&quot; 5 &quot;+5&quot; 6 &quot;+6&quot; 7 &quot;+7&quot; 8 &quot;+8&quot;          ///</span><span>        9 &quot;+9&quot; 10 &quot;+10&quot;, angle(45) labsize(small))                       ///</span><span>    ylabel(, angle(0) labsize(small) nogrid)                             ///</span><span class="new">    xtitle(&quot;Years since the event&quot;)                                      ///</span><span class="new">    ytitle(&quot;Effect on the outcome (percentage points)&quot;)</span></code></pre></div><div><h3>7. Give the one number</h3><p>The average effect goes into the empty corner, the source under the figure. This is design 2026-01 with one base period; the original has two.</p><pre><code><span>set scheme s1color</span><span>twoway (rcap lo hi t, lcolor(&quot;49 49 49&quot;) lwidth(medthick) msize(medium)) ///</span><span>    (scatter b t, msymbol(Oh) msize(large) mlwidth(medthick)             ///</span><span>        mcolor(&quot;49 49 49&quot;)),                                             ///</span><span>    legend(off) graphregion(color(white)) plotregion(lstyle(none))       ///</span><span>    yline(0, lcolor(&quot;145 145 145&quot;) lpattern(dash))                       ///</span><span>    xline(0, lcolor(&quot;145 145 145&quot;) lpattern(dash))                       ///</span><span>    xlabel(-6 &quot;-6&quot; -5 &quot;-5&quot; -4 &quot;-4&quot; -3 &quot;-3&quot; -2 &quot;-2&quot; -1 &quot;-1&quot; 0 &quot;0&quot; ///</span><span>        1 &quot;+1&quot; 2 &quot;+2&quot; 3 &quot;+3&quot; 4 &quot;+4&quot; 5 &quot;+5&quot; 6 &quot;+6&quot; 7 &quot;+7&quot; 8 &quot;+8&quot;          ///</span><span>        9 &quot;+9&quot; 10 &quot;+10&quot;, angle(45) labsize(small))                       ///</span><span>    ylabel(, angle(0) labsize(small) nogrid)                             ///</span><span>    xtitle(&quot;Years since the event&quot;)                                      ///</span><span>    ytitle(&quot;Effect on the outcome (percentage points)&quot;)                  ///</span><span class="new">    text(-.4 10 &quot;Average effect: 1.07&quot;, placement(w) size(small))        ///</span><span class="new">    note(&quot;Made-up data. Design after Andersen, Colmsjö, Parise, and Peijnenburg (2026), Figure 1.&quot;, ///</span><span class="new">        size(vsmall) color(gs8)) xsize(6.5) ysize(4.8)</span></code></pre></div></div></div>
 <p class="cite"><b>Design after <a href="#f2026-01">Figure 1</a> of</b> Andersen, Steffen, Elin Colmsjö, Gianpaolo Parise, and Kim Peijnenburg. 2026. &quot;Breaking Bad: How Health Shocks Prompt Crime.&quot; American Economic Journal: Applied Economics 18 (1): 88–119. <a href="https://doi.org/10.1257/app.20220769" target="_blank" rel="noopener">doi:10.1257/app.20220769</a></p>
 </section>
 <div class="tools"><div class="w"><input id="q" type="search" placeholder="Search a design, an author, a topic" aria-label="Search the figures" autocomplete="off"><select id="y" aria-label="Year of the list"><option value="">All years</option><option>2026</option><option>2025</option><option>2024</option><option>2023</option><option>2022</option><option>2021</option></select><span class="count" id="n" aria-live="polite">60 figures</span></div></div>
 <main class="w">
 <div class="chips" role="group" aria-label="Kind of figure"><button type="button" class="chip" data-t="" aria-pressed="true">All <i>60</i></button><button type="button" class="chip" data-t="event_study" aria-pressed="false">Event study with intervals <i>13</i></button><button type="button" class="chip" data-t="effect_path" aria-pressed="false">Effect by age or time since treatment <i>3</i></button><button type="button" class="chip" data-t="event_lines" aria-pressed="false">Paths around an event, several groups <i>3</i></button><button type="button" class="chip" data-t="series_shock" aria-pressed="false">Series around a dated shock <i>6</i></button><button type="button" class="chip" data-t="series_trend" aria-pressed="false">Long trends, one or several groups <i>11</i></button><button type="button" class="chip" data-t="synthetic" aria-pressed="false">Treated unit against a weighted comparison <i>1</i></button><button type="button" class="chip" data-t="binscatter" aria-pressed="false">Binned scatter with a fit, by group <i>3</i></button><button type="button" class="chip" data-t="rd" aria-pressed="false">Regression discontinuity <i>3</i></button><button type="button" class="chip" data-t="threshold_density" aria-pressed="false">Distribution around a threshold <i>1</i></button><button type="button" class="chip" data-t="coef_groups" aria-pressed="false">Estimates by group or quartile <i>2</i></button><button type="button" class="chip" data-t="bars" aria-pressed="false">Bars by group <i>4</i></button><button type="button" class="chip" data-t="quantile" aria-pressed="false">Effects along the distribution <i>1</i></button><button type="button" class="chip" data-t="dose_profile" aria-pressed="false">Outcome along a dose, by group <i>3</i></button><button type="button" class="chip" data-t="stacked_area" aria-pressed="false">Stacked areas <i>1</i></button><button type="button" class="chip" data-t="cdf" aria-pressed="false">Cumulative distributions <i>1</i></button><button type="button" class="chip" data-t="raincloud" aria-pressed="false">Dots, box and density together <i>1</i></button><button type="button" class="chip" data-t="labelled_scatter" aria-pressed="false">Scatter with named points <i>2</i></button><button type="button" class="chip" data-t="map" aria-pressed="false">Map <i>1</i></button></div>
 <article class="fig" id="f2026-01" data-t="event_study" data-y="2026" data-w="event study with two marked base periods did the outcome move after the event, and was it flat before? event study with intervals event study with two marked base periods event study with intervals the hidden social costs of cancer andersen, steffen, elin colmsjö, gianpaolo parise, and kim peijnenburg. 2026. &quot;breaking bad: how health shocks prompt crime.&quot; american economic journal: applied economics 18 (1): 88–119. 2026-01">
-<div class="pic"><img src="png/2026-01.png" alt="Event study with two marked base periods, drawn with made-up data" loading="lazy" width="650"></div>
+<div class="pic"><img src="png/2026-01.png?v=498f271f" alt="Event study with two marked base periods, drawn with made-up data" loading="lazy" width="650"></div>
 <div class="txt"><p class="kind">Event study with intervals · AEA list of 2026</p>
 <h2 class="t"><a href="#f2026-01">Event study with two marked base periods</a></h2>
 <p>Did the outcome move after the event, and was it flat before?</p>
@@ -197,7 +197,7 @@ graph export &quot;2026-01.pdf&quot;, replace
 </code></pre></details>
 </article>
 <article class="fig" id="f2026-02" data-t="bars" data-y="2026" data-w="hanging bars in two panels, tests printed below is the loss larger for one group than for the other, and does that hold after both kinds of event? bars by group hanging bars in two panels, tests printed below bars by group the effect of parental death on individual earnings jensen, mathias fjællegaard, and ning zhang. 2026. &quot;effects of parental death on labor market outcomes.&quot; american economic review 116 (5): 1811–1836. 2026-02">
-<div class="pic"><img src="png/2026-02.png" alt="Hanging bars in two panels, tests printed below, drawn with made-up data" loading="lazy" width="650"></div>
+<div class="pic"><img src="png/2026-02.png?v=5fe60ad5" alt="Hanging bars in two panels, tests printed below, drawn with made-up data" loading="lazy" width="650"></div>
 <div class="txt"><p class="kind">Bars by group · AEA list of 2026</p>
 <h2 class="t"><a href="#f2026-02">Hanging bars in two panels, tests printed below</a></h2>
 <p>Is the loss larger for one group than for the other, and does that hold after both kinds of event?</p>
@@ -305,7 +305,7 @@ graph export &quot;2026-02.pdf&quot;, replace
 </code></pre></details>
 </article>
 <article class="fig" id="f2026-03" data-t="event_study" data-y="2026" data-w="event study with three groups side by side how does the effect develop over time in three groups at once? event study with intervals event study with three groups side by side event study with intervals devolving power to local governments dahis, ricardo, and christiane szerman. 2026. &quot;decentralizing development: the economic impacts of government splits.&quot; american economic journal: applied economics 18 (3): 220–253. 2026-03">
-<div class="pic"><img src="png/2026-03.png" alt="Event study with three groups side by side, drawn with made-up data" loading="lazy" width="650"></div>
+<div class="pic"><img src="png/2026-03.png?v=1e59671a" alt="Event study with three groups side by side, drawn with made-up data" loading="lazy" width="650"></div>
 <div class="txt"><p class="kind">Event study with intervals · AEA list of 2026</p>
 <h2 class="t"><a href="#f2026-03">Event study with three groups side by side</a></h2>
 <p>How does the effect develop over time in three groups at once?</p>
@@ -400,7 +400,7 @@ graph export &quot;2026-03.pdf&quot;, replace
 </code></pre></details>
 </article>
 <article class="fig" id="f2026-04" data-t="binscatter" data-y="2026" data-w="binned means on a log axis, slopes in the legend is the slope between two variables steeper in one group than in another? binned scatter with a fit, by group binned means on a log axis, slopes in the legend binned scatter with a fit, by group resource misallocation bloom, nicholas, leonardo iacovone, mariana pereira-lópez, and john van reenen. 2026. &quot;management and misallocation in mexico.&quot; american economic journal: macroeconomics 18 (2): 429–456. 2026-04">
-<div class="pic"><img src="png/2026-04.png" alt="Binned means on a log axis, slopes in the legend, drawn with made-up data" loading="lazy" width="650"></div>
+<div class="pic"><img src="png/2026-04.png?v=4a03b636" alt="Binned means on a log axis, slopes in the legend, drawn with made-up data" loading="lazy" width="650"></div>
 <div class="txt"><p class="kind">Binned scatter with a fit, by group · AEA list of 2026</p>
 <h2 class="t"><a href="#f2026-04">Binned means on a log axis, slopes in the legend</a></h2>
 <p>Is the slope between two variables steeper in one group than in another?</p>
@@ -495,7 +495,7 @@ graph export &quot;2026-04.pdf&quot;, replace
 </code></pre></details>
 </article>
 <article class="fig" id="f2026-05" data-t="stacked_area" data-y="2026" data-w="stacked layers below and above parity, log scale which parts make up the gap between two groups, and how do they change? stacked areas stacked layers below and above parity, log scale stacked areas measuring welfare brouillette, jean-félix, charles i. jones, and peter j. klenow. 2025. &quot;race and economic well-being in the united states.&quot; american economic review: insights 7 (4): 429–446. 2026-05">
-<div class="pic"><img src="png/2026-05.png" alt="Stacked layers below and above parity, log scale, drawn with made-up data" loading="lazy" width="650"></div>
+<div class="pic"><img src="png/2026-05.png?v=8f3ee65e" alt="Stacked layers below and above parity, log scale, drawn with made-up data" loading="lazy" width="650"></div>
 <div class="txt"><p class="kind">Stacked areas · AEA list of 2026</p>
 <h2 class="t"><a href="#f2026-05">Stacked layers below and above parity, log scale</a></h2>
 <p>Which parts make up the gap between two groups, and how do they change?</p>
@@ -587,7 +587,7 @@ graph export &quot;2026-05.pdf&quot;, replace
 </code></pre></details>
 </article>
 <article class="fig" id="f2026-06" data-t="series_shock" data-y="2026" data-w="two groups beside three states, change since the start how did two groups fare after a shock, and into which states did people move? series around a dated shock two groups beside three states, change since the start series around a dated shock the effects of remote work on the disability employment gap bloom, nicholas, gordon b. dahl, and dan-olof rooth. 2026. &quot;work from home and disability employment.&quot; american economic review: insights 8 (2): 179–195. 2026-06">
-<div class="pic"><img src="png/2026-06.png" alt="Two groups beside three states, change since the start, drawn with made-up data" loading="lazy" width="650"></div>
+<div class="pic"><img src="png/2026-06.png?v=867aa75e" alt="Two groups beside three states, change since the start, drawn with made-up data" loading="lazy" width="650"></div>
 <div class="txt"><p class="kind">Series around a dated shock · AEA list of 2026</p>
 <h2 class="t"><a href="#f2026-06">Two groups beside three states, change since the start</a></h2>
 <p>How did two groups fare after a shock, and into which states did people move?</p>
@@ -680,7 +680,7 @@ graph export &quot;2026-06.pdf&quot;, replace
 </code></pre></details>
 </article>
 <article class="fig" id="f2026-07" data-t="effect_path" data-y="2026" data-w="effect in one group, and its gap to the other is the effect in one group also different from the effect in the other group? effect by age or time since treatment effect in one group, and its gap to the other effect by age or time since treatment technological change and the transformation of women&#x27;s work in the twentieth century ager, philipp, marc goñi, and kjell g. salvanes. 2026. &quot;gender-biased technological change: milking machines and the exodus of women from farming.&quot; american economic review 116 (1): 246–286. 2026-07">
-<div class="pic"><img src="png/2026-07.png" alt="Effect in one group, and its gap to the other, drawn with made-up data" loading="lazy" width="650"></div>
+<div class="pic"><img src="png/2026-07.png?v=a22a1468" alt="Effect in one group, and its gap to the other, drawn with made-up data" loading="lazy" width="650"></div>
 <div class="txt"><p class="kind">Effect by age or time since treatment · AEA list of 2026</p>
 <h2 class="t"><a href="#f2026-07">Effect in one group, and its gap to the other</a></h2>
 <p>Is the effect in one group also different from the effect in the other group?</p>
@@ -765,7 +765,7 @@ graph export &quot;2026-07.pdf&quot;, replace
 </code></pre></details>
 </article>
 <article class="fig" id="f2026-08" data-t="quantile" data-y="2026" data-w="effects by quantile for five groups with pale bands is the gap larger at the bottom or at the top of the distribution? effects along the distribution effects by quantile for five groups with pale bands effects along the distribution gender and income carpenter, christopher s., donn feir, krishna pendakur, and casey warman. 2026. &quot;nonbinary and transgender identities and earnings: evidence from a national census.&quot; american economic review: insights 8 (1): 36–52. 2026-08">
-<div class="pic"><img src="png/2026-08.png" alt="Effects by quantile for five groups with pale bands, drawn with made-up data" loading="lazy" width="650"></div>
+<div class="pic"><img src="png/2026-08.png?v=65e40865" alt="Effects by quantile for five groups with pale bands, drawn with made-up data" loading="lazy" width="650"></div>
 <div class="txt"><p class="kind">Effects along the distribution · AEA list of 2026</p>
 <h2 class="t"><a href="#f2026-08">Effects by quantile for five groups with pale bands</a></h2>
 <p>Is the gap larger at the bottom or at the top of the distribution?</p>
@@ -854,7 +854,7 @@ graph export &quot;2026-08.pdf&quot;, replace
 </code></pre></details>
 </article>
 <article class="fig" id="f2026-09" data-t="coef_groups" data-y="2026" data-w="effects by quartile in two panels, dots joined does the effect change from low to high along two different traits? estimates by group or quartile effects by quartile in two panels, dots joined estimates by group or quartile the effects of tariffs on consumer credit terms hankins, kristine w., morteza momeni, and david sovich. 2026. &quot;consumer credit and the incidence of tariffs: evidence from the auto industry.&quot; american economic review 116 (2): 627–673. 2026-09">
-<div class="pic"><img src="png/2026-09.png" alt="Effects by quartile in two panels, dots joined, drawn with made-up data" loading="lazy" width="650"></div>
+<div class="pic"><img src="png/2026-09.png?v=b57bc6e2" alt="Effects by quartile in two panels, dots joined, drawn with made-up data" loading="lazy" width="650"></div>
 <div class="txt"><p class="kind">Estimates by group or quartile · AEA list of 2026</p>
 <h2 class="t"><a href="#f2026-09">Effects by quartile in two panels, dots joined</a></h2>
 <p>Does the effect change from low to high along two different traits?</p>
@@ -927,7 +927,7 @@ graph export &quot;2026-09.pdf&quot;, replace
 </code></pre></details>
 </article>
 <article class="fig" id="f2026-10" data-t="event_study" data-y="2026" data-w="event study for all, then split two ways does the average effect hide differences between periods or between groups? event study with intervals event study for all, then split two ways event study with intervals unionization and wage inequality baker, michael, yosh halberstam, kory kroft, alexandre mas, and derek messacar. 2026. &quot;the impact of unions on the wage distribution: evidence from higher education.&quot; american economic review: insights 8 (2): 196–213. 2026-10">
-<div class="pic"><img src="png/2026-10.png" alt="Event study for all, then split two ways, drawn with made-up data" loading="lazy" width="650"></div>
+<div class="pic"><img src="png/2026-10.png?v=3232d643" alt="Event study for all, then split two ways, drawn with made-up data" loading="lazy" width="650"></div>
 <div class="txt"><p class="kind">Event study with intervals · AEA list of 2026</p>
 <h2 class="t"><a href="#f2026-10">Event study for all, then split two ways</a></h2>
 <p>Does the average effect hide differences between periods or between groups?</p>
@@ -1054,7 +1054,7 @@ graph export &quot;2026-10.pdf&quot;, replace
 </code></pre></details>
 </article>
 <article class="fig" id="f2025-01" data-t="series_trend" data-y="2025" data-w="six small panels with the same comparison line how does each group compare with one common comparison group over a long time? long trends, one or several groups six small panels with the same comparison line long trends, one or several groups the immigration–crime link abramitzky, ran, leah boustan, elisa jácome, santiago pérez, and juan david torres. 2024. &quot;law-abiding immigrants: the incarceration gap between immigrants and the us-born, 1870–2020.&quot; american economic review: insights 6 (4): 453–471. 2025-01">
-<div class="pic"><img src="png/2025-01.png" alt="Six small panels with the same comparison line, drawn with made-up data" loading="lazy" width="650"></div>
+<div class="pic"><img src="png/2025-01.png?v=f9c6fa8b" alt="Six small panels with the same comparison line, drawn with made-up data" loading="lazy" width="650"></div>
 <div class="txt"><p class="kind">Long trends, one or several groups · AEA list of 2025</p>
 <h2 class="t"><a href="#f2025-01">Six small panels with the same comparison line</a></h2>
 <p>How does each group compare with one common comparison group over a long time?</p>
@@ -1146,7 +1146,7 @@ graph export &quot;2025-01.pdf&quot;, replace
 </code></pre></details>
 </article>
 <article class="fig" id="f2025-02" data-t="series_shock" data-y="2025" data-w="ratio as dots above its two parts, three event lines when a ratio jumps at an event, which of its two parts moved? series around a dated shock ratio as dots above its two parts, three event lines series around a dated shock the george floyd effect ang, desmond, panka bencsik, jesse bruhn, and ellora derenoncourt. 2025. &quot;community engagement with law enforcement after high-profile acts of police violence.&quot; american economic review: insights 7 (1): 124–140. 2025-02">
-<div class="pic"><img src="png/2025-02.png" alt="Ratio as dots above its two parts, three event lines, drawn with made-up data" loading="lazy" width="650"></div>
+<div class="pic"><img src="png/2025-02.png?v=26c99b9b" alt="Ratio as dots above its two parts, three event lines, drawn with made-up data" loading="lazy" width="650"></div>
 <div class="txt"><p class="kind">Series around a dated shock · AEA list of 2025</p>
 <h2 class="t"><a href="#f2025-02">Ratio as dots above its two parts, three event lines</a></h2>
 <p>When a ratio jumps at an event, which of its two parts moved?</p>
@@ -1265,7 +1265,7 @@ graph export &quot;2025-02.pdf&quot;, replace
 </code></pre></details>
 </article>
 <article class="fig" id="f2025-03" data-t="bars" data-y="2025" data-w="sorted bars with names and values inside which of many groups has the highest share, and by how much? bars by group sorted bars with names and values inside bars by group bias in academic networking ajzenman, nicolás, bruno ferman, and pedro c. sant&#x27;anna. 2025. &quot;discrimination in the formation of academic networks: a field experiment on #econtwitter.&quot; american economic review: insights 7 (3): 357–375. 2025-03">
-<div class="pic"><img src="png/2025-03.png" alt="Sorted bars with names and values inside, drawn with made-up data" loading="lazy" width="650"></div>
+<div class="pic"><img src="png/2025-03.png?v=251a66e4" alt="Sorted bars with names and values inside, drawn with made-up data" loading="lazy" width="650"></div>
 <div class="txt"><p class="kind">Bars by group · AEA list of 2025</p>
 <h2 class="t"><a href="#f2025-03">Sorted bars with names and values inside</a></h2>
 <p>Which of many groups has the highest share, and by how much?</p>
@@ -1344,7 +1344,7 @@ graph export &quot;2025-03.pdf&quot;, replace
 </code></pre></details>
 </article>
 <article class="fig" id="f2025-04" data-t="event_study" data-y="2025" data-w="estimates on the left, group averages on the right does the estimated effect come from the treated group or from the comparison group? event study with intervals estimates on the left, group averages on the right event study with intervals regulation and conglomerate production chen, qiaoyi, zhao chen, zhikuo liu, juan carlos suárez serrato, and daniel yi xu. 2025. &quot;regulating conglomerates: evidence from an energy conservation program in china.&quot; american economic review 115 (2): 408–447. 2025-04">
-<div class="pic"><img src="png/2025-04.png" alt="Estimates on the left, group averages on the right, drawn with made-up data" loading="lazy" width="650"></div>
+<div class="pic"><img src="png/2025-04.png?v=fe9a52da" alt="Estimates on the left, group averages on the right, drawn with made-up data" loading="lazy" width="650"></div>
 <div class="txt"><p class="kind">Event study with intervals · AEA list of 2025</p>
 <h2 class="t"><a href="#f2025-04">Estimates on the left, group averages on the right</a></h2>
 <p>Does the estimated effect come from the treated group or from the comparison group?</p>
@@ -1434,7 +1434,7 @@ graph export &quot;2025-04.pdf&quot;, replace
 </code></pre></details>
 </article>
 <article class="fig" id="f2025-05" data-t="series_shock" data-y="2025" data-w="dots with one fitted line on each side of an event does the trend in the difference between two groups break at the event? series around a dated shock dots with one fitted line on each side of an event series around a dated shock the effects of unemployment benefit duration hagedorn, marcus, iourii manovskii, and kurt mitman. 2025. &quot;the impact of unemployment benefit extensions on employment: the 2014 employment miracle?&quot; american economic journal: macroeconomics 17 (4): 168–203. 2025-05">
-<div class="pic"><img src="png/2025-05.png" alt="Dots with one fitted line on each side of an event, drawn with made-up data" loading="lazy" width="650"></div>
+<div class="pic"><img src="png/2025-05.png?v=114ebd44" alt="Dots with one fitted line on each side of an event, drawn with made-up data" loading="lazy" width="650"></div>
 <div class="txt"><p class="kind">Series around a dated shock · AEA list of 2025</p>
 <h2 class="t"><a href="#f2025-05">Dots with one fitted line on each side of an event</a></h2>
 <p>Does the trend in the difference between two groups break at the event?</p>
@@ -1520,7 +1520,7 @@ graph export &quot;2025-05.pdf&quot;, replace
 </code></pre></details>
 </article>
 <article class="fig" id="f2025-06" data-t="event_study" data-y="2025" data-w="a difference on top, its two parts below which of the two groups drives the change in the difference between them? event study with intervals a difference on top, its two parts below event study with intervals tackling gender inequality in the labor market blundell, jack, emma duchini, ştefania simion, and arthur turrell. 2025. &quot;pay transparency and gender equality.&quot; american economic journal: economic policy 17 (2): 418–445. 2025-06">
-<div class="pic"><img src="png/2025-06.png" alt="A difference on top, its two parts below, drawn with made-up data" loading="lazy" width="650"></div>
+<div class="pic"><img src="png/2025-06.png?v=57cc3ff6" alt="A difference on top, its two parts below, drawn with made-up data" loading="lazy" width="650"></div>
 <div class="txt"><p class="kind">Event study with intervals · AEA list of 2025</p>
 <h2 class="t"><a href="#f2025-06">A difference on top, its two parts below</a></h2>
 <p>Which of the two groups drives the change in the difference between them?</p>
@@ -1612,7 +1612,7 @@ graph export &quot;2025-06.pdf&quot;, replace
 </code></pre></details>
 </article>
 <article class="fig" id="f2025-07" data-t="rd" data-y="2025" data-w="regression discontinuity with a curve on each side does the outcome jump at the cutoff when the relation is curved? regression discontinuity regression discontinuity with a curve on each side regression discontinuity moving toward the center di tella, rafael, randy kotti, caroline le pennec, and vincent pons. 2025. &quot;keep your enemies closer: strategic platform adjustments during us and french elections.&quot; american economic review 115 (8): 2488–2528. 2025-07">
-<div class="pic"><img src="png/2025-07.png" alt="Regression discontinuity with a curve on each side, drawn with made-up data" loading="lazy" width="650"></div>
+<div class="pic"><img src="png/2025-07.png?v=e19b08dc" alt="Regression discontinuity with a curve on each side, drawn with made-up data" loading="lazy" width="650"></div>
 <div class="txt"><p class="kind">Regression discontinuity · AEA list of 2025</p>
 <h2 class="t"><a href="#f2025-07">Regression discontinuity with a curve on each side</a></h2>
 <p>Does the outcome jump at the cutoff when the relation is curved?</p>
@@ -1691,7 +1691,7 @@ graph export &quot;2025-07.pdf&quot;, replace
 </code></pre></details>
 </article>
 <article class="fig" id="f2025-08" data-t="effect_path" data-y="2025" data-w="effects by age in four panels on one scale at which age does an effect appear, and is it the same for each programme and sample? effect by age or time since treatment effects by age in four panels on one scale effect by age or time since treatment the effect of informational and financial interventions on student outcomes renée, laetitia. 2025. &quot;the long-term effects of career guidance in high school and student financial aid: evidence from a randomized experiment.&quot; american economic journal: applied economics 17 (2): 165–183. 2025-08">
-<div class="pic"><img src="png/2025-08.png" alt="Effects by age in four panels on one scale, drawn with made-up data" loading="lazy" width="650"></div>
+<div class="pic"><img src="png/2025-08.png?v=c2f9b2a9" alt="Effects by age in four panels on one scale, drawn with made-up data" loading="lazy" width="650"></div>
 <div class="txt"><p class="kind">Effect by age or time since treatment · AEA list of 2025</p>
 <h2 class="t"><a href="#f2025-08">Effects by age in four panels on one scale</a></h2>
 <p>At which age does an effect appear, and is it the same for each programme and sample?</p>
@@ -1778,7 +1778,7 @@ graph export &quot;2025-08.pdf&quot;, replace
 </code></pre></details>
 </article>
 <article class="fig" id="f2025-09" data-t="series_trend" data-y="2025" data-w="monthly line in a pale band with grey period blocks how does an estimate move over many years, and how sure is it? long trends, one or several groups monthly line in a pale band with grey period blocks long trends, one or several groups still too big to fail? berndt, antje, darrell duffie, and yichao zhu. 2025. &quot;the decline of too big to fail.&quot; american economic review 115 (3): 945–974. 2025-09">
-<div class="pic"><img src="png/2025-09.png" alt="Monthly line in a pale band with grey period blocks, drawn with made-up data" loading="lazy" width="650"></div>
+<div class="pic"><img src="png/2025-09.png?v=a12d58a9" alt="Monthly line in a pale band with grey period blocks, drawn with made-up data" loading="lazy" width="650"></div>
 <div class="txt"><p class="kind">Long trends, one or several groups · AEA list of 2025</p>
 <h2 class="t"><a href="#f2025-09">Monthly line in a pale band with grey period blocks</a></h2>
 <p>How does an estimate move over many years, and how sure is it?</p>
@@ -1869,7 +1869,7 @@ graph export &quot;2025-09.pdf&quot;, replace
 </code></pre></details>
 </article>
 <article class="fig" id="f2025-10" data-t="series_trend" data-y="2025" data-w="five lines named at their right ends how do several units move over the weeks of one season? long trends, one or several groups five lines named at their right ends long trends, one or several groups beating the heat kuruc, kevin, melissa lopalo, and sean o&#x27;connor. 2025. &quot;the willingness to pay for a cooler day: evidence from 50 years of major league baseball games.&quot; american economic journal: applied economics 17 (1): 126–159. 2025-10">
-<div class="pic"><img src="png/2025-10.png" alt="Five lines named at their right ends, drawn with made-up data" loading="lazy" width="650"></div>
+<div class="pic"><img src="png/2025-10.png?v=86b9201f" alt="Five lines named at their right ends, drawn with made-up data" loading="lazy" width="650"></div>
 <div class="txt"><p class="kind">Long trends, one or several groups · AEA list of 2025</p>
 <h2 class="t"><a href="#f2025-10">Five lines named at their right ends</a></h2>
 <p>How do several units move over the weeks of one season?</p>
@@ -1955,7 +1955,7 @@ graph export &quot;2025-10.pdf&quot;, replace
 </code></pre></details>
 </article>
 <article class="fig" id="f2024-01" data-t="event_study" data-y="2024" data-w="joined circles with grey intervals and a line before year 0 was the outcome flat before the event, and how does the effect move after it? event study with intervals joined circles with grey intervals and a line before year 0 event study with intervals the educational benefits of public libraries gilpin, gregory, ezra karger, and peter nencka. 2024. &quot;the returns to public library investment.&quot; american economic journal: economic policy 16 (2): 78–109. 2024-01">
-<div class="pic"><img src="png/2024-01.png" alt="Joined circles with grey intervals and a line before year 0, drawn with made-up data" loading="lazy" width="650"></div>
+<div class="pic"><img src="png/2024-01.png?v=5dd22afa" alt="Joined circles with grey intervals and a line before year 0, drawn with made-up data" loading="lazy" width="650"></div>
 <div class="txt"><p class="kind">Event study with intervals · AEA list of 2024</p>
 <h2 class="t"><a href="#f2024-01">Joined circles with grey intervals and a line before year 0</a></h2>
 <p>Was the outcome flat before the event, and how does the effect move after it?</p>
@@ -2030,7 +2030,7 @@ graph export &quot;2024-01.pdf&quot;, replace
 </code></pre></details>
 </article>
 <article class="fig" id="f2024-02" data-t="cdf" data-y="2024" data-w="two cumulative distributions as step lines at which values of the outcome do two groups differ? cumulative distributions two cumulative distributions as step lines cumulative distributions remote learning kofoed, michael s., lucas gebhart, dallas gilmore, and ryan moschitto. 2024. &quot;zooming to class? experimental evidence on college students’ online learning during covid-19.&quot; american economic review: insights 6 (3): 324–340. 2024-02">
-<div class="pic"><img src="png/2024-02.png" alt="Two cumulative distributions as step lines, drawn with made-up data" loading="lazy" width="650"></div>
+<div class="pic"><img src="png/2024-02.png?v=dc37762a" alt="Two cumulative distributions as step lines, drawn with made-up data" loading="lazy" width="650"></div>
 <div class="txt"><p class="kind">Cumulative distributions · AEA list of 2024</p>
 <h2 class="t"><a href="#f2024-02">Two cumulative distributions as step lines</a></h2>
 <p>At which values of the outcome do two groups differ?</p>
@@ -2099,7 +2099,7 @@ graph export &quot;2024-02.pdf&quot;, replace
 </code></pre></details>
 </article>
 <article class="fig" id="f2024-03" data-t="event_study" data-y="2024" data-w="circles on plain spikes with joint tests printed are the estimates jointly zero before the reform, and jointly different from zero after it? event study with intervals circles on plain spikes with joint tests printed event study with intervals age limits for judges ash, elliott, and w. bentley macleod. 2024. &quot;mandatory retirement for judges improved the performance of us state supreme courts.&quot; american economic journal: economic policy 16 (1): 518–548. 2024-03">
-<div class="pic"><img src="png/2024-03.png" alt="Circles on plain spikes with joint tests printed, drawn with made-up data" loading="lazy" width="650"></div>
+<div class="pic"><img src="png/2024-03.png?v=b10cd7ee" alt="Circles on plain spikes with joint tests printed, drawn with made-up data" loading="lazy" width="650"></div>
 <div class="txt"><p class="kind">Event study with intervals · AEA list of 2024</p>
 <h2 class="t"><a href="#f2024-03">Circles on plain spikes with joint tests printed</a></h2>
 <p>Are the estimates jointly zero before the reform, and jointly different from zero after it?</p>
@@ -2186,7 +2186,7 @@ graph export &quot;2024-03.pdf&quot;, replace
 </code></pre></details>
 </article>
 <article class="fig" id="f2024-04" data-t="series_shock" data-y="2024" data-w="weekly series with grey blocks for dated periods how does the outcome move while a programme is in place and after it ends? series around a dated shock weekly series with grey blocks for dated periods series around a dated shock job search and unemployment insurance ganong, peter, fiona greig, pascal noel, daniel m. sullivan, and joseph vavra. 2024. &quot;spending and job-finding impacts of expanded unemployment benefits: evidence from administrative micro data.&quot; american economic review 114 (9): 2898–2939. 2024-04">
-<div class="pic"><img src="png/2024-04.png" alt="Weekly series with grey blocks for dated periods, drawn with made-up data" loading="lazy" width="650"></div>
+<div class="pic"><img src="png/2024-04.png?v=7a7f08cf" alt="Weekly series with grey blocks for dated periods, drawn with made-up data" loading="lazy" width="650"></div>
 <div class="txt"><p class="kind">Series around a dated shock · AEA list of 2024</p>
 <h2 class="t"><a href="#f2024-04">Weekly series with grey blocks for dated periods</a></h2>
 <p>How does the outcome move while a programme is in place and after it ends?</p>
@@ -2279,7 +2279,7 @@ graph export &quot;2024-04.pdf&quot;, replace
 </code></pre></details>
 </article>
 <article class="fig" id="f2024-05" data-t="raincloud" data-y="2024" data-w="dots, box and half a density for each question how do single answers spread, and where do the mean and the median lie? dots, box and density together dots, box and half a density for each question dots, box and density together carbon pricing drupp, moritz a., frikk nesje, and robert c. schmidt. 2024. &quot;pricing carbon: evidence from expert recommendations.&quot; american economic journal: economic policy 16 (4): 68–99. 2024-05">
-<div class="pic"><img src="png/2024-05.png" alt="Dots, box and half a density for each question, drawn with made-up data" loading="lazy" width="650"></div>
+<div class="pic"><img src="png/2024-05.png?v=3b6af86b" alt="Dots, box and half a density for each question, drawn with made-up data" loading="lazy" width="650"></div>
 <div class="txt"><p class="kind">Dots, box and density together · AEA list of 2024</p>
 <h2 class="t"><a href="#f2024-05">Dots, box and half a density for each question</a></h2>
 <p>How do single answers spread, and where do the mean and the median lie?</p>
@@ -2390,7 +2390,7 @@ graph export &quot;2024-05.pdf&quot;, replace
 </code></pre></details>
 </article>
 <article class="fig" id="f2024-06" data-t="event_lines" data-y="2024" data-w="all units in grey, average in black, one in red is one unit unusual compared with all other units after the same kind of event? paths around an event, several groups all units in grey, average in black, one in red paths around an event, several groups recovering from economic depressions ellison, martin, sang seok lee, and kevin hjortshøj o’rourke. 2024. &quot;the ends of 27 big depressions.&quot; american economic review 114 (1): 134–168. 2024-06">
-<div class="pic"><img src="png/2024-06.png" alt="All units in grey, average in black, one in red, drawn with made-up data" loading="lazy" width="650"></div>
+<div class="pic"><img src="png/2024-06.png?v=16761af8" alt="All units in grey, average in black, one in red, drawn with made-up data" loading="lazy" width="650"></div>
 <div class="txt"><p class="kind">Paths around an event, several groups · AEA list of 2024</p>
 <h2 class="t"><a href="#f2024-06">All units in grey, average in black, one in red</a></h2>
 <p>Is one unit unusual compared with all other units after the same kind of event?</p>
@@ -2469,7 +2469,7 @@ graph export &quot;2024-06.pdf&quot;, replace
 </code></pre></details>
 </article>
 <article class="fig" id="f2024-07" data-t="rd" data-y="2024" data-w="six regression discontinuities with bin intervals which of several outcomes jump at the same cutoff? regression discontinuity six regression discontinuities with bin intervals regression discontinuity the optimal size of local governments narasimhan, veda, and jeffrey weaver. 2024. &quot;polity size and local government performance: evidence from india.&quot; american economic review 114 (11): 3385–3426. 2024-07">
-<div class="pic"><img src="png/2024-07.png" alt="Six regression discontinuities with bin intervals, drawn with made-up data" loading="lazy" width="650"></div>
+<div class="pic"><img src="png/2024-07.png?v=3881b89e" alt="Six regression discontinuities with bin intervals, drawn with made-up data" loading="lazy" width="650"></div>
 <div class="txt"><p class="kind">Regression discontinuity · AEA list of 2024</p>
 <h2 class="t"><a href="#f2024-07">Six regression discontinuities with bin intervals</a></h2>
 <p>Which of several outcomes jump at the same cutoff?</p>
@@ -2583,7 +2583,7 @@ graph export &quot;2024-07.pdf&quot;, replace
 </code></pre></details>
 </article>
 <article class="fig" id="f2024-08" data-t="effect_path" data-y="2024" data-w="effects by year with start and stop marked does the effect last after the programme has stopped? effect by age or time since treatment effects by year with start and stop marked effect by age or time since treatment policy interventions in conflict areas premand, patrick, and dominic rohner. 2024. &quot;cash and conflict: large-scale experimental evidence from niger.&quot; american economic review: insights 6 (1): 137–153. 2024-08">
-<div class="pic"><img src="png/2024-08.png" alt="Effects by year with start and stop marked, drawn with made-up data" loading="lazy" width="650"></div>
+<div class="pic"><img src="png/2024-08.png?v=2a7f13ab" alt="Effects by year with start and stop marked, drawn with made-up data" loading="lazy" width="650"></div>
 <div class="txt"><p class="kind">Effect by age or time since treatment · AEA list of 2024</p>
 <h2 class="t"><a href="#f2024-08">Effects by year with start and stop marked</a></h2>
 <p>Does the effect last after the programme has stopped?</p>
@@ -2670,7 +2670,7 @@ graph export &quot;2024-08.pdf&quot;, replace
 </code></pre></details>
 </article>
 <article class="fig" id="f2024-09" data-t="event_study" data-y="2024" data-w="white circles on a line, two dates with arrows does the outcome change after the cause, and what was known at the time? event study with intervals white circles on a line, two dates with arrows event study with intervals the costs of species extinction frank, eyal, and anant sudarshan. 2024. &quot;the social costs of keystone species collapse: evidence from the decline of vultures in india.&quot; american economic review 114 (10): 3007–3040. 2024-09">
-<div class="pic"><img src="png/2024-09.png" alt="White circles on a line, two dates with arrows, drawn with made-up data" loading="lazy" width="650"></div>
+<div class="pic"><img src="png/2024-09.png?v=35809fab" alt="White circles on a line, two dates with arrows, drawn with made-up data" loading="lazy" width="650"></div>
 <div class="txt"><p class="kind">Event study with intervals · AEA list of 2024</p>
 <h2 class="t"><a href="#f2024-09">White circles on a line, two dates with arrows</a></h2>
 <p>Does the outcome change after the cause, and what was known at the time?</p>
@@ -2755,7 +2755,7 @@ graph export &quot;2024-09.pdf&quot;, replace
 </code></pre></details>
 </article>
 <article class="fig" id="f2024-10" data-t="event_study" data-y="2024" data-w="four outcomes, two kinds of event, one legend does the effect come from the event itself or from the reason behind it? event study with intervals four outcomes, two kinds of event, one legend event study with intervals curtailing mafia influence fenizia, alessandra, and raffaele saggio. 2024. &quot;organized crime and economic growth: evidence from municipalities infiltrated by the mafia.&quot; american economic review 114 (7): 2171–2200. 2024-10">
-<div class="pic"><img src="png/2024-10.png" alt="Four outcomes, two kinds of event, one legend, drawn with made-up data" loading="lazy" width="650"></div>
+<div class="pic"><img src="png/2024-10.png?v=256af7d1" alt="Four outcomes, two kinds of event, one legend, drawn with made-up data" loading="lazy" width="650"></div>
 <div class="txt"><p class="kind">Event study with intervals · AEA list of 2024</p>
 <h2 class="t"><a href="#f2024-10">Four outcomes, two kinds of event, one legend</a></h2>
 <p>Does the effect come from the event itself or from the reason behind it?</p>
@@ -2843,7 +2843,7 @@ graph export &quot;2024-10.pdf&quot;, replace
 </code></pre></details>
 </article>
 <article class="fig" id="f2023-01" data-t="series_trend" data-y="2023" data-w="three panels of long trends with a boxed legend each how have the shares of several groups changed over many decades? long trends, one or several groups three panels of long trends with a boxed legend each long trends, one or several groups latin american immigration to the united states hanson, gordon, pia orrenius, and madeline zavodny. 2023. &quot;us immigration from latin america in historical perspective.&quot; journal of economic perspectives 37 (1): 199–222. 2023-01">
-<div class="pic"><img src="png/2023-01.png" alt="Three panels of long trends with a boxed legend each, drawn with made-up data" loading="lazy" width="650"></div>
+<div class="pic"><img src="png/2023-01.png?v=48cfa17e" alt="Three panels of long trends with a boxed legend each, drawn with made-up data" loading="lazy" width="650"></div>
 <div class="txt"><p class="kind">Long trends, one or several groups · AEA list of 2023</p>
 <h2 class="t"><a href="#f2023-01">Three panels of long trends with a boxed legend each</a></h2>
 <p>How have the shares of several groups changed over many decades?</p>
@@ -2950,7 +2950,7 @@ graph export &quot;2023-01.pdf&quot;, replace
 </code></pre></details>
 </article>
 <article class="fig" id="f2023-02" data-t="event_lines" data-y="2023" data-w="paths around an event for seven groups, two outcomes how do many groups move after the same event, in two outcomes? paths around an event, several groups paths around an event for seven groups, two outcomes paths around an event, several groups comparing labor market efficiency across europe bertheau, antoine, edoardo maria acabbi, cristina barceló, andreas gulyas, stefano lombardi, and raffaele saggio. 2023. &quot;the unequal consequences of job loss across countries.&quot; american economic review: insights 5 (3): 393–408. 2023-02">
-<div class="pic"><img src="png/2023-02.png" alt="Paths around an event for seven groups, two outcomes, drawn with made-up data" loading="lazy" width="650"></div>
+<div class="pic"><img src="png/2023-02.png?v=1bf137ee" alt="Paths around an event for seven groups, two outcomes, drawn with made-up data" loading="lazy" width="650"></div>
 <div class="txt"><p class="kind">Paths around an event, several groups · AEA list of 2023</p>
 <h2 class="t"><a href="#f2023-02">Paths around an event for seven groups, two outcomes</a></h2>
 <p>How do many groups move after the same event, in two outcomes?</p>
@@ -3046,7 +3046,7 @@ graph export &quot;2023-02.pdf&quot;, replace
 </code></pre></details>
 </article>
 <article class="fig" id="f2023-03" data-t="event_study" data-y="2023" data-w="two groups side by side, circles and squares does the effect appear only in the group that should be affected? event study with intervals two groups side by side, circles and squares event study with intervals early childhood education and crime reduction anders, john, andrew c. barr, and alexander a. smith. 2023. &quot;the effect of early childhood education on adult criminality: evidence from the 1960s through 1990s.&quot; american economic journal: economic policy 15 (1): 37–69. 2023-03">
-<div class="pic"><img src="png/2023-03.png" alt="Two groups side by side, circles and squares, drawn with made-up data" loading="lazy" width="650"></div>
+<div class="pic"><img src="png/2023-03.png?v=33838c91" alt="Two groups side by side, circles and squares, drawn with made-up data" loading="lazy" width="650"></div>
 <div class="txt"><p class="kind">Event study with intervals · AEA list of 2023</p>
 <h2 class="t"><a href="#f2023-03">Two groups side by side, circles and squares</a></h2>
 <p>Does the effect appear only in the group that should be affected?</p>
@@ -3128,7 +3128,7 @@ graph export &quot;2023-03.pdf&quot;, replace
 </code></pre></details>
 </article>
 <article class="fig" id="f2023-04" data-t="labelled_scatter" data-y="2023" data-w="bubble scatter with names and a key for size where does each unit stand on two measures, and how much does it weigh in the total? scatter with named points bubble scatter with names and a key for size scatter with named points climate policies around the world clausing, kimberly a., and catherine wolfram. 2023. &quot;carbon border adjustments, climate clubs, and subsidy races when climate policies vary.&quot; journal of economic perspectives 37 (3): 137–162. 2023-04">
-<div class="pic"><img src="png/2023-04.png" alt="Bubble scatter with names and a key for size, drawn with made-up data" loading="lazy" width="650"></div>
+<div class="pic"><img src="png/2023-04.png?v=f23cf816" alt="Bubble scatter with names and a key for size, drawn with made-up data" loading="lazy" width="650"></div>
 <div class="txt"><p class="kind">Scatter with named points · AEA list of 2023</p>
 <h2 class="t"><a href="#f2023-04">Bubble scatter with names and a key for size</a></h2>
 <p>Where does each unit stand on two measures, and how much does it weigh in the total?</p>
@@ -3272,7 +3272,7 @@ graph export &quot;2023-04.pdf&quot;, replace
 </code></pre></details>
 </article>
 <article class="fig" id="f2023-05" data-t="event_study" data-y="2023" data-w="two directions of a change, two groups in each panel does a change in one direction affect one group more than the other, and does the opposite change do the same? event study with intervals two directions of a change, two groups in each panel event study with intervals bonding with the boss cullen, zoë, and ricardo perez-truglia. 2023. &quot;the old boys’ club: schmoozing and the gender gap.&quot; american economic review 113 (7): 1703–1740. 2023-05">
-<div class="pic"><img src="png/2023-05.png" alt="Two directions of a change, two groups in each panel, drawn with made-up data" loading="lazy" width="650"></div>
+<div class="pic"><img src="png/2023-05.png?v=417cc013" alt="Two directions of a change, two groups in each panel, drawn with made-up data" loading="lazy" width="650"></div>
 <div class="txt"><p class="kind">Event study with intervals · AEA list of 2023</p>
 <h2 class="t"><a href="#f2023-05">Two directions of a change, two groups in each panel</a></h2>
 <p>Does a change in one direction affect one group more than the other, and does the opposite change do the same?</p>
@@ -3367,7 +3367,7 @@ graph export &quot;2023-05.pdf&quot;, replace
 </code></pre></details>
 </article>
 <article class="fig" id="f2023-06" data-t="labelled_scatter" data-y="2023" data-w="scatter with a three-letter code at every dot how do two measures go together across many units, and which unit is where? scatter with named points scatter with a three-letter code at every dot scatter with named points implications of work experience for economic development jedwab, remi, paul romer, asif m. islam, and roberto samaniego. 2023. &quot;human capital accumulation at work: estimates for the world and implications for development.&quot; american economic journal: macroeconomics 15 (3): 191–223. 2023-06">
-<div class="pic"><img src="png/2023-06.png" alt="Scatter with a three-letter code at every dot, drawn with made-up data" loading="lazy" width="650"></div>
+<div class="pic"><img src="png/2023-06.png?v=c491f5d7" alt="Scatter with a three-letter code at every dot, drawn with made-up data" loading="lazy" width="650"></div>
 <div class="txt"><p class="kind">Scatter with named points · AEA list of 2023</p>
 <h2 class="t"><a href="#f2023-06">Scatter with a three-letter code at every dot</a></h2>
 <p>How do two measures go together across many units, and which unit is where?</p>
@@ -3464,7 +3464,7 @@ graph export &quot;2023-06.pdf&quot;, replace
 </code></pre></details>
 </article>
 <article class="fig" id="f2023-07" data-t="dose_profile" data-y="2023" data-w="outcome along a dose, three groups in two panels how does the outcome change with the dose, and do the groups part in one setting but not in the other? outcome along a dose, by group outcome along a dose, three groups in two panels outcome along a dose, by group social identity and labor market decisions oh, suanna. 2023. &quot;does identity affect labor supply?&quot; american economic review 113 (8): 2055–2083. 2023-07">
-<div class="pic"><img src="png/2023-07.png" alt="Outcome along a dose, three groups in two panels, drawn with made-up data" loading="lazy" width="650"></div>
+<div class="pic"><img src="png/2023-07.png?v=a8f3e9ea" alt="Outcome along a dose, three groups in two panels, drawn with made-up data" loading="lazy" width="650"></div>
 <div class="txt"><p class="kind">Outcome along a dose, by group · AEA list of 2023</p>
 <h2 class="t"><a href="#f2023-07">Outcome along a dose, three groups in two panels</a></h2>
 <p>How does the outcome change with the dose, and do the groups part in one setting but not in the other?</p>
@@ -3551,7 +3551,7 @@ graph export &quot;2023-07.pdf&quot;, replace
 </code></pre></details>
 </article>
 <article class="fig" id="f2023-08" data-t="dose_profile" data-y="2023" data-w="two factors, two crossing lines, values written out does the effect of one factor change sign with the level of a second factor? outcome along a dose, by group two factors, two crossing lines, values written out outcome along a dose, by group delegating authority dessein, wouter, desmond (ho-fu) lo, and chieko minami. 2022. &quot;coordination and organization design: theory and micro-evidence.&quot; american economic journal: microeconomics 14 (4): 804–843. 2023-08">
-<div class="pic"><img src="png/2023-08.png" alt="Two factors, two crossing lines, values written out, drawn with made-up data" loading="lazy" width="650"></div>
+<div class="pic"><img src="png/2023-08.png?v=dc8c0ea8" alt="Two factors, two crossing lines, values written out, drawn with made-up data" loading="lazy" width="650"></div>
 <div class="txt"><p class="kind">Outcome along a dose, by group · AEA list of 2023</p>
 <h2 class="t"><a href="#f2023-08">Two factors, two crossing lines, values written out</a></h2>
 <p>Does the effect of one factor change sign with the level of a second factor?</p>
@@ -3635,7 +3635,7 @@ graph export &quot;2023-08.pdf&quot;, replace
 </code></pre></details>
 </article>
 <article class="fig" id="f2023-09" data-t="dose_profile" data-y="2023" data-w="outcome along a dose for three groups, zero line on top does the outcome move with the dose, and does it do so equally in all groups? outcome along a dose, by group outcome along a dose for three groups, zero line on top outcome along a dose, by group unequal growth in learning goldhaber, dan, thomas j. kane, andrew mceachin, emily morton, tyler patterson, and douglas o. staiger. 2023. &quot;the educational consequences of remote and hybrid instruction during the pandemic.&quot; american economic review: insights 5 (3): 377–392. 2023-09">
-<div class="pic"><img src="png/2023-09.png" alt="Outcome along a dose for three groups, zero line on top, drawn with made-up data" loading="lazy" width="650"></div>
+<div class="pic"><img src="png/2023-09.png?v=4aa8587d" alt="Outcome along a dose for three groups, zero line on top, drawn with made-up data" loading="lazy" width="650"></div>
 <div class="txt"><p class="kind">Outcome along a dose, by group · AEA list of 2023</p>
 <h2 class="t"><a href="#f2023-09">Outcome along a dose for three groups, zero line on top</a></h2>
 <p>Does the outcome move with the dose, and does it do so equally in all groups?</p>
@@ -3715,7 +3715,7 @@ graph export &quot;2023-09.pdf&quot;, replace
 </code></pre></details>
 </article>
 <article class="fig" id="f2023-10" data-t="series_trend" data-y="2023" data-w="index lines with one series in red and names beside them does the outcome grow faster than the things that might explain it? long trends, one or several groups index lines with one series in red and names beside them long trends, one or several groups the cost of building highways brooks, leah, and zachary liscow. 2023. &quot;infrastructure costs.&quot; american economic journal: applied economics 15 (2): 1–30. 2023-10">
-<div class="pic"><img src="png/2023-10.png" alt="Index lines with one series in red and names beside them, drawn with made-up data" loading="lazy" width="650"></div>
+<div class="pic"><img src="png/2023-10.png?v=9eb157bb" alt="Index lines with one series in red and names beside them, drawn with made-up data" loading="lazy" width="650"></div>
 <div class="txt"><p class="kind">Long trends, one or several groups · AEA list of 2023</p>
 <h2 class="t"><a href="#f2023-10">Index lines with one series in red and names beside them</a></h2>
 <p>Does the outcome grow faster than the things that might explain it?</p>
@@ -3803,7 +3803,7 @@ graph export &quot;2023-10.pdf&quot;, replace
 </code></pre></details>
 </article>
 <article class="fig" id="f2022-01" data-t="series_trend" data-y="2022" data-w="two measures side by side for the same two groups do two groups part in the same way on a wide and on a narrow measure? long trends, one or several groups two measures side by side for the same two groups long trends, one or several groups childcare and inequality flood, sarah, joel mcmurry, aaron sojourner, and matthew wiswall. 2022. &quot;inequality in early care experienced by us children.&quot; journal of economic perspectives 36 (2): 199–222. 2022-01">
-<div class="pic"><img src="png/2022-01.png" alt="Two measures side by side for the same two groups, drawn with made-up data" loading="lazy" width="650"></div>
+<div class="pic"><img src="png/2022-01.png?v=3eb6e1cb" alt="Two measures side by side for the same two groups, drawn with made-up data" loading="lazy" width="650"></div>
 <div class="txt"><p class="kind">Long trends, one or several groups · AEA list of 2022</p>
 <h2 class="t"><a href="#f2022-01">Two measures side by side for the same two groups</a></h2>
 <p>Do two groups part in the same way on a wide and on a narrow measure?</p>
@@ -3880,7 +3880,7 @@ graph export &quot;2022-01.pdf&quot;, replace
 </code></pre></details>
 </article>
 <article class="fig" id="f2022-02" data-t="series_shock" data-y="2022" data-w="actual series above, expected series below how did a series and the expectations about it move around two dates? series around a dated shock actual series above, expected series below series around a dated shock inflation expectations and economic outcomes binder, carola, and rupal kamdar. 2022. &quot;expected and realized inflation in historical perspective.&quot; journal of economic perspectives 36 (3): 131–155. 2022-02">
-<div class="pic"><img src="png/2022-02.png" alt="Actual series above, expected series below, drawn with made-up data" loading="lazy" width="650"></div>
+<div class="pic"><img src="png/2022-02.png?v=ecc8bcd1" alt="Actual series above, expected series below, drawn with made-up data" loading="lazy" width="650"></div>
 <div class="txt"><p class="kind">Series around a dated shock · AEA list of 2022</p>
 <h2 class="t"><a href="#f2022-02">Actual series above, expected series below</a></h2>
 <p>How did a series and the expectations about it move around two dates?</p>
@@ -3990,7 +3990,7 @@ graph export &quot;2022-02.pdf&quot;, replace
 </code></pre></details>
 </article>
 <article class="fig" id="f2022-03" data-t="series_trend" data-y="2022" data-w="two series in different units on two y axes do two measures in different units move together over time? long trends, one or several groups two series in different units on two y axes long trends, one or several groups the income gap in china zhang, junsen. 2021. &quot;a survey on income inequality in china.&quot; journal of economic literature 59 (4): 1191–1239. 2022-03">
-<div class="pic"><img src="png/2022-03.png" alt="Two series in different units on two y axes, drawn with made-up data" loading="lazy" width="650"></div>
+<div class="pic"><img src="png/2022-03.png?v=9fb04dfa" alt="Two series in different units on two y axes, drawn with made-up data" loading="lazy" width="650"></div>
 <div class="txt"><p class="kind">Long trends, one or several groups · AEA list of 2022</p>
 <h2 class="t"><a href="#f2022-03">Two series in different units on two y axes</a></h2>
 <p>Do two measures in different units move together over time?</p>
@@ -4062,7 +4062,7 @@ graph export &quot;2022-03.pdf&quot;, replace
 </code></pre></details>
 </article>
 <article class="fig" id="f2022-04" data-t="series_trend" data-y="2022" data-w="four lines read as two pairs, one panel per region how far do taxes narrow the gap between two income groups, and is it the same in two regions? long trends, one or several groups four lines read as two pairs, one panel per region long trends, one or several groups predistribution vs redistribution blanchet, thomas, lucas chancel, and amory gethin. 2022. &quot;why is europe more equal than the united states?&quot; american economic journal: applied economics 14 (4): 480–518. 2022-04">
-<div class="pic"><img src="png/2022-04.png" alt="Four lines read as two pairs, one panel per region, drawn with made-up data" loading="lazy" width="650"></div>
+<div class="pic"><img src="png/2022-04.png?v=d2641ee2" alt="Four lines read as two pairs, one panel per region, drawn with made-up data" loading="lazy" width="650"></div>
 <div class="txt"><p class="kind">Long trends, one or several groups · AEA list of 2022</p>
 <h2 class="t"><a href="#f2022-04">Four lines read as two pairs, one panel per region</a></h2>
 <p>How far do taxes narrow the gap between two income groups, and is it the same in two regions?</p>
@@ -4145,7 +4145,7 @@ graph export &quot;2022-04.pdf&quot;, replace
 </code></pre></details>
 </article>
 <article class="fig" id="f2022-05" data-t="synthetic" data-y="2022" data-w="treated unit and synthetic control with policy steps does the treated unit leave its weighted comparison after the policy? treated unit against a weighted comparison treated unit and synthetic control with policy steps treated unit against a weighted comparison higher pay, fewer hours jardim, ekaterina, mark c. long, robert plotnick, emma van inwegen, jacob vigdor, and hilary wething. 2022. &quot;minimum-wage increases and low-wage employment: evidence from seattle.&quot; american economic journal: economic policy 14 (2): 263–314. 2022-05">
-<div class="pic"><img src="png/2022-05.png" alt="Treated unit and synthetic control with policy steps, drawn with made-up data" loading="lazy" width="650"></div>
+<div class="pic"><img src="png/2022-05.png?v=94a5e1bc" alt="Treated unit and synthetic control with policy steps, drawn with made-up data" loading="lazy" width="650"></div>
 <div class="txt"><p class="kind">Treated unit against a weighted comparison · AEA list of 2022</p>
 <h2 class="t"><a href="#f2022-05">Treated unit and synthetic control with policy steps</a></h2>
 <p>Does the treated unit leave its weighted comparison after the policy?</p>
@@ -4240,7 +4240,7 @@ graph export &quot;2022-05.pdf&quot;, replace
 </code></pre></details>
 </article>
 <article class="fig" id="f2022-06" data-t="rd" data-y="2022" data-w="regression discontinuity with the estimate printed does the outcome jump at the cutoff, in two groups? regression discontinuity regression discontinuity with the estimate printed regression discontinuity political turnover and education quality in brazil akhtari, mitra, diana moreira, and laura trucco. 2022. &quot;political turnover, bureaucratic turnover, and the quality of public services.&quot; american economic review 112 (2): 442–493. 2022-06">
-<div class="pic"><img src="png/2022-06.png" alt="Regression discontinuity with the estimate printed, drawn with made-up data" loading="lazy" width="650"></div>
+<div class="pic"><img src="png/2022-06.png?v=364929fe" alt="Regression discontinuity with the estimate printed, drawn with made-up data" loading="lazy" width="650"></div>
 <div class="txt"><p class="kind">Regression discontinuity · AEA list of 2022</p>
 <h2 class="t"><a href="#f2022-06">Regression discontinuity with the estimate printed</a></h2>
 <p>Does the outcome jump at the cutoff, in two groups?</p>
@@ -4335,7 +4335,7 @@ graph export &quot;2022-06.pdf&quot;, replace
 </code></pre></details>
 </article>
 <article class="fig" id="f2022-07" data-t="binscatter" data-y="2022" data-w="binned scatter after controls, with one line is there a straight link between two variables once the controls are taken out? binned scatter with a fit, by group binned scatter after controls, with one line binned scatter with a fit, by group the far-reaching legacy of lynchings williams, jhacova. 2022. &quot;historical lynchings and the contemporary voting behavior of blacks.&quot; american economic journal: applied economics 14 (3): 224–253. 2022-07">
-<div class="pic"><img src="png/2022-07.png" alt="Binned scatter after controls, with one line, drawn with made-up data" loading="lazy" width="650"></div>
+<div class="pic"><img src="png/2022-07.png?v=cdf58e81" alt="Binned scatter after controls, with one line, drawn with made-up data" loading="lazy" width="650"></div>
 <div class="txt"><p class="kind">Binned scatter with a fit, by group · AEA list of 2022</p>
 <h2 class="t"><a href="#f2022-07">Binned scatter after controls, with one line</a></h2>
 <p>Is there a straight link between two variables once the controls are taken out?</p>
@@ -4416,7 +4416,7 @@ graph export &quot;2022-07.pdf&quot;, replace
 </code></pre></details>
 </article>
 <article class="fig" id="f2022-08" data-t="map" data-y="2022" data-w="two maps before and after with the same grey classes did the outcome change along a line, such as a road or a canal, after an event? map two maps before and after with the same grey classes map china’s grand canal cao, yiming, and shuo chen. 2022. &quot;rebel on the canal: disrupted trade access and social conflict in china, 1650–1911.&quot; american economic review 112 (5): 1555–1590. 2022-08">
-<div class="pic"><img src="png/2022-08.png" alt="Two maps before and after with the same grey classes, drawn with made-up data" loading="lazy" width="650"></div>
+<div class="pic"><img src="png/2022-08.png?v=0fc0c242" alt="Two maps before and after with the same grey classes, drawn with made-up data" loading="lazy" width="650"></div>
 <div class="txt"><p class="kind">Map · AEA list of 2022</p>
 <h2 class="t"><a href="#f2022-08">Two maps before and after with the same grey classes</a></h2>
 <p>Did the outcome change along a line, such as a road or a canal, after an event?</p>
@@ -4533,7 +4533,7 @@ graph export &quot;2022-08.pdf&quot;, replace
 </code></pre></details>
 </article>
 <article class="fig" id="f2022-09" data-t="series_trend" data-y="2022" data-w="index with a band that is not symmetric how has an estimate moved since the first year, and how sure is each value? long trends, one or several groups index with a band that is not symmetric long trends, one or several groups monopsony trends yeh, chen, claudia macaluso, and brad hershbein. 2022. &quot;monopsony in the us labor market.&quot; american economic review 112 (7): 2099–2138. 2022-09">
-<div class="pic"><img src="png/2022-09.png" alt="Index with a band that is not symmetric, drawn with made-up data" loading="lazy" width="650"></div>
+<div class="pic"><img src="png/2022-09.png?v=15a02b01" alt="Index with a band that is not symmetric, drawn with made-up data" loading="lazy" width="650"></div>
 <div class="txt"><p class="kind">Long trends, one or several groups · AEA list of 2022</p>
 <h2 class="t"><a href="#f2022-09">Index with a band that is not symmetric</a></h2>
 <p>How has an estimate moved since the first year, and how sure is each value?</p>
@@ -4607,7 +4607,7 @@ graph export &quot;2022-09.pdf&quot;, replace
 </code></pre></details>
 </article>
 <article class="fig" id="f2022-10" data-t="series_shock" data-y="2022" data-w="raw months and smooth lines around a dated law did a monthly series change when a law was proposed, signed and put in force? series around a dated shock raw months and smooth lines around a dated law series around a dated shock testing the pollution-haven hypothesis tanaka, shinsuke, kensuke teshima, and eric verhoogen. 2022. &quot;north-south displacement effects of environmental regulation: the case of battery recycling.&quot; american economic review: insights 4 (3): 271–288. 2022-10">
-<div class="pic"><img src="png/2022-10.png" alt="Raw months and smooth lines around a dated law, drawn with made-up data" loading="lazy" width="650"></div>
+<div class="pic"><img src="png/2022-10.png?v=8de0997b" alt="Raw months and smooth lines around a dated law, drawn with made-up data" loading="lazy" width="650"></div>
 <div class="txt"><p class="kind">Series around a dated shock · AEA list of 2022</p>
 <h2 class="t"><a href="#f2022-10">Raw months and smooth lines around a dated law</a></h2>
 <p>Did a monthly series change when a law was proposed, signed and put in force?</p>
@@ -4697,7 +4697,7 @@ graph export &quot;2022-10.pdf&quot;, replace
 </code></pre></details>
 </article>
 <article class="fig" id="f2021-01" data-t="event_study" data-y="2021" data-w="two outcomes on one plot with trend breaks in boxes when does each of two outcomes leave its earlier trend, and by how much per period? event study with intervals two outcomes on one plot with trend breaks in boxes event study with intervals the long-run benefits of medicaid goodman-bacon, andrew. 2021. &quot;the long-run effects of childhood insurance coverage: medicaid implementation, adult health, and labor market outcomes.&quot; american economic review 111 (8): 2550–2593. 2021-01">
-<div class="pic"><img src="png/2021-01.png" alt="Two outcomes on one plot with trend breaks in boxes, drawn with made-up data" loading="lazy" width="650"></div>
+<div class="pic"><img src="png/2021-01.png?v=5bfa4f71" alt="Two outcomes on one plot with trend breaks in boxes, drawn with made-up data" loading="lazy" width="650"></div>
 <div class="txt"><p class="kind">Event study with intervals · AEA list of 2021</p>
 <h2 class="t"><a href="#f2021-01">Two outcomes on one plot with trend breaks in boxes</a></h2>
 <p>When does each of two outcomes leave its earlier trend, and by how much per period?</p>
@@ -4803,7 +4803,7 @@ graph export &quot;2021-01.pdf&quot;, replace
 </code></pre></details>
 </article>
 <article class="fig" id="f2021-02" data-t="bars" data-y="2021" data-w="paired bars with two lines on a second axis did the outcome change because more people are in the high categories, or because the rate within each category changed? bars by group paired bars with two lines on a second axis bars by group regressive innovation cutler, david m., and edward l. glaeser. 2021. &quot;when innovation goes wrong: technological regress and the opioid epidemic.&quot; journal of economic perspectives 35 (4): 171–196. 2021-02">
-<div class="pic"><img src="png/2021-02.png" alt="Paired bars with two lines on a second axis, drawn with made-up data" loading="lazy" width="650"></div>
+<div class="pic"><img src="png/2021-02.png?v=129b9205" alt="Paired bars with two lines on a second axis, drawn with made-up data" loading="lazy" width="650"></div>
 <div class="txt"><p class="kind">Bars by group · AEA list of 2021</p>
 <h2 class="t"><a href="#f2021-02">Paired bars with two lines on a second axis</a></h2>
 <p>Did the outcome change because more people are in the high categories, or because the rate within each category changed?</p>
@@ -4897,7 +4897,7 @@ graph export &quot;2021-02.pdf&quot;, replace
 </code></pre></details>
 </article>
 <article class="fig" id="f2021-03" data-t="series_trend" data-y="2021" data-w="two sources over centuries with an open break how has a share moved over centuries when no single source covers them all? long trends, one or several groups two sources over centuries with an open break long trends, one or several groups the top 10 percent through the ages alfani, guido. 2021. &quot;economic inequality in preindustrial times: europe and beyond.&quot; journal of economic literature 59 (1): 3–44. 2021-03">
-<div class="pic"><img src="png/2021-03.png" alt="Two sources over centuries with an open break, drawn with made-up data" loading="lazy" width="650"></div>
+<div class="pic"><img src="png/2021-03.png?v=e1315148" alt="Two sources over centuries with an open break, drawn with made-up data" loading="lazy" width="650"></div>
 <div class="txt"><p class="kind">Long trends, one or several groups · AEA list of 2021</p>
 <h2 class="t"><a href="#f2021-03">Two sources over centuries with an open break</a></h2>
 <p>How has a share moved over centuries when no single source covers them all?</p>
@@ -4969,7 +4969,7 @@ graph export &quot;2021-03.pdf&quot;, replace
 </code></pre></details>
 </article>
 <article class="fig" id="f2021-04" data-t="series_trend" data-y="2021" data-w="actual and counterfactual series, arrows split the rise how much of the rise since a base year comes from one part of the total? long trends, one or several groups actual and counterfactual series, arrows split the rise long trends, one or several groups business incomes at the top kopczuk, wojciech, and eric zwick. 2020. &quot;business incomes at the top.&quot; journal of economic perspectives 34 (4): 27–51. 2021-04">
-<div class="pic"><img src="png/2021-04.png" alt="Actual and counterfactual series, arrows split the rise, drawn with made-up data" loading="lazy" width="650"></div>
+<div class="pic"><img src="png/2021-04.png?v=2b555a0c" alt="Actual and counterfactual series, arrows split the rise, drawn with made-up data" loading="lazy" width="650"></div>
 <div class="txt"><p class="kind">Long trends, one or several groups · AEA list of 2021</p>
 <h2 class="t"><a href="#f2021-04">Actual and counterfactual series, arrows split the rise</a></h2>
 <p>How much of the rise since a base year comes from one part of the total?</p>
@@ -5070,7 +5070,7 @@ graph export &quot;2021-04.pdf&quot;, replace
 </code></pre></details>
 </article>
 <article class="fig" id="f2021-05" data-t="threshold_density" data-y="2021" data-w="binned distribution with a fit on each side of a threshold is there a jump in the distribution at a threshold? distribution around a threshold binned distribution with a fit on each side of a threshold distribution around a threshold relative income in households zinovyeva, natalia, and maryna tverdostup. 2021. &quot;gender identity, coworking spouses, and relative income within households.&quot; american economic journal: applied economics 13 (4): 258–284. 2021-05">
-<div class="pic"><img src="png/2021-05.png" alt="Binned distribution with a fit on each side of a threshold, drawn with made-up data" loading="lazy" width="650"></div>
+<div class="pic"><img src="png/2021-05.png?v=9bd33384" alt="Binned distribution with a fit on each side of a threshold, drawn with made-up data" loading="lazy" width="650"></div>
 <div class="txt"><p class="kind">Distribution around a threshold · AEA list of 2021</p>
 <h2 class="t"><a href="#f2021-05">Binned distribution with a fit on each side of a threshold</a></h2>
 <p>Is there a jump in the distribution at a threshold?</p>
@@ -5162,7 +5162,7 @@ graph export &quot;2021-05.pdf&quot;, replace
 </code></pre></details>
 </article>
 <article class="fig" id="f2021-06" data-t="coef_groups" data-y="2021" data-w="one estimate and interval per quartile does the effect grow or shrink from the lowest to the highest quartile of a group variable? estimates by group or quartile one estimate and interval per quartile estimates by group or quartile trickle down corruption ajzenman, nicolás. 2021. &quot;the power of example: corruption spurs corruption.&quot; american economic journal: applied economics 13 (2): 230–257. 2021-06">
-<div class="pic"><img src="png/2021-06.png" alt="One estimate and interval per quartile, drawn with made-up data" loading="lazy" width="650"></div>
+<div class="pic"><img src="png/2021-06.png?v=cb5b5706" alt="One estimate and interval per quartile, drawn with made-up data" loading="lazy" width="650"></div>
 <div class="txt"><p class="kind">Estimates by group or quartile · AEA list of 2021</p>
 <h2 class="t"><a href="#f2021-06">One estimate and interval per quartile</a></h2>
 <p>Does the effect grow or shrink from the lowest to the highest quartile of a group variable?</p>
@@ -5226,7 +5226,7 @@ graph export &quot;2021-06.pdf&quot;, replace
 </code></pre></details>
 </article>
 <article class="fig" id="f2021-07" data-t="bars" data-y="2021" data-w="paired bars above and below zero, two groups where did each group gain and lose, and was the change larger for one group? bars by group paired bars above and below zero, two groups bars by group how covid-19 exacerbated the gender gap in academia deryugina, tatyana, olga shurchkov, and jenna stearns. 2021. &quot;covid-19 disruptions disproportionately affect female academics.&quot; aea papers and proceedings 111: 164–168. 2021-07">
-<div class="pic"><img src="png/2021-07.png" alt="Paired bars above and below zero, two groups, drawn with made-up data" loading="lazy" width="650"></div>
+<div class="pic"><img src="png/2021-07.png?v=f2f79152" alt="Paired bars above and below zero, two groups, drawn with made-up data" loading="lazy" width="650"></div>
 <div class="txt"><p class="kind">Bars by group · AEA list of 2021</p>
 <h2 class="t"><a href="#f2021-07">Paired bars above and below zero, two groups</a></h2>
 <p>Where did each group gain and lose, and was the change larger for one group?</p>
@@ -5305,7 +5305,7 @@ graph export &quot;2021-07.pdf&quot;, replace
 </code></pre></details>
 </article>
 <article class="fig" id="f2021-08" data-t="binscatter" data-y="2021" data-w="binned means joined by lines, with a 45 degree line how much steeper does the link become when the x-variable is measured in another way? binned scatter with a fit, by group binned means joined by lines, with a 45 degree line binned scatter with a fit, by group building a family dynasty adermon, adrian, mikael lindahl, and mårten palme. 2021. &quot;dynastic human capital, inequality, and intergenerational mobility.&quot; american economic review 111 (5): 1523–1548. 2021-08">
-<div class="pic"><img src="png/2021-08.png" alt="Binned means joined by lines, with a 45 degree line, drawn with made-up data" loading="lazy" width="650"></div>
+<div class="pic"><img src="png/2021-08.png?v=05d4ffa3" alt="Binned means joined by lines, with a 45 degree line, drawn with made-up data" loading="lazy" width="650"></div>
 <div class="txt"><p class="kind">Binned scatter with a fit, by group · AEA list of 2021</p>
 <h2 class="t"><a href="#f2021-08">Binned means joined by lines, with a 45 degree line</a></h2>
 <p>How much steeper does the link become when the x-variable is measured in another way?</p>
@@ -5390,7 +5390,7 @@ graph export &quot;2021-08.pdf&quot;, replace
 </code></pre></details>
 </article>
 <article class="fig" id="f2021-09" data-t="event_study" data-y="2021" data-w="joined estimates in a grey band with an outline how does the effect move from period to period, and when is it different from zero? event study with intervals joined estimates in a grey band with an outline event study with intervals increasing access to knowledge biasi, barbara, and petra moser. 2021. &quot;effects of copyrights on science: evidence from the wwii book republication program.&quot; american economic journal: microeconomics 13 (4): 218–260. 2021-09">
-<div class="pic"><img src="png/2021-09.png" alt="Joined estimates in a grey band with an outline, drawn with made-up data" loading="lazy" width="650"></div>
+<div class="pic"><img src="png/2021-09.png?v=e0a09f9c" alt="Joined estimates in a grey band with an outline, drawn with made-up data" loading="lazy" width="650"></div>
 <div class="txt"><p class="kind">Event study with intervals · AEA list of 2021</p>
 <h2 class="t"><a href="#f2021-09">Joined estimates in a grey band with an outline</a></h2>
 <p>How does the effect move from period to period, and when is it different from zero?</p>
@@ -5468,7 +5468,7 @@ graph export &quot;2021-09.pdf&quot;, replace
 </code></pre></details>
 </article>
 <article class="fig" id="f2021-10" data-t="event_lines" data-y="2021" data-w="event paths: colour for group, fill for kind do two groups part after an event, and does the gap depend on the kind of unit? paths around an event, several groups event paths: colour for group, fill for kind paths around an event, several groups understanding the child penalty kleven, henrik, camille landais, and jakob egholt søgaard. 2021. &quot;does biology drive child penalties? evidence from biological and adoptive families.&quot; american economic review: insights 3 (2): 183–198. 2021-10">
-<div class="pic"><img src="png/2021-10.png" alt="Event paths: colour for group, fill for kind, drawn with made-up data" loading="lazy" width="650"></div>
+<div class="pic"><img src="png/2021-10.png?v=d626939a" alt="Event paths: colour for group, fill for kind, drawn with made-up data" loading="lazy" width="650"></div>
 <div class="txt"><p class="kind">Paths around an event, several groups · AEA list of 2021</p>
 <h2 class="t"><a href="#f2021-10">Event paths: colour for group, fill for kind</a></h2>
 <p>Do two groups part after an event, and does the gap depend on the kind of unit?</p>

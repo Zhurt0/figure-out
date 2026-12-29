@@ -1,5 +1,5 @@
 """Builds the site: index.html, figures.json, the skill and its zip, from content/ (charts.json, types.json, notes/, SKILL.src.md) and do/, png/.   python3 build.py"""
-import difflib, html, io, json, re, zipfile
+import difflib, hashlib, html, io, json, re, zipfile
 from pathlib import Path
 R = Path(__file__).resolve().parent; C = R / "content"; e = html.escape
 SITE = json.loads((C / "site.json").read_text())
@@ -25,6 +25,7 @@ with zipfile.ZipFile(buf, "w", zipfile.ZIP_DEFLATED) as z:      # a fixed date: 
     for name, body in [("SKILL.md", skill), ("figures.json", (R / "figures.json").read_text())] + [(f["do_file"], (R / f["do_file"]).read_text()) for f in F]:
         i = zipfile.ZipInfo("aea-featured-graph/" + name, (2026, 1, 1, 0, 0, 0)); i.compress_type = zipfile.ZIP_DEFLATED; i.external_attr = 0o644 << 16; z.writestr(i, body)
 (R / "aea-featured-graph.zip").write_bytes(buf.getvalue())
+pic = lambda path: f'{path}?v={hashlib.md5((R / path).read_bytes()).hexdigest()[:8]}'      # a changed picture gets a new address, so no browser shows the old one
 link = lambda u, t: f'<a href="{e(u)}" target="_blank" rel="noopener">{t}</a>'
 ZH = json.loads((C / "zh.json").read_text()); page = (C / "page.html").read_text()
 NZ = {c["id"]: json.loads((C / "notes_zh" / f'{c["id"]}.json').read_text()) for c in charts}
@@ -42,7 +43,7 @@ def card(f, zh):
     words = " ".join([n["title"], n["message"], kind, f["title"], f["type_name"], f["aea_title"], f["citation"], f["id"]]).lower()
     differs = f"""<p class="chg"><b>{s("Not as in the original:")}</b> {e(n["differs"])}</p>""" if n["differs"] else ""
     return f'''<article class="fig" id="f{f["id"]}" data-t="{f["type"]}" data-y="{f["list_year"]}" data-w="{e(words)}">
-<div class="pic"><img src="{root}png/{f["id"]}.png" alt="{e(n["title"])}{s(", drawn with made-up data")}" loading="lazy" width="650"></div>
+<div class="pic"><img src="{root}{pic(f"png/{f["id"]}.png")}" alt="{e(n["title"])}{s(", drawn with made-up data")}" loading="lazy" width="650"></div>
 <div class="txt"><p class="kind">{e(kind)} · {s("AEA list of")} {f["list_year"]}</p>
 <h2 class="t"><a href="#f{f["id"]}">{e(n["title"])}</a></h2>
 <p>{e(n["message"])}</p>
@@ -62,7 +63,7 @@ def steps(zh):
         flat = lambda code: [re.sub(r",?\s*///$", "", x).strip() for x in code]      # a line that only got another line after it has not changed
         same = {i for b in difflib.SequenceMatcher(None, flat(old), flat(new), False).get_matching_blocks() for i in range(b.b, b.b + b.size)}
         code = "".join(f"<span{'' if k == 1 or i in same else ' class="new"'}>{e(x)}</span>" for i, x in enumerate(new)); old = new; on = ' class="on"' if k == 1 else ""
-        pics += f'<img{on} src="{root}steps/{k}.png" width="1300" height="945" alt="{e(s["title" + z])}">'
+        pics += f'<img{on} src="{root}{pic(f"steps/{k}.png")}" width="1300" height="945" alt="{e(s["title" + z])}">'
         says += f'<div{on}><h3>{k}. {e(s["title" + z])}</h3><p>{e(s["why" + z])}</p><pre><code>{code}</code></pre></div>'
         nav += f'<button type="button" data-k aria-label="{k}. {e(s["title" + z])}"{' aria-current="step"' if k == 1 else ""}>{k}</button>'
     return f'<div class="nav"><button type="button" class="play">{{{{PLAY}}}}</button>{nav}</div>\n<div class="stage"><div class="pics">{pics}</div><div class="says">{says}</div></div>\n<p class="cite"><b>{s_("Design after")} <a href="#f{c["id"]}">{e(c["figure"])}</a>{s_(" of")}</b> {e(c["citation"])} {link(c["doi"], e(c["doi"].replace("https://doi.org/", "doi:")))}</p>'

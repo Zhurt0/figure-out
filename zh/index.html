@@ -112,14 +112,14 @@ footer { padding: 36px 0 60px; font-size: .9rem; color: var(--soft); } footer p 
 <h2>从 Stata 默认图到期刊水准</h2>
 <p>同一组虚构估计值，画七次。每一步只改一件事，改动的代码行有标记。−1 处的圆圈没有区间：它是基期，设定为零，其他各期都和它比较。</p>
 <div class="nav"><button type="button" class="play">播放</button><button type="button" data-k aria-label="1. Stata 默认图" aria-current="step">1</button><button type="button" data-k aria-label="2. 去掉装饰">2</button><button type="button" data-k aria-label="3. 画出比较的基准">3</button><button type="button" data-k aria-label="4. 一种墨色，清楚的标记">4</button><button type="button" data-k aria-label="5. 标出每一期">5</button><button type="button" data-k aria-label="6. 写明量的是什么">6</button><button type="button" data-k aria-label="7. 给出最重要的数字">7</button></div>
-<div class="stage"><div class="pics"><img class="on" src="../steps/1.png" width="1300" height="945" alt="Stata 默认图"><img src="../steps/2.png" width="1300" height="945" alt="去掉装饰"><img src="../steps/3.png" width="1300" height="945" alt="画出比较的基准"><img src="../steps/4.png" width="1300" height="945" alt="一种墨色，清楚的标记"><img src="../steps/5.png" width="1300" height="945" alt="标出每一期"><img src="../steps/6.png" width="1300" height="945" alt="写明量的是什么"><img src="../steps/7.png" width="1300" height="945" alt="给出最重要的数字"></div><div class="says"><div class="on"><h3>1. Stata 默认图</h3><p>信息都在，但看不出重点：带底色的边框、写着变量名的图例、一条叫 t 的坐标轴。</p><pre><code><span>set scheme s2color</span><span>twoway (scatter b t) (rcap lo hi t)</span></code></pre></div><div><h3>2. 去掉装饰</h3><p>白色背景，不要图例和外框，剩下的都是数据。</p><pre><code><span class="new">set scheme s1color</span><span>twoway (scatter b t) (rcap lo hi t), ///</span><span class="new">    legend(off) graphregion(color(white)) plotregion(lstyle(none))</span></code></pre></div><div><h3>3. 画出比较的基准</h3><p>在零和事件发生处各加一条虚线，读者立刻看到：事件前没有效应，事件后有。</p><pre><code><span>set scheme s1color</span><span>twoway (scatter b t) (rcap lo hi t), ///</span><span>    legend(off) graphregion(color(white)) plotregion(lstyle(none))       ///</span><span class="new">    yline(0, lcolor(&quot;145 145 145&quot;) lpattern(dash))                       ///</span><span class="new">    xline(0, lcolor(&quot;145 145 145&quot;) lpattern(dash))</span></code></pre></div><div><h3>4. 一种墨色，清楚的标记</h3><p>颜色没有传达信息，所以去掉。空心圆压在区间上，一眼就能找到。</p><pre><code><span>set scheme s1color</span><span class="new">twoway (rcap lo hi t, lcolor(&quot;49 49 49&quot;) lwidth(medthick) msize(medium)) ///</span><span class="new">    (scatter b t, msymbol(Oh) msize(large) mlwidth(medthick)             ///</span><span class="new">        mcolor(&quot;49 49 49&quot;)),                                             ///</span><span>    legend(off) graphregion(color(white)) plotregion(lstyle(none))       ///</span><span>    yline(0, lcolor(&quot;145 145 145&quot;) lpattern(dash))                       ///</span><span>    xline(0, lcolor(&quot;145 145 145&quot;) lpattern(dash))</span></code></pre></div><div><h3>5. 标出每一期</h3><p>每期一个标签，带正负号，不用自己数。纵轴数字改为横排。</p><pre><code><span>set scheme s1color</span><span>twoway (rcap lo hi t, lcolor(&quot;49 49 49&quot;) lwidth(medthick) msize(medium)) ///</span><span>    (scatter b t, msymbol(Oh) msize(large) mlwidth(medthick)             ///</span><span>        mcolor(&quot;49 49 49&quot;)),                                             ///</span><span>    legend(off) graphregion(color(white)) plotregion(lstyle(none))       ///</span><span>    yline(0, lcolor(&quot;145 145 145&quot;) lpattern(dash))                       ///</span><span>    xline(0, lcolor(&quot;145 145 145&quot;) lpattern(dash))                       ///</span><span class="new">    xlabel(-6 &quot;-6&quot; -5 &quot;-5&quot; -4 &quot;-4&quot; -3 &quot;-3&quot; -2 &quot;-2&quot; -1 &quot;-1&quot; 0 &quot;0&quot; ///</span><span class="new">        1 &quot;+1&quot; 2 &quot;+2&quot; 3 &quot;+3&quot; 4 &quot;+4&quot; 5 &quot;+5&quot; 6 &quot;+6&quot; 7 &quot;+7&quot; 8 &quot;+8&quot;          ///</span><span class="new">        9 &quot;+9&quot; 10 &quot;+10&quot;, angle(45) labsize(small))                       ///</span><span class="new">    ylabel(, angle(0) labsize(small) nogrid)</span></code></pre></div><div><h3>6. 写明量的是什么</h3><p>两条轴都写上文字和单位，不看正文也能读懂这张图。</p><pre><code><span>set scheme s1color</span><span>twoway (rcap lo hi t, lcolor(&quot;49 49 49&quot;) lwidth(medthick) msize(medium)) ///</span><span>    (scatter b t, msymbol(Oh) msize(large) mlwidth(medthick)             ///</span><span>        mcolor(&quot;49 49 49&quot;)),                                             ///</span><span>    legend(off) graphregion(color(white)) plotregion(lstyle(none))       ///</span><span>    yline(0, lcolor(&quot;145 145 145&quot;) lpattern(dash))                       ///</span><span>    xline(0, lcolor(&quot;145 145 145&quot;) lpattern(dash))                       ///</span><span>    xlabel(-6 &quot;-6&quot; -5 &quot;-5&quot; -4 &quot;-4&quot; -3 &quot;-3&quot; -2 &quot;-2&quot; -1 &quot;-1&quot; 0 &quot;0&quot; ///</span><span>        1 &quot;+1&quot; 2 &quot;+2&quot; 3 &quot;+3&quot; 4 &quot;+4&quot; 5 &quot;+5&quot; 6 &quot;+6&quot; 7 &quot;+7&quot; 8 &quot;+8&quot;          ///</span><span>        9 &quot;+9&quot; 10 &quot;+10&quot;, angle(45) labsize(small))                       ///</span><span>    ylabel(, angle(0) labsize(small) nogrid)                             ///</span><span class="new">    xtitle(&quot;Years since the event&quot;)                                      ///</span><span class="new">    ytitle(&quot;Effect on the outcome (percentage points)&quot;)</span></code></pre></div><div><h3>7. 给出最重要的数字</h3><p>平均效应写在空白的角落，来源写在图下。这就是 2026-01 的设计，只是用一个基期；原图有两个。</p><pre><code><span>set scheme s1color</span><span>twoway (rcap lo hi t, lcolor(&quot;49 49 49&quot;) lwidth(medthick) msize(medium)) ///</span><span>    (scatter b t, msymbol(Oh) msize(large) mlwidth(medthick)             ///</span><span>        mcolor(&quot;49 49 49&quot;)),                                             ///</span><span>    legend(off) graphregion(color(white)) plotregion(lstyle(none))       ///</span><span>    yline(0, lcolor(&quot;145 145 145&quot;) lpattern(dash))                       ///</span><span>    xline(0, lcolor(&quot;145 145 145&quot;) lpattern(dash))                       ///</span><span>    xlabel(-6 &quot;-6&quot; -5 &quot;-5&quot; -4 &quot;-4&quot; -3 &quot;-3&quot; -2 &quot;-2&quot; -1 &quot;-1&quot; 0 &quot;0&quot; ///</span><span>        1 &quot;+1&quot; 2 &quot;+2&quot; 3 &quot;+3&quot; 4 &quot;+4&quot; 5 &quot;+5&quot; 6 &quot;+6&quot; 7 &quot;+7&quot; 8 &quot;+8&quot;          ///</span><span>        9 &quot;+9&quot; 10 &quot;+10&quot;, angle(45) labsize(small))                       ///</span><span>    ylabel(, angle(0) labsize(small) nogrid)                             ///</span><span>    xtitle(&quot;Years since the event&quot;)                                      ///</span><span>    ytitle(&quot;Effect on the outcome (percentage points)&quot;)                  ///</span><span class="new">    text(-.4 10 &quot;Average effect: 1.07&quot;, placement(w) size(small))        ///</span><span class="new">    note(&quot;Made-up data. Design after Andersen, Colmsjö, Parise, and Peijnenburg (2026), Figure 1.&quot;, ///</span><span class="new">        size(vsmall) color(gs8)) xsize(6.5) ysize(4.8)</span></code></pre></div></div></div>
+<div class="stage"><div class="pics"><img class="on" src="../steps/1.png?v=19980be6" width="1300" height="945" alt="Stata 默认图"><img src="../steps/2.png?v=a97b5ba6" width="1300" height="945" alt="去掉装饰"><img src="../steps/3.png?v=f5afa76b" width="1300" height="945" alt="画出比较的基准"><img src="../steps/4.png?v=8ab20cd4" width="1300" height="945" alt="一种墨色，清楚的标记"><img src="../steps/5.png?v=0f9e8f8a" width="1300" height="945" alt="标出每一期"><img src="../steps/6.png?v=1fd5fd40" width="1300" height="945" alt="写明量的是什么"><img src="../steps/7.png?v=7d505bef" width="1300" height="945" alt="给出最重要的数字"></div><div class="says"><div class="on"><h3>1. Stata 默认图</h3><p>信息都在，但看不出重点：带底色的边框、写着变量名的图例、一条叫 t 的坐标轴。</p><pre><code><span>set scheme s2color</span><span>twoway (scatter b t) (rcap lo hi t)</span></code></pre></div><div><h3>2. 去掉装饰</h3><p>白色背景，不要图例和外框，剩下的都是数据。</p><pre><code><span class="new">set scheme s1color</span><span>twoway (scatter b t) (rcap lo hi t), ///</span><span class="new">    legend(off) graphregion(color(white)) plotregion(lstyle(none))</span></code></pre></div><div><h3>3. 画出比较的基准</h3><p>在零和事件发生处各加一条虚线，读者立刻看到：事件前没有效应，事件后有。</p><pre><code><span>set scheme s1color</span><span>twoway (scatter b t) (rcap lo hi t), ///</span><span>    legend(off) graphregion(color(white)) plotregion(lstyle(none))       ///</span><span class="new">    yline(0, lcolor(&quot;145 145 145&quot;) lpattern(dash))                       ///</span><span class="new">    xline(0, lcolor(&quot;145 145 145&quot;) lpattern(dash))</span></code></pre></div><div><h3>4. 一种墨色，清楚的标记</h3><p>颜色没有传达信息，所以去掉。空心圆压在区间上，一眼就能找到。</p><pre><code><span>set scheme s1color</span><span class="new">twoway (rcap lo hi t, lcolor(&quot;49 49 49&quot;) lwidth(medthick) msize(medium)) ///</span><span class="new">    (scatter b t, msymbol(Oh) msize(large) mlwidth(medthick)             ///</span><span class="new">        mcolor(&quot;49 49 49&quot;)),                                             ///</span><span>    legend(off) graphregion(color(white)) plotregion(lstyle(none))       ///</span><span>    yline(0, lcolor(&quot;145 145 145&quot;) lpattern(dash))                       ///</span><span>    xline(0, lcolor(&quot;145 145 145&quot;) lpattern(dash))</span></code></pre></div><div><h3>5. 标出每一期</h3><p>每期一个标签，带正负号，不用自己数。纵轴数字改为横排。</p><pre><code><span>set scheme s1color</span><span>twoway (rcap lo hi t, lcolor(&quot;49 49 49&quot;) lwidth(medthick) msize(medium)) ///</span><span>    (scatter b t, msymbol(Oh) msize(large) mlwidth(medthick)             ///</span><span>        mcolor(&quot;49 49 49&quot;)),                                             ///</span><span>    legend(off) graphregion(color(white)) plotregion(lstyle(none))       ///</span><span>    yline(0, lcolor(&quot;145 145 145&quot;) lpattern(dash))                       ///</span><span>    xline(0, lcolor(&quot;145 145 145&quot;) lpattern(dash))                       ///</span><span class="new">    xlabel(-6 &quot;-6&quot; -5 &quot;-5&quot; -4 &quot;-4&quot; -3 &quot;-3&quot; -2 &quot;-2&quot; -1 &quot;-1&quot; 0 &quot;0&quot; ///</span><span class="new">        1 &quot;+1&quot; 2 &quot;+2&quot; 3 &quot;+3&quot; 4 &quot;+4&quot; 5 &quot;+5&quot; 6 &quot;+6&quot; 7 &quot;+7&quot; 8 &quot;+8&quot;          ///</span><span class="new">        9 &quot;+9&quot; 10 &quot;+10&quot;, angle(45) labsize(small))                       ///</span><span class="new">    ylabel(, angle(0) labsize(small) nogrid)</span></code></pre></div><div><h3>6. 写明量的是什么</h3><p>两条轴都写上文字和单位，不看正文也能读懂这张图。</p><pre><code><span>set scheme s1color</span><span>twoway (rcap lo hi t, lcolor(&quot;49 49 49&quot;) lwidth(medthick) msize(medium)) ///</span><span>    (scatter b t, msymbol(Oh) msize(large) mlwidth(medthick)             ///</span><span>        mcolor(&quot;49 49 49&quot;)),                                             ///</span><span>    legend(off) graphregion(color(white)) plotregion(lstyle(none))       ///</span><span>    yline(0, lcolor(&quot;145 145 145&quot;) lpattern(dash))                       ///</span><span>    xline(0, lcolor(&quot;145 145 145&quot;) lpattern(dash))                       ///</span><span>    xlabel(-6 &quot;-6&quot; -5 &quot;-5&quot; -4 &quot;-4&quot; -3 &quot;-3&quot; -2 &quot;-2&quot; -1 &quot;-1&quot; 0 &quot;0&quot; ///</span><span>        1 &quot;+1&quot; 2 &quot;+2&quot; 3 &quot;+3&quot; 4 &quot;+4&quot; 5 &quot;+5&quot; 6 &quot;+6&quot; 7 &quot;+7&quot; 8 &quot;+8&quot;          ///</span><span>        9 &quot;+9&quot; 10 &quot;+10&quot;, angle(45) labsize(small))                       ///</span><span>    ylabel(, angle(0) labsize(small) nogrid)                             ///</span><span class="new">    xtitle(&quot;Years since the event&quot;)                                      ///</span><span class="new">    ytitle(&quot;Effect on the outcome (percentage points)&quot;)</span></code></pre></div><div><h3>7. 给出最重要的数字</h3><p>平均效应写在空白的角落，来源写在图下。这就是 2026-01 的设计，只是用一个基期；原图有两个。</p><pre><code><span>set scheme s1color</span><span>twoway (rcap lo hi t, lcolor(&quot;49 49 49&quot;) lwidth(medthick) msize(medium)) ///</span><span>    (scatter b t, msymbol(Oh) msize(large) mlwidth(medthick)             ///</span><span>        mcolor(&quot;49 49 49&quot;)),                                             ///</span><span>    legend(off) graphregion(color(white)) plotregion(lstyle(none))       ///</span><span>    yline(0, lcolor(&quot;145 145 145&quot;) lpattern(dash))                       ///</span><span>    xline(0, lcolor(&quot;145 145 145&quot;) lpattern(dash))                       ///</span><span>    xlabel(-6 &quot;-6&quot; -5 &quot;-5&quot; -4 &quot;-4&quot; -3 &quot;-3&quot; -2 &quot;-2&quot; -1 &quot;-1&quot; 0 &quot;0&quot; ///</span><span>        1 &quot;+1&quot; 2 &quot;+2&quot; 3 &quot;+3&quot; 4 &quot;+4&quot; 5 &quot;+5&quot; 6 &quot;+6&quot; 7 &quot;+7&quot; 8 &quot;+8&quot;          ///</span><span>        9 &quot;+9&quot; 10 &quot;+10&quot;, angle(45) labsize(small))                       ///</span><span>    ylabel(, angle(0) labsize(small) nogrid)                             ///</span><span>    xtitle(&quot;Years since the event&quot;)                                      ///</span><span>    ytitle(&quot;Effect on the outcome (percentage points)&quot;)                  ///</span><span class="new">    text(-.4 10 &quot;Average effect: 1.07&quot;, placement(w) size(small))        ///</span><span class="new">    note(&quot;Made-up data. Design after Andersen, Colmsjö, Parise, and Peijnenburg (2026), Figure 1.&quot;, ///</span><span class="new">        size(vsmall) color(gs8)) xsize(6.5) ysize(4.8)</span></code></pre></div></div></div>
 <p class="cite"><b>设计参照 <a href="#f2026-01">Figure 1</a>，出自</b> Andersen, Steffen, Elin Colmsjö, Gianpaolo Parise, and Kim Peijnenburg. 2026. &quot;Breaking Bad: How Health Shocks Prompt Crime.&quot; American Economic Journal: Applied Economics 18 (1): 88–119. <a href="https://doi.org/10.1257/app.20220769" target="_blank" rel="noopener">doi:10.1257/app.20220769</a></p>
 </section>
 <div class="tools"><div class="w"><input id="q" type="search" placeholder="搜索图形、作者或主题" aria-label="搜索图表" autocomplete="off"><select id="y" aria-label="榜单年份"><option value="">全部年份</option><option>2026</option><option>2025</option><option>2024</option><option>2023</option><option>2022</option><option>2021</option></select><span class="count" id="n" aria-live="polite">60 张图</span></div></div>
 <main class="w">
 <div class="chips" role="group" aria-label="图形类型"><button type="button" class="chip" data-t="" aria-pressed="true">全部 <i>60</i></button><button type="button" class="chip" data-t="event_study" aria-pressed="false">事件研究图（带区间） <i>13</i></button><button type="button" class="chip" data-t="effect_path" aria-pressed="false">处理后各期或各年龄的效应 <i>3</i></button><button type="button" class="chip" data-t="event_lines" aria-pressed="false">事件前后多组走势 <i>3</i></button><button type="button" class="chip" data-t="series_shock" aria-pressed="false">冲击前后的时间序列 <i>6</i></button><button type="button" class="chip" data-t="series_trend" aria-pressed="false">长期趋势（一组或多组） <i>11</i></button><button type="button" class="chip" data-t="synthetic" aria-pressed="false">处理单位与加权对照 <i>1</i></button><button type="button" class="chip" data-t="binscatter" aria-pressed="false">分组分箱散点与拟合线 <i>3</i></button><button type="button" class="chip" data-t="rd" aria-pressed="false">断点回归 <i>3</i></button><button type="button" class="chip" data-t="threshold_density" aria-pressed="false">门槛附近的分布 <i>1</i></button><button type="button" class="chip" data-t="coef_groups" aria-pressed="false">按组或分位的估计值 <i>2</i></button><button type="button" class="chip" data-t="bars" aria-pressed="false">分组柱状图 <i>4</i></button><button type="button" class="chip" data-t="quantile" aria-pressed="false">沿分布的效应 <i>1</i></button><button type="button" class="chip" data-t="dose_profile" aria-pressed="false">结果随剂量变化（分组） <i>3</i></button><button type="button" class="chip" data-t="stacked_area" aria-pressed="false">堆积面积图 <i>1</i></button><button type="button" class="chip" data-t="cdf" aria-pressed="false">累积分布 <i>1</i></button><button type="button" class="chip" data-t="raincloud" aria-pressed="false">散点、箱线与密度合图 <i>1</i></button><button type="button" class="chip" data-t="labelled_scatter" aria-pressed="false">标注名称的散点图 <i>2</i></button><button type="button" class="chip" data-t="map" aria-pressed="false">地图 <i>1</i></button></div>
 <article class="fig" id="f2026-01" data-t="event_study" data-y="2026" data-w="标出两个基期的事件研究图 事件之后结果变量是否变动，之前是否平稳？ 事件研究图（带区间） event study with two marked base periods event study with intervals the hidden social costs of cancer andersen, steffen, elin colmsjö, gianpaolo parise, and kim peijnenburg. 2026. &quot;breaking bad: how health shocks prompt crime.&quot; american economic journal: applied economics 18 (1): 88–119. 2026-01">
-<div class="pic"><img src="../png/2026-01.png" alt="标出两个基期的事件研究图，用虚构数据绘制" loading="lazy" width="650"></div>
+<div class="pic"><img src="../png/2026-01.png?v=498f271f" alt="标出两个基期的事件研究图，用虚构数据绘制" loading="lazy" width="650"></div>
 <div class="txt"><p class="kind">事件研究图（带区间） · AEA 榜单 2026</p>
 <h2 class="t"><a href="#f2026-01">标出两个基期的事件研究图</a></h2>
 <p>事件之后结果变量是否变动，之前是否平稳？</p>
@@ -197,7 +197,7 @@ graph export &quot;2026-01.pdf&quot;, replace
 </code></pre></details>
 </article>
 <article class="fig" id="f2026-02" data-t="bars" data-y="2026" data-w="两个分图的下垂条形，下方列检验 一组的损失是否比另一组大？两类事件之后是否都如此？ 分组柱状图 hanging bars in two panels, tests printed below bars by group the effect of parental death on individual earnings jensen, mathias fjællegaard, and ning zhang. 2026. &quot;effects of parental death on labor market outcomes.&quot; american economic review 116 (5): 1811–1836. 2026-02">
-<div class="pic"><img src="../png/2026-02.png" alt="两个分图的下垂条形，下方列检验，用虚构数据绘制" loading="lazy" width="650"></div>
+<div class="pic"><img src="../png/2026-02.png?v=5fe60ad5" alt="两个分图的下垂条形，下方列检验，用虚构数据绘制" loading="lazy" width="650"></div>
 <div class="txt"><p class="kind">分组柱状图 · AEA 榜单 2026</p>
 <h2 class="t"><a href="#f2026-02">两个分图的下垂条形，下方列检验</a></h2>
 <p>一组的损失是否比另一组大？两类事件之后是否都如此？</p>
@@ -305,7 +305,7 @@ graph export &quot;2026-02.pdf&quot;, replace
 </code></pre></details>
 </article>
 <article class="fig" id="f2026-03" data-t="event_study" data-y="2026" data-w="三组并排的事件研究图 三个组的效应如何同时随时间演变？ 事件研究图（带区间） event study with three groups side by side event study with intervals devolving power to local governments dahis, ricardo, and christiane szerman. 2026. &quot;decentralizing development: the economic impacts of government splits.&quot; american economic journal: applied economics 18 (3): 220–253. 2026-03">
-<div class="pic"><img src="../png/2026-03.png" alt="三组并排的事件研究图，用虚构数据绘制" loading="lazy" width="650"></div>
+<div class="pic"><img src="../png/2026-03.png?v=1e59671a" alt="三组并排的事件研究图，用虚构数据绘制" loading="lazy" width="650"></div>
 <div class="txt"><p class="kind">事件研究图（带区间） · AEA 榜单 2026</p>
 <h2 class="t"><a href="#f2026-03">三组并排的事件研究图</a></h2>
 <p>三个组的效应如何同时随时间演变？</p>
@@ -400,7 +400,7 @@ graph export &quot;2026-03.pdf&quot;, replace
 </code></pre></details>
 </article>
 <article class="fig" id="f2026-04" data-t="binscatter" data-y="2026" data-w="对数轴分箱散点图，斜率入图例 两个变量之间的斜率，是否在一组中比另一组更陡？ 分组分箱散点与拟合线 binned means on a log axis, slopes in the legend binned scatter with a fit, by group resource misallocation bloom, nicholas, leonardo iacovone, mariana pereira-lópez, and john van reenen. 2026. &quot;management and misallocation in mexico.&quot; american economic journal: macroeconomics 18 (2): 429–456. 2026-04">
-<div class="pic"><img src="../png/2026-04.png" alt="对数轴分箱散点图，斜率入图例，用虚构数据绘制" loading="lazy" width="650"></div>
+<div class="pic"><img src="../png/2026-04.png?v=4a03b636" alt="对数轴分箱散点图，斜率入图例，用虚构数据绘制" loading="lazy" width="650"></div>
 <div class="txt"><p class="kind">分组分箱散点与拟合线 · AEA 榜单 2026</p>
 <h2 class="t"><a href="#f2026-04">对数轴分箱散点图，斜率入图例</a></h2>
 <p>两个变量之间的斜率，是否在一组中比另一组更陡？</p>
@@ -495,7 +495,7 @@ graph export &quot;2026-04.pdf&quot;, replace
 </code></pre></details>
 </article>
 <article class="fig" id="f2026-05" data-t="stacked_area" data-y="2026" data-w="均等线上下的堆叠层，对数刻度 两组之间的差距由哪些部分构成，这些部分如何变化？ 堆积面积图 stacked layers below and above parity, log scale stacked areas measuring welfare brouillette, jean-félix, charles i. jones, and peter j. klenow. 2025. &quot;race and economic well-being in the united states.&quot; american economic review: insights 7 (4): 429–446. 2026-05">
-<div class="pic"><img src="../png/2026-05.png" alt="均等线上下的堆叠层，对数刻度，用虚构数据绘制" loading="lazy" width="650"></div>
+<div class="pic"><img src="../png/2026-05.png?v=8f3ee65e" alt="均等线上下的堆叠层，对数刻度，用虚构数据绘制" loading="lazy" width="650"></div>
 <div class="txt"><p class="kind">堆积面积图 · AEA 榜单 2026</p>
 <h2 class="t"><a href="#f2026-05">均等线上下的堆叠层，对数刻度</a></h2>
 <p>两组之间的差距由哪些部分构成，这些部分如何变化？</p>
@@ -587,7 +587,7 @@ graph export &quot;2026-05.pdf&quot;, replace
 </code></pre></details>
 </article>
 <article class="fig" id="f2026-06" data-t="series_shock" data-y="2026" data-w="左边两组，右边三种状态的变化 冲击之后两个组的境况如何，人们转入了哪些状态？ 冲击前后的时间序列 two groups beside three states, change since the start series around a dated shock the effects of remote work on the disability employment gap bloom, nicholas, gordon b. dahl, and dan-olof rooth. 2026. &quot;work from home and disability employment.&quot; american economic review: insights 8 (2): 179–195. 2026-06">
-<div class="pic"><img src="../png/2026-06.png" alt="左边两组，右边三种状态的变化，用虚构数据绘制" loading="lazy" width="650"></div>
+<div class="pic"><img src="../png/2026-06.png?v=867aa75e" alt="左边两组，右边三种状态的变化，用虚构数据绘制" loading="lazy" width="650"></div>
 <div class="txt"><p class="kind">冲击前后的时间序列 · AEA 榜单 2026</p>
 <h2 class="t"><a href="#f2026-06">左边两组，右边三种状态的变化</a></h2>
 <p>冲击之后两个组的境况如何，人们转入了哪些状态？</p>
@@ -680,7 +680,7 @@ graph export &quot;2026-06.pdf&quot;, replace
 </code></pre></details>
 </article>
 <article class="fig" id="f2026-07" data-t="effect_path" data-y="2026" data-w="一组的效应及其与另一组之差 一组的效应是否也与另一组的效应不同？ 处理后各期或各年龄的效应 effect in one group, and its gap to the other effect by age or time since treatment technological change and the transformation of women&#x27;s work in the twentieth century ager, philipp, marc goñi, and kjell g. salvanes. 2026. &quot;gender-biased technological change: milking machines and the exodus of women from farming.&quot; american economic review 116 (1): 246–286. 2026-07">
-<div class="pic"><img src="../png/2026-07.png" alt="一组的效应及其与另一组之差，用虚构数据绘制" loading="lazy" width="650"></div>
+<div class="pic"><img src="../png/2026-07.png?v=a22a1468" alt="一组的效应及其与另一组之差，用虚构数据绘制" loading="lazy" width="650"></div>
 <div class="txt"><p class="kind">处理后各期或各年龄的效应 · AEA 榜单 2026</p>
 <h2 class="t"><a href="#f2026-07">一组的效应及其与另一组之差</a></h2>
 <p>一组的效应是否也与另一组的效应不同？</p>
@@ -765,7 +765,7 @@ graph export &quot;2026-07.pdf&quot;, replace
 </code></pre></details>
 </article>
 <article class="fig" id="f2026-08" data-t="quantile" data-y="2026" data-w="五组的分位数效应与浅色带 差距是在分布底部更大，还是在顶部更大？ 沿分布的效应 effects by quantile for five groups with pale bands effects along the distribution gender and income carpenter, christopher s., donn feir, krishna pendakur, and casey warman. 2026. &quot;nonbinary and transgender identities and earnings: evidence from a national census.&quot; american economic review: insights 8 (1): 36–52. 2026-08">
-<div class="pic"><img src="../png/2026-08.png" alt="五组的分位数效应与浅色带，用虚构数据绘制" loading="lazy" width="650"></div>
+<div class="pic"><img src="../png/2026-08.png?v=65e40865" alt="五组的分位数效应与浅色带，用虚构数据绘制" loading="lazy" width="650"></div>
 <div class="txt"><p class="kind">沿分布的效应 · AEA 榜单 2026</p>
 <h2 class="t"><a href="#f2026-08">五组的分位数效应与浅色带</a></h2>
 <p>差距是在分布底部更大，还是在顶部更大？</p>
@@ -854,7 +854,7 @@ graph export &quot;2026-08.pdf&quot;, replace
 </code></pre></details>
 </article>
 <article class="fig" id="f2026-09" data-t="coef_groups" data-y="2026" data-w="两个分图的四分位组效应，点相连 沿着两个不同的特征，效应从低到高是否变化？ 按组或分位的估计值 effects by quartile in two panels, dots joined estimates by group or quartile the effects of tariffs on consumer credit terms hankins, kristine w., morteza momeni, and david sovich. 2026. &quot;consumer credit and the incidence of tariffs: evidence from the auto industry.&quot; american economic review 116 (2): 627–673. 2026-09">
-<div class="pic"><img src="../png/2026-09.png" alt="两个分图的四分位组效应，点相连，用虚构数据绘制" loading="lazy" width="650"></div>
+<div class="pic"><img src="../png/2026-09.png?v=b57bc6e2" alt="两个分图的四分位组效应，点相连，用虚构数据绘制" loading="lazy" width="650"></div>
 <div class="txt"><p class="kind">按组或分位的估计值 · AEA 榜单 2026</p>
 <h2 class="t"><a href="#f2026-09">两个分图的四分位组效应，点相连</a></h2>
 <p>沿着两个不同的特征，效应从低到高是否变化？</p>
@@ -927,7 +927,7 @@ graph export &quot;2026-09.pdf&quot;, replace
 </code></pre></details>
 </article>
 <article class="fig" id="f2026-10" data-t="event_study" data-y="2026" data-w="先看总体，再按两种方式拆分 平均效应是否掩盖了不同时期之间或不同组之间的差异？ 事件研究图（带区间） event study for all, then split two ways event study with intervals unionization and wage inequality baker, michael, yosh halberstam, kory kroft, alexandre mas, and derek messacar. 2026. &quot;the impact of unions on the wage distribution: evidence from higher education.&quot; american economic review: insights 8 (2): 196–213. 2026-10">
-<div class="pic"><img src="../png/2026-10.png" alt="先看总体，再按两种方式拆分，用虚构数据绘制" loading="lazy" width="650"></div>
+<div class="pic"><img src="../png/2026-10.png?v=3232d643" alt="先看总体，再按两种方式拆分，用虚构数据绘制" loading="lazy" width="650"></div>
 <div class="txt"><p class="kind">事件研究图（带区间） · AEA 榜单 2026</p>
 <h2 class="t"><a href="#f2026-10">先看总体，再按两种方式拆分</a></h2>
 <p>平均效应是否掩盖了不同时期之间或不同组之间的差异？</p>
@@ -1054,7 +1054,7 @@ graph export &quot;2026-10.pdf&quot;, replace
 </code></pre></details>
 </article>
 <article class="fig" id="f2025-01" data-t="series_trend" data-y="2025" data-w="六个小分图共用一条对照线 长期来看，各组与同一个对照组相比如何？ 长期趋势（一组或多组） six small panels with the same comparison line long trends, one or several groups the immigration–crime link abramitzky, ran, leah boustan, elisa jácome, santiago pérez, and juan david torres. 2024. &quot;law-abiding immigrants: the incarceration gap between immigrants and the us-born, 1870–2020.&quot; american economic review: insights 6 (4): 453–471. 2025-01">
-<div class="pic"><img src="../png/2025-01.png" alt="六个小分图共用一条对照线，用虚构数据绘制" loading="lazy" width="650"></div>
+<div class="pic"><img src="../png/2025-01.png?v=f9c6fa8b" alt="六个小分图共用一条对照线，用虚构数据绘制" loading="lazy" width="650"></div>
 <div class="txt"><p class="kind">长期趋势（一组或多组） · AEA 榜单 2025</p>
 <h2 class="t"><a href="#f2025-01">六个小分图共用一条对照线</a></h2>
 <p>长期来看，各组与同一个对照组相比如何？</p>
@@ -1146,7 +1146,7 @@ graph export &quot;2025-01.pdf&quot;, replace
 </code></pre></details>
 </article>
 <article class="fig" id="f2025-02" data-t="series_shock" data-y="2025" data-w="上图比率点，下图两个组成部分 比率在事件发生时跳升，是哪个组成部分变了？ 冲击前后的时间序列 ratio as dots above its two parts, three event lines series around a dated shock the george floyd effect ang, desmond, panka bencsik, jesse bruhn, and ellora derenoncourt. 2025. &quot;community engagement with law enforcement after high-profile acts of police violence.&quot; american economic review: insights 7 (1): 124–140. 2025-02">
-<div class="pic"><img src="../png/2025-02.png" alt="上图比率点，下图两个组成部分，用虚构数据绘制" loading="lazy" width="650"></div>
+<div class="pic"><img src="../png/2025-02.png?v=26c99b9b" alt="上图比率点，下图两个组成部分，用虚构数据绘制" loading="lazy" width="650"></div>
 <div class="txt"><p class="kind">冲击前后的时间序列 · AEA 榜单 2025</p>
 <h2 class="t"><a href="#f2025-02">上图比率点，下图两个组成部分</a></h2>
 <p>比率在事件发生时跳升，是哪个组成部分变了？</p>
@@ -1265,7 +1265,7 @@ graph export &quot;2025-02.pdf&quot;, replace
 </code></pre></details>
 </article>
 <article class="fig" id="f2025-03" data-t="bars" data-y="2025" data-w="排序条形图，名称和数值写在条内 众多组别中，哪一组的份额最高，高出多少？ 分组柱状图 sorted bars with names and values inside bars by group bias in academic networking ajzenman, nicolás, bruno ferman, and pedro c. sant&#x27;anna. 2025. &quot;discrimination in the formation of academic networks: a field experiment on #econtwitter.&quot; american economic review: insights 7 (3): 357–375. 2025-03">
-<div class="pic"><img src="../png/2025-03.png" alt="排序条形图，名称和数值写在条内，用虚构数据绘制" loading="lazy" width="650"></div>
+<div class="pic"><img src="../png/2025-03.png?v=251a66e4" alt="排序条形图，名称和数值写在条内，用虚构数据绘制" loading="lazy" width="650"></div>
 <div class="txt"><p class="kind">分组柱状图 · AEA 榜单 2025</p>
 <h2 class="t"><a href="#f2025-03">排序条形图，名称和数值写在条内</a></h2>
 <p>众多组别中，哪一组的份额最高，高出多少？</p>
@@ -1344,7 +1344,7 @@ graph export &quot;2025-03.pdf&quot;, replace
 </code></pre></details>
 </article>
 <article class="fig" id="f2025-04" data-t="event_study" data-y="2025" data-w="左边估计值，右边组均值 估计出的效应来自处理组还是对照组？ 事件研究图（带区间） estimates on the left, group averages on the right event study with intervals regulation and conglomerate production chen, qiaoyi, zhao chen, zhikuo liu, juan carlos suárez serrato, and daniel yi xu. 2025. &quot;regulating conglomerates: evidence from an energy conservation program in china.&quot; american economic review 115 (2): 408–447. 2025-04">
-<div class="pic"><img src="../png/2025-04.png" alt="左边估计值，右边组均值，用虚构数据绘制" loading="lazy" width="650"></div>
+<div class="pic"><img src="../png/2025-04.png?v=fe9a52da" alt="左边估计值，右边组均值，用虚构数据绘制" loading="lazy" width="650"></div>
 <div class="txt"><p class="kind">事件研究图（带区间） · AEA 榜单 2025</p>
 <h2 class="t"><a href="#f2025-04">左边估计值，右边组均值</a></h2>
 <p>估计出的效应来自处理组还是对照组？</p>
@@ -1434,7 +1434,7 @@ graph export &quot;2025-04.pdf&quot;, replace
 </code></pre></details>
 </article>
 <article class="fig" id="f2025-05" data-t="series_shock" data-y="2025" data-w="散点加事件两侧各一条拟合线 两组之差的趋势在事件发生时是否出现断裂？ 冲击前后的时间序列 dots with one fitted line on each side of an event series around a dated shock the effects of unemployment benefit duration hagedorn, marcus, iourii manovskii, and kurt mitman. 2025. &quot;the impact of unemployment benefit extensions on employment: the 2014 employment miracle?&quot; american economic journal: macroeconomics 17 (4): 168–203. 2025-05">
-<div class="pic"><img src="../png/2025-05.png" alt="散点加事件两侧各一条拟合线，用虚构数据绘制" loading="lazy" width="650"></div>
+<div class="pic"><img src="../png/2025-05.png?v=114ebd44" alt="散点加事件两侧各一条拟合线，用虚构数据绘制" loading="lazy" width="650"></div>
 <div class="txt"><p class="kind">冲击前后的时间序列 · AEA 榜单 2025</p>
 <h2 class="t"><a href="#f2025-05">散点加事件两侧各一条拟合线</a></h2>
 <p>两组之差的趋势在事件发生时是否出现断裂？</p>
@@ -1520,7 +1520,7 @@ graph export &quot;2025-05.pdf&quot;, replace
 </code></pre></details>
 </article>
 <article class="fig" id="f2025-06" data-t="event_study" data-y="2025" data-w="上图为差值，下图为两个组 两组之差的变化由哪一组推动？ 事件研究图（带区间） a difference on top, its two parts below event study with intervals tackling gender inequality in the labor market blundell, jack, emma duchini, ştefania simion, and arthur turrell. 2025. &quot;pay transparency and gender equality.&quot; american economic journal: economic policy 17 (2): 418–445. 2025-06">
-<div class="pic"><img src="../png/2025-06.png" alt="上图为差值，下图为两个组，用虚构数据绘制" loading="lazy" width="650"></div>
+<div class="pic"><img src="../png/2025-06.png?v=57cc3ff6" alt="上图为差值，下图为两个组，用虚构数据绘制" loading="lazy" width="650"></div>
 <div class="txt"><p class="kind">事件研究图（带区间） · AEA 榜单 2025</p>
 <h2 class="t"><a href="#f2025-06">上图为差值，下图为两个组</a></h2>
 <p>两组之差的变化由哪一组推动？</p>
@@ -1612,7 +1612,7 @@ graph export &quot;2025-06.pdf&quot;, replace
 </code></pre></details>
 </article>
 <article class="fig" id="f2025-07" data-t="rd" data-y="2025" data-w="断点回归：两侧各一条曲线 当变量关系是曲线时，结果变量在断点处是否跳跃？ 断点回归 regression discontinuity with a curve on each side regression discontinuity moving toward the center di tella, rafael, randy kotti, caroline le pennec, and vincent pons. 2025. &quot;keep your enemies closer: strategic platform adjustments during us and french elections.&quot; american economic review 115 (8): 2488–2528. 2025-07">
-<div class="pic"><img src="../png/2025-07.png" alt="断点回归：两侧各一条曲线，用虚构数据绘制" loading="lazy" width="650"></div>
+<div class="pic"><img src="../png/2025-07.png?v=e19b08dc" alt="断点回归：两侧各一条曲线，用虚构数据绘制" loading="lazy" width="650"></div>
 <div class="txt"><p class="kind">断点回归 · AEA 榜单 2025</p>
 <h2 class="t"><a href="#f2025-07">断点回归：两侧各一条曲线</a></h2>
 <p>当变量关系是曲线时，结果变量在断点处是否跳跃？</p>
@@ -1691,7 +1691,7 @@ graph export &quot;2025-07.pdf&quot;, replace
 </code></pre></details>
 </article>
 <article class="fig" id="f2025-08" data-t="effect_path" data-y="2025" data-w="四个分图同一刻度的分年龄效应 效应在哪个年龄出现？各项目、各样本是否相同？ 处理后各期或各年龄的效应 effects by age in four panels on one scale effect by age or time since treatment the effect of informational and financial interventions on student outcomes renée, laetitia. 2025. &quot;the long-term effects of career guidance in high school and student financial aid: evidence from a randomized experiment.&quot; american economic journal: applied economics 17 (2): 165–183. 2025-08">
-<div class="pic"><img src="../png/2025-08.png" alt="四个分图同一刻度的分年龄效应，用虚构数据绘制" loading="lazy" width="650"></div>
+<div class="pic"><img src="../png/2025-08.png?v=c2f9b2a9" alt="四个分图同一刻度的分年龄效应，用虚构数据绘制" loading="lazy" width="650"></div>
 <div class="txt"><p class="kind">处理后各期或各年龄的效应 · AEA 榜单 2025</p>
 <h2 class="t"><a href="#f2025-08">四个分图同一刻度的分年龄效应</a></h2>
 <p>效应在哪个年龄出现？各项目、各样本是否相同？</p>
@@ -1778,7 +1778,7 @@ graph export &quot;2025-08.pdf&quot;, replace
 </code></pre></details>
 </article>
 <article class="fig" id="f2025-09" data-t="series_trend" data-y="2025" data-w="浅色带中的月度线与灰色时段 一个估计值在多年间如何变动，把握有多大？ 长期趋势（一组或多组） monthly line in a pale band with grey period blocks long trends, one or several groups still too big to fail? berndt, antje, darrell duffie, and yichao zhu. 2025. &quot;the decline of too big to fail.&quot; american economic review 115 (3): 945–974. 2025-09">
-<div class="pic"><img src="../png/2025-09.png" alt="浅色带中的月度线与灰色时段，用虚构数据绘制" loading="lazy" width="650"></div>
+<div class="pic"><img src="../png/2025-09.png?v=a12d58a9" alt="浅色带中的月度线与灰色时段，用虚构数据绘制" loading="lazy" width="650"></div>
 <div class="txt"><p class="kind">长期趋势（一组或多组） · AEA 榜单 2025</p>
 <h2 class="t"><a href="#f2025-09">浅色带中的月度线与灰色时段</a></h2>
 <p>一个估计值在多年间如何变动，把握有多大？</p>
@@ -1869,7 +1869,7 @@ graph export &quot;2025-09.pdf&quot;, replace
 </code></pre></details>
 </article>
 <article class="fig" id="f2025-10" data-t="series_trend" data-y="2025" data-w="五条线，名称标在右端 在一季的各周里，几个单位如何变动？ 长期趋势（一组或多组） five lines named at their right ends long trends, one or several groups beating the heat kuruc, kevin, melissa lopalo, and sean o&#x27;connor. 2025. &quot;the willingness to pay for a cooler day: evidence from 50 years of major league baseball games.&quot; american economic journal: applied economics 17 (1): 126–159. 2025-10">
-<div class="pic"><img src="../png/2025-10.png" alt="五条线，名称标在右端，用虚构数据绘制" loading="lazy" width="650"></div>
+<div class="pic"><img src="../png/2025-10.png?v=86b9201f" alt="五条线，名称标在右端，用虚构数据绘制" loading="lazy" width="650"></div>
 <div class="txt"><p class="kind">长期趋势（一组或多组） · AEA 榜单 2025</p>
 <h2 class="t"><a href="#f2025-10">五条线，名称标在右端</a></h2>
 <p>在一季的各周里，几个单位如何变动？</p>
@@ -1955,7 +1955,7 @@ graph export &quot;2025-10.pdf&quot;, replace
 </code></pre></details>
 </article>
 <article class="fig" id="f2024-01" data-t="event_study" data-y="2024" data-w="连线圆点配灰色区间，第 0 年前有竖线 事件之前结果是否平稳，事件之后效应如何变动？ 事件研究图（带区间） joined circles with grey intervals and a line before year 0 event study with intervals the educational benefits of public libraries gilpin, gregory, ezra karger, and peter nencka. 2024. &quot;the returns to public library investment.&quot; american economic journal: economic policy 16 (2): 78–109. 2024-01">
-<div class="pic"><img src="../png/2024-01.png" alt="连线圆点配灰色区间，第 0 年前有竖线，用虚构数据绘制" loading="lazy" width="650"></div>
+<div class="pic"><img src="../png/2024-01.png?v=5dd22afa" alt="连线圆点配灰色区间，第 0 年前有竖线，用虚构数据绘制" loading="lazy" width="650"></div>
 <div class="txt"><p class="kind">事件研究图（带区间） · AEA 榜单 2024</p>
 <h2 class="t"><a href="#f2024-01">连线圆点配灰色区间，第 0 年前有竖线</a></h2>
 <p>事件之前结果是否平稳，事件之后效应如何变动？</p>
@@ -2030,7 +2030,7 @@ graph export &quot;2024-01.pdf&quot;, replace
 </code></pre></details>
 </article>
 <article class="fig" id="f2024-02" data-t="cdf" data-y="2024" data-w="用阶梯线画两组的累积分布 两组在结果变量的哪些取值上存在差异？ 累积分布 two cumulative distributions as step lines cumulative distributions remote learning kofoed, michael s., lucas gebhart, dallas gilmore, and ryan moschitto. 2024. &quot;zooming to class? experimental evidence on college students’ online learning during covid-19.&quot; american economic review: insights 6 (3): 324–340. 2024-02">
-<div class="pic"><img src="../png/2024-02.png" alt="用阶梯线画两组的累积分布，用虚构数据绘制" loading="lazy" width="650"></div>
+<div class="pic"><img src="../png/2024-02.png?v=dc37762a" alt="用阶梯线画两组的累积分布，用虚构数据绘制" loading="lazy" width="650"></div>
 <div class="txt"><p class="kind">累积分布 · AEA 榜单 2024</p>
 <h2 class="t"><a href="#f2024-02">用阶梯线画两组的累积分布</a></h2>
 <p>两组在结果变量的哪些取值上存在差异？</p>
@@ -2099,7 +2099,7 @@ graph export &quot;2024-02.pdf&quot;, replace
 </code></pre></details>
 </article>
 <article class="fig" id="f2024-03" data-t="event_study" data-y="2024" data-w="圆点配无端帽区间线，标出联合检验 改革前的估计值是否联合为零，改革后是否联合不为零？ 事件研究图（带区间） circles on plain spikes with joint tests printed event study with intervals age limits for judges ash, elliott, and w. bentley macleod. 2024. &quot;mandatory retirement for judges improved the performance of us state supreme courts.&quot; american economic journal: economic policy 16 (1): 518–548. 2024-03">
-<div class="pic"><img src="../png/2024-03.png" alt="圆点配无端帽区间线，标出联合检验，用虚构数据绘制" loading="lazy" width="650"></div>
+<div class="pic"><img src="../png/2024-03.png?v=b10cd7ee" alt="圆点配无端帽区间线，标出联合检验，用虚构数据绘制" loading="lazy" width="650"></div>
 <div class="txt"><p class="kind">事件研究图（带区间） · AEA 榜单 2024</p>
 <h2 class="t"><a href="#f2024-03">圆点配无端帽区间线，标出联合检验</a></h2>
 <p>改革前的估计值是否联合为零，改革后是否联合不为零？</p>
@@ -2186,7 +2186,7 @@ graph export &quot;2024-03.pdf&quot;, replace
 </code></pre></details>
 </article>
 <article class="fig" id="f2024-04" data-t="series_shock" data-y="2024" data-w="周度序列，灰色色块标出特定时段 项目实施期间和结束之后，结果如何变动？ 冲击前后的时间序列 weekly series with grey blocks for dated periods series around a dated shock job search and unemployment insurance ganong, peter, fiona greig, pascal noel, daniel m. sullivan, and joseph vavra. 2024. &quot;spending and job-finding impacts of expanded unemployment benefits: evidence from administrative micro data.&quot; american economic review 114 (9): 2898–2939. 2024-04">
-<div class="pic"><img src="../png/2024-04.png" alt="周度序列，灰色色块标出特定时段，用虚构数据绘制" loading="lazy" width="650"></div>
+<div class="pic"><img src="../png/2024-04.png?v=7a7f08cf" alt="周度序列，灰色色块标出特定时段，用虚构数据绘制" loading="lazy" width="650"></div>
 <div class="txt"><p class="kind">冲击前后的时间序列 · AEA 榜单 2024</p>
 <h2 class="t"><a href="#f2024-04">周度序列，灰色色块标出特定时段</a></h2>
 <p>项目实施期间和结束之后，结果如何变动？</p>
@@ -2279,7 +2279,7 @@ graph export &quot;2024-04.pdf&quot;, replace
 </code></pre></details>
 </article>
 <article class="fig" id="f2024-05" data-t="raincloud" data-y="2024" data-w="每个问题配散点、箱线和半边密度 各个回答如何分布，均值和中位数在哪里？ 散点、箱线与密度合图 dots, box and half a density for each question dots, box and density together carbon pricing drupp, moritz a., frikk nesje, and robert c. schmidt. 2024. &quot;pricing carbon: evidence from expert recommendations.&quot; american economic journal: economic policy 16 (4): 68–99. 2024-05">
-<div class="pic"><img src="../png/2024-05.png" alt="每个问题配散点、箱线和半边密度，用虚构数据绘制" loading="lazy" width="650"></div>
+<div class="pic"><img src="../png/2024-05.png?v=3b6af86b" alt="每个问题配散点、箱线和半边密度，用虚构数据绘制" loading="lazy" width="650"></div>
 <div class="txt"><p class="kind">散点、箱线与密度合图 · AEA 榜单 2024</p>
 <h2 class="t"><a href="#f2024-05">每个问题配散点、箱线和半边密度</a></h2>
 <p>各个回答如何分布，均值和中位数在哪里？</p>
@@ -2390,7 +2390,7 @@ graph export &quot;2024-05.pdf&quot;, replace
 </code></pre></details>
 </article>
 <article class="fig" id="f2024-06" data-t="event_lines" data-y="2024" data-w="全部单位灰色，均值黑色，一个单位红色 发生同类事件后，某个单位与所有其他单位相比是否异常？ 事件前后多组走势 all units in grey, average in black, one in red paths around an event, several groups recovering from economic depressions ellison, martin, sang seok lee, and kevin hjortshøj o’rourke. 2024. &quot;the ends of 27 big depressions.&quot; american economic review 114 (1): 134–168. 2024-06">
-<div class="pic"><img src="../png/2024-06.png" alt="全部单位灰色，均值黑色，一个单位红色，用虚构数据绘制" loading="lazy" width="650"></div>
+<div class="pic"><img src="../png/2024-06.png?v=16761af8" alt="全部单位灰色，均值黑色，一个单位红色，用虚构数据绘制" loading="lazy" width="650"></div>
 <div class="txt"><p class="kind">事件前后多组走势 · AEA 榜单 2024</p>
 <h2 class="t"><a href="#f2024-06">全部单位灰色，均值黑色，一个单位红色</a></h2>
 <p>发生同类事件后，某个单位与所有其他单位相比是否异常？</p>
@@ -2469,7 +2469,7 @@ graph export &quot;2024-06.pdf&quot;, replace
 </code></pre></details>
 </article>
 <article class="fig" id="f2024-07" data-t="rd" data-y="2024" data-w="六个断点回归分图，带分箱区间 多个结果变量中，哪些在同一断点处出现跳跃？ 断点回归 six regression discontinuities with bin intervals regression discontinuity the optimal size of local governments narasimhan, veda, and jeffrey weaver. 2024. &quot;polity size and local government performance: evidence from india.&quot; american economic review 114 (11): 3385–3426. 2024-07">
-<div class="pic"><img src="../png/2024-07.png" alt="六个断点回归分图，带分箱区间，用虚构数据绘制" loading="lazy" width="650"></div>
+<div class="pic"><img src="../png/2024-07.png?v=3881b89e" alt="六个断点回归分图，带分箱区间，用虚构数据绘制" loading="lazy" width="650"></div>
 <div class="txt"><p class="kind">断点回归 · AEA 榜单 2024</p>
 <h2 class="t"><a href="#f2024-07">六个断点回归分图，带分箱区间</a></h2>
 <p>多个结果变量中，哪些在同一断点处出现跳跃？</p>
@@ -2583,7 +2583,7 @@ graph export &quot;2024-07.pdf&quot;, replace
 </code></pre></details>
 </article>
 <article class="fig" id="f2024-08" data-t="effect_path" data-y="2024" data-w="逐年效应，标出项目启动与停止 项目停止之后，效应是否持续？ 处理后各期或各年龄的效应 effects by year with start and stop marked effect by age or time since treatment policy interventions in conflict areas premand, patrick, and dominic rohner. 2024. &quot;cash and conflict: large-scale experimental evidence from niger.&quot; american economic review: insights 6 (1): 137–153. 2024-08">
-<div class="pic"><img src="../png/2024-08.png" alt="逐年效应，标出项目启动与停止，用虚构数据绘制" loading="lazy" width="650"></div>
+<div class="pic"><img src="../png/2024-08.png?v=2a7f13ab" alt="逐年效应，标出项目启动与停止，用虚构数据绘制" loading="lazy" width="650"></div>
 <div class="txt"><p class="kind">处理后各期或各年龄的效应 · AEA 榜单 2024</p>
 <h2 class="t"><a href="#f2024-08">逐年效应，标出项目启动与停止</a></h2>
 <p>项目停止之后，效应是否持续？</p>
@@ -2670,7 +2670,7 @@ graph export &quot;2024-08.pdf&quot;, replace
 </code></pre></details>
 </article>
 <article class="fig" id="f2024-09" data-t="event_study" data-y="2024" data-w="线上白色圆点，箭头标注两个日期 原因出现之后结果是否改变，当时人们又知道些什么？ 事件研究图（带区间） white circles on a line, two dates with arrows event study with intervals the costs of species extinction frank, eyal, and anant sudarshan. 2024. &quot;the social costs of keystone species collapse: evidence from the decline of vultures in india.&quot; american economic review 114 (10): 3007–3040. 2024-09">
-<div class="pic"><img src="../png/2024-09.png" alt="线上白色圆点，箭头标注两个日期，用虚构数据绘制" loading="lazy" width="650"></div>
+<div class="pic"><img src="../png/2024-09.png?v=35809fab" alt="线上白色圆点，箭头标注两个日期，用虚构数据绘制" loading="lazy" width="650"></div>
 <div class="txt"><p class="kind">事件研究图（带区间） · AEA 榜单 2024</p>
 <h2 class="t"><a href="#f2024-09">线上白色圆点，箭头标注两个日期</a></h2>
 <p>原因出现之后结果是否改变，当时人们又知道些什么？</p>
@@ -2755,7 +2755,7 @@ graph export &quot;2024-09.pdf&quot;, replace
 </code></pre></details>
 </article>
 <article class="fig" id="f2024-10" data-t="event_study" data-y="2024" data-w="四个结果变量、两类事件，共用图例 效应来自事件本身，还是来自事件背后的原因？ 事件研究图（带区间） four outcomes, two kinds of event, one legend event study with intervals curtailing mafia influence fenizia, alessandra, and raffaele saggio. 2024. &quot;organized crime and economic growth: evidence from municipalities infiltrated by the mafia.&quot; american economic review 114 (7): 2171–2200. 2024-10">
-<div class="pic"><img src="../png/2024-10.png" alt="四个结果变量、两类事件，共用图例，用虚构数据绘制" loading="lazy" width="650"></div>
+<div class="pic"><img src="../png/2024-10.png?v=256af7d1" alt="四个结果变量、两类事件，共用图例，用虚构数据绘制" loading="lazy" width="650"></div>
 <div class="txt"><p class="kind">事件研究图（带区间） · AEA 榜单 2024</p>
 <h2 class="t"><a href="#f2024-10">四个结果变量、两类事件，共用图例</a></h2>
 <p>效应来自事件本身，还是来自事件背后的原因？</p>
@@ -2843,7 +2843,7 @@ graph export &quot;2024-10.pdf&quot;, replace
 </code></pre></details>
 </article>
 <article class="fig" id="f2023-01" data-t="series_trend" data-y="2023" data-w="三个分图的长期趋势，各带加框图例 几十年间，各组的占比发生了怎样的变化？ 长期趋势（一组或多组） three panels of long trends with a boxed legend each long trends, one or several groups latin american immigration to the united states hanson, gordon, pia orrenius, and madeline zavodny. 2023. &quot;us immigration from latin america in historical perspective.&quot; journal of economic perspectives 37 (1): 199–222. 2023-01">
-<div class="pic"><img src="../png/2023-01.png" alt="三个分图的长期趋势，各带加框图例，用虚构数据绘制" loading="lazy" width="650"></div>
+<div class="pic"><img src="../png/2023-01.png?v=48cfa17e" alt="三个分图的长期趋势，各带加框图例，用虚构数据绘制" loading="lazy" width="650"></div>
 <div class="txt"><p class="kind">长期趋势（一组或多组） · AEA 榜单 2023</p>
 <h2 class="t"><a href="#f2023-01">三个分图的长期趋势，各带加框图例</a></h2>
 <p>几十年间，各组的占比发生了怎样的变化？</p>
@@ -2950,7 +2950,7 @@ graph export &quot;2023-01.pdf&quot;, replace
 </code></pre></details>
 </article>
 <article class="fig" id="f2023-02" data-t="event_lines" data-y="2023" data-w="七组在事件前后的路径，两个结果变量 同一事件之后，多个组的两个结果变量各自如何变动？ 事件前后多组走势 paths around an event for seven groups, two outcomes paths around an event, several groups comparing labor market efficiency across europe bertheau, antoine, edoardo maria acabbi, cristina barceló, andreas gulyas, stefano lombardi, and raffaele saggio. 2023. &quot;the unequal consequences of job loss across countries.&quot; american economic review: insights 5 (3): 393–408. 2023-02">
-<div class="pic"><img src="../png/2023-02.png" alt="七组在事件前后的路径，两个结果变量，用虚构数据绘制" loading="lazy" width="650"></div>
+<div class="pic"><img src="../png/2023-02.png?v=1bf137ee" alt="七组在事件前后的路径，两个结果变量，用虚构数据绘制" loading="lazy" width="650"></div>
 <div class="txt"><p class="kind">事件前后多组走势 · AEA 榜单 2023</p>
 <h2 class="t"><a href="#f2023-02">七组在事件前后的路径，两个结果变量</a></h2>
 <p>同一事件之后，多个组的两个结果变量各自如何变动？</p>
@@ -3046,7 +3046,7 @@ graph export &quot;2023-02.pdf&quot;, replace
 </code></pre></details>
 </article>
 <article class="fig" id="f2023-03" data-t="event_study" data-y="2023" data-w="两组并列，圆形与方形标记 效应是否只出现在本应受影响的那一组？ 事件研究图（带区间） two groups side by side, circles and squares event study with intervals early childhood education and crime reduction anders, john, andrew c. barr, and alexander a. smith. 2023. &quot;the effect of early childhood education on adult criminality: evidence from the 1960s through 1990s.&quot; american economic journal: economic policy 15 (1): 37–69. 2023-03">
-<div class="pic"><img src="../png/2023-03.png" alt="两组并列，圆形与方形标记，用虚构数据绘制" loading="lazy" width="650"></div>
+<div class="pic"><img src="../png/2023-03.png?v=33838c91" alt="两组并列，圆形与方形标记，用虚构数据绘制" loading="lazy" width="650"></div>
 <div class="txt"><p class="kind">事件研究图（带区间） · AEA 榜单 2023</p>
 <h2 class="t"><a href="#f2023-03">两组并列，圆形与方形标记</a></h2>
 <p>效应是否只出现在本应受影响的那一组？</p>
@@ -3128,7 +3128,7 @@ graph export &quot;2023-03.pdf&quot;, replace
 </code></pre></details>
 </article>
 <article class="fig" id="f2023-04" data-t="labelled_scatter" data-y="2023" data-w="带名称和大小图例的气泡散点图 每个单位在两项指标上处于什么位置，在总量中占多大分量？ 标注名称的散点图 bubble scatter with names and a key for size scatter with named points climate policies around the world clausing, kimberly a., and catherine wolfram. 2023. &quot;carbon border adjustments, climate clubs, and subsidy races when climate policies vary.&quot; journal of economic perspectives 37 (3): 137–162. 2023-04">
-<div class="pic"><img src="../png/2023-04.png" alt="带名称和大小图例的气泡散点图，用虚构数据绘制" loading="lazy" width="650"></div>
+<div class="pic"><img src="../png/2023-04.png?v=f23cf816" alt="带名称和大小图例的气泡散点图，用虚构数据绘制" loading="lazy" width="650"></div>
 <div class="txt"><p class="kind">标注名称的散点图 · AEA 榜单 2023</p>
 <h2 class="t"><a href="#f2023-04">带名称和大小图例的气泡散点图</a></h2>
 <p>每个单位在两项指标上处于什么位置，在总量中占多大分量？</p>
@@ -3272,7 +3272,7 @@ graph export &quot;2023-04.pdf&quot;, replace
 </code></pre></details>
 </article>
 <article class="fig" id="f2023-05" data-t="event_study" data-y="2023" data-w="两个变化方向，每个分图两组 某一方向的变化是否对其中一组影响更大，反方向的变化是否也如此？ 事件研究图（带区间） two directions of a change, two groups in each panel event study with intervals bonding with the boss cullen, zoë, and ricardo perez-truglia. 2023. &quot;the old boys’ club: schmoozing and the gender gap.&quot; american economic review 113 (7): 1703–1740. 2023-05">
-<div class="pic"><img src="../png/2023-05.png" alt="两个变化方向，每个分图两组，用虚构数据绘制" loading="lazy" width="650"></div>
+<div class="pic"><img src="../png/2023-05.png?v=417cc013" alt="两个变化方向，每个分图两组，用虚构数据绘制" loading="lazy" width="650"></div>
 <div class="txt"><p class="kind">事件研究图（带区间） · AEA 榜单 2023</p>
 <h2 class="t"><a href="#f2023-05">两个变化方向，每个分图两组</a></h2>
 <p>某一方向的变化是否对其中一组影响更大，反方向的变化是否也如此？</p>
@@ -3367,7 +3367,7 @@ graph export &quot;2023-05.pdf&quot;, replace
 </code></pre></details>
 </article>
 <article class="fig" id="f2023-06" data-t="labelled_scatter" data-y="2023" data-w="每个点都标三字母代码的散点图 在众多单位中，两项指标有怎样的关系，各个单位又在哪里？ 标注名称的散点图 scatter with a three-letter code at every dot scatter with named points implications of work experience for economic development jedwab, remi, paul romer, asif m. islam, and roberto samaniego. 2023. &quot;human capital accumulation at work: estimates for the world and implications for development.&quot; american economic journal: macroeconomics 15 (3): 191–223. 2023-06">
-<div class="pic"><img src="../png/2023-06.png" alt="每个点都标三字母代码的散点图，用虚构数据绘制" loading="lazy" width="650"></div>
+<div class="pic"><img src="../png/2023-06.png?v=c491f5d7" alt="每个点都标三字母代码的散点图，用虚构数据绘制" loading="lazy" width="650"></div>
 <div class="txt"><p class="kind">标注名称的散点图 · AEA 榜单 2023</p>
 <h2 class="t"><a href="#f2023-06">每个点都标三字母代码的散点图</a></h2>
 <p>在众多单位中，两项指标有怎样的关系，各个单位又在哪里？</p>
@@ -3464,7 +3464,7 @@ graph export &quot;2023-06.pdf&quot;, replace
 </code></pre></details>
 </article>
 <article class="fig" id="f2023-07" data-t="dose_profile" data-y="2023" data-w="结果随剂量的变化，两个分图各三组 结果如何随剂量变化？各组是否在一种情形下分化，在另一种情形下却没有？ 结果随剂量变化（分组） outcome along a dose, three groups in two panels outcome along a dose, by group social identity and labor market decisions oh, suanna. 2023. &quot;does identity affect labor supply?&quot; american economic review 113 (8): 2055–2083. 2023-07">
-<div class="pic"><img src="../png/2023-07.png" alt="结果随剂量的变化，两个分图各三组，用虚构数据绘制" loading="lazy" width="650"></div>
+<div class="pic"><img src="../png/2023-07.png?v=a8f3e9ea" alt="结果随剂量的变化，两个分图各三组，用虚构数据绘制" loading="lazy" width="650"></div>
 <div class="txt"><p class="kind">结果随剂量变化（分组） · AEA 榜单 2023</p>
 <h2 class="t"><a href="#f2023-07">结果随剂量的变化，两个分图各三组</a></h2>
 <p>结果如何随剂量变化？各组是否在一种情形下分化，在另一种情形下却没有？</p>
@@ -3551,7 +3551,7 @@ graph export &quot;2023-07.pdf&quot;, replace
 </code></pre></details>
 </article>
 <article class="fig" id="f2023-08" data-t="dose_profile" data-y="2023" data-w="两个因素、两条交叉线，直接标出数值 一个因素的效应是否会随另一个因素的水平而改变符号？ 结果随剂量变化（分组） two factors, two crossing lines, values written out outcome along a dose, by group delegating authority dessein, wouter, desmond (ho-fu) lo, and chieko minami. 2022. &quot;coordination and organization design: theory and micro-evidence.&quot; american economic journal: microeconomics 14 (4): 804–843. 2023-08">
-<div class="pic"><img src="../png/2023-08.png" alt="两个因素、两条交叉线，直接标出数值，用虚构数据绘制" loading="lazy" width="650"></div>
+<div class="pic"><img src="../png/2023-08.png?v=dc8c0ea8" alt="两个因素、两条交叉线，直接标出数值，用虚构数据绘制" loading="lazy" width="650"></div>
 <div class="txt"><p class="kind">结果随剂量变化（分组） · AEA 榜单 2023</p>
 <h2 class="t"><a href="#f2023-08">两个因素、两条交叉线，直接标出数值</a></h2>
 <p>一个因素的效应是否会随另一个因素的水平而改变符号？</p>
@@ -3635,7 +3635,7 @@ graph export &quot;2023-08.pdf&quot;, replace
 </code></pre></details>
 </article>
 <article class="fig" id="f2023-09" data-t="dose_profile" data-y="2023" data-w="三组结果随剂量的变化，零线在上方 结果是否随剂量变动，各组的变动是否相同？ 结果随剂量变化（分组） outcome along a dose for three groups, zero line on top outcome along a dose, by group unequal growth in learning goldhaber, dan, thomas j. kane, andrew mceachin, emily morton, tyler patterson, and douglas o. staiger. 2023. &quot;the educational consequences of remote and hybrid instruction during the pandemic.&quot; american economic review: insights 5 (3): 377–392. 2023-09">
-<div class="pic"><img src="../png/2023-09.png" alt="三组结果随剂量的变化，零线在上方，用虚构数据绘制" loading="lazy" width="650"></div>
+<div class="pic"><img src="../png/2023-09.png?v=4aa8587d" alt="三组结果随剂量的变化，零线在上方，用虚构数据绘制" loading="lazy" width="650"></div>
 <div class="txt"><p class="kind">结果随剂量变化（分组） · AEA 榜单 2023</p>
 <h2 class="t"><a href="#f2023-09">三组结果随剂量的变化，零线在上方</a></h2>
 <p>结果是否随剂量变动，各组的变动是否相同？</p>
@@ -3715,7 +3715,7 @@ graph export &quot;2023-09.pdf&quot;, replace
 </code></pre></details>
 </article>
 <article class="fig" id="f2023-10" data-t="series_trend" data-y="2023" data-w="指数折线，一条标红，名称写在线旁 结果的增长是否快于可能解释它的那些因素？ 长期趋势（一组或多组） index lines with one series in red and names beside them long trends, one or several groups the cost of building highways brooks, leah, and zachary liscow. 2023. &quot;infrastructure costs.&quot; american economic journal: applied economics 15 (2): 1–30. 2023-10">
-<div class="pic"><img src="../png/2023-10.png" alt="指数折线，一条标红，名称写在线旁，用虚构数据绘制" loading="lazy" width="650"></div>
+<div class="pic"><img src="../png/2023-10.png?v=9eb157bb" alt="指数折线，一条标红，名称写在线旁，用虚构数据绘制" loading="lazy" width="650"></div>
 <div class="txt"><p class="kind">长期趋势（一组或多组） · AEA 榜单 2023</p>
 <h2 class="t"><a href="#f2023-10">指数折线，一条标红，名称写在线旁</a></h2>
 <p>结果的增长是否快于可能解释它的那些因素？</p>
@@ -3803,7 +3803,7 @@ graph export &quot;2023-10.pdf&quot;, replace
 </code></pre></details>
 </article>
 <article class="fig" id="f2022-01" data-t="series_trend" data-y="2022" data-w="同样两组，两种度量并排比较 用宽口径和窄口径度量时，两组的分化方式是否相同？ 长期趋势（一组或多组） two measures side by side for the same two groups long trends, one or several groups childcare and inequality flood, sarah, joel mcmurry, aaron sojourner, and matthew wiswall. 2022. &quot;inequality in early care experienced by us children.&quot; journal of economic perspectives 36 (2): 199–222. 2022-01">
-<div class="pic"><img src="../png/2022-01.png" alt="同样两组，两种度量并排比较，用虚构数据绘制" loading="lazy" width="650"></div>
+<div class="pic"><img src="../png/2022-01.png?v=3eb6e1cb" alt="同样两组，两种度量并排比较，用虚构数据绘制" loading="lazy" width="650"></div>
 <div class="txt"><p class="kind">长期趋势（一组或多组） · AEA 榜单 2022</p>
 <h2 class="t"><a href="#f2022-01">同样两组，两种度量并排比较</a></h2>
 <p>用宽口径和窄口径度量时，两组的分化方式是否相同？</p>
@@ -3880,7 +3880,7 @@ graph export &quot;2022-01.pdf&quot;, replace
 </code></pre></details>
 </article>
 <article class="fig" id="f2022-02" data-t="series_shock" data-y="2022" data-w="上图为实际序列，下图为预期序列 在两个日期前后，某一序列及其预期如何变动？ 冲击前后的时间序列 actual series above, expected series below series around a dated shock inflation expectations and economic outcomes binder, carola, and rupal kamdar. 2022. &quot;expected and realized inflation in historical perspective.&quot; journal of economic perspectives 36 (3): 131–155. 2022-02">
-<div class="pic"><img src="../png/2022-02.png" alt="上图为实际序列，下图为预期序列，用虚构数据绘制" loading="lazy" width="650"></div>
+<div class="pic"><img src="../png/2022-02.png?v=ecc8bcd1" alt="上图为实际序列，下图为预期序列，用虚构数据绘制" loading="lazy" width="650"></div>
 <div class="txt"><p class="kind">冲击前后的时间序列 · AEA 榜单 2022</p>
 <h2 class="t"><a href="#f2022-02">上图为实际序列，下图为预期序列</a></h2>
 <p>在两个日期前后，某一序列及其预期如何变动？</p>
@@ -3990,7 +3990,7 @@ graph export &quot;2022-02.pdf&quot;, replace
 </code></pre></details>
 </article>
 <article class="fig" id="f2022-03" data-t="series_trend" data-y="2022" data-w="单位不同的两条序列，左右双纵轴 两个单位不同的指标是否随时间同步变动？ 长期趋势（一组或多组） two series in different units on two y axes long trends, one or several groups the income gap in china zhang, junsen. 2021. &quot;a survey on income inequality in china.&quot; journal of economic literature 59 (4): 1191–1239. 2022-03">
-<div class="pic"><img src="../png/2022-03.png" alt="单位不同的两条序列，左右双纵轴，用虚构数据绘制" loading="lazy" width="650"></div>
+<div class="pic"><img src="../png/2022-03.png?v=9fb04dfa" alt="单位不同的两条序列，左右双纵轴，用虚构数据绘制" loading="lazy" width="650"></div>
 <div class="txt"><p class="kind">长期趋势（一组或多组） · AEA 榜单 2022</p>
 <h2 class="t"><a href="#f2022-03">单位不同的两条序列，左右双纵轴</a></h2>
 <p>两个单位不同的指标是否随时间同步变动？</p>
@@ -4062,7 +4062,7 @@ graph export &quot;2022-03.pdf&quot;, replace
 </code></pre></details>
 </article>
 <article class="fig" id="f2022-04" data-t="series_trend" data-y="2022" data-w="四条线读作两对，每个地区一个分图 税收在多大程度上缩小了两个收入组之间的差距，两个地区的情况是否相同？ 长期趋势（一组或多组） four lines read as two pairs, one panel per region long trends, one or several groups predistribution vs redistribution blanchet, thomas, lucas chancel, and amory gethin. 2022. &quot;why is europe more equal than the united states?&quot; american economic journal: applied economics 14 (4): 480–518. 2022-04">
-<div class="pic"><img src="../png/2022-04.png" alt="四条线读作两对，每个地区一个分图，用虚构数据绘制" loading="lazy" width="650"></div>
+<div class="pic"><img src="../png/2022-04.png?v=d2641ee2" alt="四条线读作两对，每个地区一个分图，用虚构数据绘制" loading="lazy" width="650"></div>
 <div class="txt"><p class="kind">长期趋势（一组或多组） · AEA 榜单 2022</p>
 <h2 class="t"><a href="#f2022-04">四条线读作两对，每个地区一个分图</a></h2>
 <p>税收在多大程度上缩小了两个收入组之间的差距，两个地区的情况是否相同？</p>
@@ -4145,7 +4145,7 @@ graph export &quot;2022-04.pdf&quot;, replace
 </code></pre></details>
 </article>
 <article class="fig" id="f2022-05" data-t="synthetic" data-y="2022" data-w="处理单位与合成控制，标注政策步骤 政策实施后，处理单位是否偏离其加权对照？ 处理单位与加权对照 treated unit and synthetic control with policy steps treated unit against a weighted comparison higher pay, fewer hours jardim, ekaterina, mark c. long, robert plotnick, emma van inwegen, jacob vigdor, and hilary wething. 2022. &quot;minimum-wage increases and low-wage employment: evidence from seattle.&quot; american economic journal: economic policy 14 (2): 263–314. 2022-05">
-<div class="pic"><img src="../png/2022-05.png" alt="处理单位与合成控制，标注政策步骤，用虚构数据绘制" loading="lazy" width="650"></div>
+<div class="pic"><img src="../png/2022-05.png?v=94a5e1bc" alt="处理单位与合成控制，标注政策步骤，用虚构数据绘制" loading="lazy" width="650"></div>
 <div class="txt"><p class="kind">处理单位与加权对照 · AEA 榜单 2022</p>
 <h2 class="t"><a href="#f2022-05">处理单位与合成控制，标注政策步骤</a></h2>
 <p>政策实施后，处理单位是否偏离其加权对照？</p>
@@ -4240,7 +4240,7 @@ graph export &quot;2022-05.pdf&quot;, replace
 </code></pre></details>
 </article>
 <article class="fig" id="f2022-06" data-t="rd" data-y="2022" data-w="断点回归图，图内印出估计值 在两个组中，结果变量在断点处是否有跳跃？ 断点回归 regression discontinuity with the estimate printed regression discontinuity political turnover and education quality in brazil akhtari, mitra, diana moreira, and laura trucco. 2022. &quot;political turnover, bureaucratic turnover, and the quality of public services.&quot; american economic review 112 (2): 442–493. 2022-06">
-<div class="pic"><img src="../png/2022-06.png" alt="断点回归图，图内印出估计值，用虚构数据绘制" loading="lazy" width="650"></div>
+<div class="pic"><img src="../png/2022-06.png?v=364929fe" alt="断点回归图，图内印出估计值，用虚构数据绘制" loading="lazy" width="650"></div>
 <div class="txt"><p class="kind">断点回归 · AEA 榜单 2022</p>
 <h2 class="t"><a href="#f2022-06">断点回归图，图内印出估计值</a></h2>
 <p>在两个组中，结果变量在断点处是否有跳跃？</p>
@@ -4335,7 +4335,7 @@ graph export &quot;2022-06.pdf&quot;, replace
 </code></pre></details>
 </article>
 <article class="fig" id="f2022-07" data-t="binscatter" data-y="2022" data-w="剔除控制变量后的分箱散点图 剔除控制变量的影响后，两个变量之间是否呈线性关系？ 分组分箱散点与拟合线 binned scatter after controls, with one line binned scatter with a fit, by group the far-reaching legacy of lynchings williams, jhacova. 2022. &quot;historical lynchings and the contemporary voting behavior of blacks.&quot; american economic journal: applied economics 14 (3): 224–253. 2022-07">
-<div class="pic"><img src="../png/2022-07.png" alt="剔除控制变量后的分箱散点图，用虚构数据绘制" loading="lazy" width="650"></div>
+<div class="pic"><img src="../png/2022-07.png?v=cdf58e81" alt="剔除控制变量后的分箱散点图，用虚构数据绘制" loading="lazy" width="650"></div>
 <div class="txt"><p class="kind">分组分箱散点与拟合线 · AEA 榜单 2022</p>
 <h2 class="t"><a href="#f2022-07">剔除控制变量后的分箱散点图</a></h2>
 <p>剔除控制变量的影响后，两个变量之间是否呈线性关系？</p>
@@ -4416,7 +4416,7 @@ graph export &quot;2022-07.pdf&quot;, replace
 </code></pre></details>
 </article>
 <article class="fig" id="f2022-08" data-t="map" data-y="2022" data-w="事件前后两张地图，灰度分级相同 事件之后，结果变量是否沿某条线路（如公路或运河）发生变化？ 地图 two maps before and after with the same grey classes map china’s grand canal cao, yiming, and shuo chen. 2022. &quot;rebel on the canal: disrupted trade access and social conflict in china, 1650–1911.&quot; american economic review 112 (5): 1555–1590. 2022-08">
-<div class="pic"><img src="../png/2022-08.png" alt="事件前后两张地图，灰度分级相同，用虚构数据绘制" loading="lazy" width="650"></div>
+<div class="pic"><img src="../png/2022-08.png?v=0fc0c242" alt="事件前后两张地图，灰度分级相同，用虚构数据绘制" loading="lazy" width="650"></div>
 <div class="txt"><p class="kind">地图 · AEA 榜单 2022</p>
 <h2 class="t"><a href="#f2022-08">事件前后两张地图，灰度分级相同</a></h2>
 <p>事件之后，结果变量是否沿某条线路（如公路或运河）发生变化？</p>
@@ -4533,7 +4533,7 @@ graph export &quot;2022-08.pdf&quot;, replace
 </code></pre></details>
 </article>
 <article class="fig" id="f2022-09" data-t="series_trend" data-y="2022" data-w="指数走势图，配不对称的置信带 自第一年以来估计值如何变动，每个数值有多可靠？ 长期趋势（一组或多组） index with a band that is not symmetric long trends, one or several groups monopsony trends yeh, chen, claudia macaluso, and brad hershbein. 2022. &quot;monopsony in the us labor market.&quot; american economic review 112 (7): 2099–2138. 2022-09">
-<div class="pic"><img src="../png/2022-09.png" alt="指数走势图，配不对称的置信带，用虚构数据绘制" loading="lazy" width="650"></div>
+<div class="pic"><img src="../png/2022-09.png?v=15a02b01" alt="指数走势图，配不对称的置信带，用虚构数据绘制" loading="lazy" width="650"></div>
 <div class="txt"><p class="kind">长期趋势（一组或多组） · AEA 榜单 2022</p>
 <h2 class="t"><a href="#f2022-09">指数走势图，配不对称的置信带</a></h2>
 <p>自第一年以来估计值如何变动，每个数值有多可靠？</p>
@@ -4607,7 +4607,7 @@ graph export &quot;2022-09.pdf&quot;, replace
 </code></pre></details>
 </article>
 <article class="fig" id="f2022-10" data-t="series_shock" data-y="2022" data-w="法律出台前后的月度原始值与平滑线 一项法律在提出、签署和生效时，月度序列是否发生变化？ 冲击前后的时间序列 raw months and smooth lines around a dated law series around a dated shock testing the pollution-haven hypothesis tanaka, shinsuke, kensuke teshima, and eric verhoogen. 2022. &quot;north-south displacement effects of environmental regulation: the case of battery recycling.&quot; american economic review: insights 4 (3): 271–288. 2022-10">
-<div class="pic"><img src="../png/2022-10.png" alt="法律出台前后的月度原始值与平滑线，用虚构数据绘制" loading="lazy" width="650"></div>
+<div class="pic"><img src="../png/2022-10.png?v=8de0997b" alt="法律出台前后的月度原始值与平滑线，用虚构数据绘制" loading="lazy" width="650"></div>
 <div class="txt"><p class="kind">冲击前后的时间序列 · AEA 榜单 2022</p>
 <h2 class="t"><a href="#f2022-10">法律出台前后的月度原始值与平滑线</a></h2>
 <p>一项法律在提出、签署和生效时，月度序列是否发生变化？</p>
@@ -4697,7 +4697,7 @@ graph export &quot;2022-10.pdf&quot;, replace
 </code></pre></details>
 </article>
 <article class="fig" id="f2021-01" data-t="event_study" data-y="2021" data-w="一图两个结果变量，方框标注趋势变化 两个结果变量各自从何时起偏离原有趋势，每期偏离多少？ 事件研究图（带区间） two outcomes on one plot with trend breaks in boxes event study with intervals the long-run benefits of medicaid goodman-bacon, andrew. 2021. &quot;the long-run effects of childhood insurance coverage: medicaid implementation, adult health, and labor market outcomes.&quot; american economic review 111 (8): 2550–2593. 2021-01">
-<div class="pic"><img src="../png/2021-01.png" alt="一图两个结果变量，方框标注趋势变化，用虚构数据绘制" loading="lazy" width="650"></div>
+<div class="pic"><img src="../png/2021-01.png?v=5bfa4f71" alt="一图两个结果变量，方框标注趋势变化，用虚构数据绘制" loading="lazy" width="650"></div>
 <div class="txt"><p class="kind">事件研究图（带区间） · AEA 榜单 2021</p>
 <h2 class="t"><a href="#f2021-01">一图两个结果变量，方框标注趋势变化</a></h2>
 <p>两个结果变量各自从何时起偏离原有趋势，每期偏离多少？</p>
@@ -4803,7 +4803,7 @@ graph export &quot;2021-01.pdf&quot;, replace
 </code></pre></details>
 </article>
 <article class="fig" id="f2021-02" data-t="bars" data-y="2021" data-w="成对柱形配双线，使用双纵轴 结果变量的变化，是因为更多人进入了高类别，还是因为各类别内部的比率变了？ 分组柱状图 paired bars with two lines on a second axis bars by group regressive innovation cutler, david m., and edward l. glaeser. 2021. &quot;when innovation goes wrong: technological regress and the opioid epidemic.&quot; journal of economic perspectives 35 (4): 171–196. 2021-02">
-<div class="pic"><img src="../png/2021-02.png" alt="成对柱形配双线，使用双纵轴，用虚构数据绘制" loading="lazy" width="650"></div>
+<div class="pic"><img src="../png/2021-02.png?v=129b9205" alt="成对柱形配双线，使用双纵轴，用虚构数据绘制" loading="lazy" width="650"></div>
 <div class="txt"><p class="kind">分组柱状图 · AEA 榜单 2021</p>
 <h2 class="t"><a href="#f2021-02">成对柱形配双线，使用双纵轴</a></h2>
 <p>结果变量的变化，是因为更多人进入了高类别，还是因为各类别内部的比率变了？</p>
@@ -4897,7 +4897,7 @@ graph export &quot;2021-02.pdf&quot;, replace
 </code></pre></details>
 </article>
 <article class="fig" id="f2021-03" data-t="series_trend" data-y="2021" data-w="跨越数百年的两种来源，衔接处断开 没有任何单一来源能覆盖全部年份时，某一占比在数百年间如何变化？ 长期趋势（一组或多组） two sources over centuries with an open break long trends, one or several groups the top 10 percent through the ages alfani, guido. 2021. &quot;economic inequality in preindustrial times: europe and beyond.&quot; journal of economic literature 59 (1): 3–44. 2021-03">
-<div class="pic"><img src="../png/2021-03.png" alt="跨越数百年的两种来源，衔接处断开，用虚构数据绘制" loading="lazy" width="650"></div>
+<div class="pic"><img src="../png/2021-03.png?v=e1315148" alt="跨越数百年的两种来源，衔接处断开，用虚构数据绘制" loading="lazy" width="650"></div>
 <div class="txt"><p class="kind">长期趋势（一组或多组） · AEA 榜单 2021</p>
 <h2 class="t"><a href="#f2021-03">跨越数百年的两种来源，衔接处断开</a></h2>
 <p>没有任何单一来源能覆盖全部年份时，某一占比在数百年间如何变化？</p>
@@ -4969,7 +4969,7 @@ graph export &quot;2021-03.pdf&quot;, replace
 </code></pre></details>
 </article>
 <article class="fig" id="f2021-04" data-t="series_trend" data-y="2021" data-w="实际与反事实序列，箭头分解升幅 自基年以来的升幅中，有多少来自总量的某一个组成部分？ 长期趋势（一组或多组） actual and counterfactual series, arrows split the rise long trends, one or several groups business incomes at the top kopczuk, wojciech, and eric zwick. 2020. &quot;business incomes at the top.&quot; journal of economic perspectives 34 (4): 27–51. 2021-04">
-<div class="pic"><img src="../png/2021-04.png" alt="实际与反事实序列，箭头分解升幅，用虚构数据绘制" loading="lazy" width="650"></div>
+<div class="pic"><img src="../png/2021-04.png?v=2b555a0c" alt="实际与反事实序列，箭头分解升幅，用虚构数据绘制" loading="lazy" width="650"></div>
 <div class="txt"><p class="kind">长期趋势（一组或多组） · AEA 榜单 2021</p>
 <h2 class="t"><a href="#f2021-04">实际与反事实序列，箭头分解升幅</a></h2>
 <p>自基年以来的升幅中，有多少来自总量的某一个组成部分？</p>
@@ -5070,7 +5070,7 @@ graph export &quot;2021-04.pdf&quot;, replace
 </code></pre></details>
 </article>
 <article class="fig" id="f2021-05" data-t="threshold_density" data-y="2021" data-w="分箱分布图，门槛两侧分别拟合 分布在门槛值处是否有跳跃？ 门槛附近的分布 binned distribution with a fit on each side of a threshold distribution around a threshold relative income in households zinovyeva, natalia, and maryna tverdostup. 2021. &quot;gender identity, coworking spouses, and relative income within households.&quot; american economic journal: applied economics 13 (4): 258–284. 2021-05">
-<div class="pic"><img src="../png/2021-05.png" alt="分箱分布图，门槛两侧分别拟合，用虚构数据绘制" loading="lazy" width="650"></div>
+<div class="pic"><img src="../png/2021-05.png?v=9bd33384" alt="分箱分布图，门槛两侧分别拟合，用虚构数据绘制" loading="lazy" width="650"></div>
 <div class="txt"><p class="kind">门槛附近的分布 · AEA 榜单 2021</p>
 <h2 class="t"><a href="#f2021-05">分箱分布图，门槛两侧分别拟合</a></h2>
 <p>分布在门槛值处是否有跳跃？</p>
@@ -5162,7 +5162,7 @@ graph export &quot;2021-05.pdf&quot;, replace
 </code></pre></details>
 </article>
 <article class="fig" id="f2021-06" data-t="coef_groups" data-y="2021" data-w="按四分位组展示估计值与置信区间 从分组变量的最低四分位组到最高四分位组，效应是增大还是减小？ 按组或分位的估计值 one estimate and interval per quartile estimates by group or quartile trickle down corruption ajzenman, nicolás. 2021. &quot;the power of example: corruption spurs corruption.&quot; american economic journal: applied economics 13 (2): 230–257. 2021-06">
-<div class="pic"><img src="../png/2021-06.png" alt="按四分位组展示估计值与置信区间，用虚构数据绘制" loading="lazy" width="650"></div>
+<div class="pic"><img src="../png/2021-06.png?v=cb5b5706" alt="按四分位组展示估计值与置信区间，用虚构数据绘制" loading="lazy" width="650"></div>
 <div class="txt"><p class="kind">按组或分位的估计值 · AEA 榜单 2021</p>
 <h2 class="t"><a href="#f2021-06">按四分位组展示估计值与置信区间</a></h2>
 <p>从分组变量的最低四分位组到最高四分位组，效应是增大还是减小？</p>
@@ -5226,7 +5226,7 @@ graph export &quot;2021-06.pdf&quot;, replace
 </code></pre></details>
 </article>
 <article class="fig" id="f2021-07" data-t="bars" data-y="2021" data-w="零线上下的成对柱形，比较两组增减 两组各在哪些类别上增加、哪些类别上减少，其中一组的变化是否更大？ 分组柱状图 paired bars above and below zero, two groups bars by group how covid-19 exacerbated the gender gap in academia deryugina, tatyana, olga shurchkov, and jenna stearns. 2021. &quot;covid-19 disruptions disproportionately affect female academics.&quot; aea papers and proceedings 111: 164–168. 2021-07">
-<div class="pic"><img src="../png/2021-07.png" alt="零线上下的成对柱形，比较两组增减，用虚构数据绘制" loading="lazy" width="650"></div>
+<div class="pic"><img src="../png/2021-07.png?v=f2f79152" alt="零线上下的成对柱形，比较两组增减，用虚构数据绘制" loading="lazy" width="650"></div>
 <div class="txt"><p class="kind">分组柱状图 · AEA 榜单 2021</p>
 <h2 class="t"><a href="#f2021-07">零线上下的成对柱形，比较两组增减</a></h2>
 <p>两组各在哪些类别上增加、哪些类别上减少，其中一组的变化是否更大？</p>
@@ -5305,7 +5305,7 @@ graph export &quot;2021-07.pdf&quot;, replace
 </code></pre></details>
 </article>
 <article class="fig" id="f2021-08" data-t="binscatter" data-y="2021" data-w="分箱均值连线图，附 45 度线 换一种方式度量 x 变量后，两者的关系会变陡多少？ 分组分箱散点与拟合线 binned means joined by lines, with a 45 degree line binned scatter with a fit, by group building a family dynasty adermon, adrian, mikael lindahl, and mårten palme. 2021. &quot;dynastic human capital, inequality, and intergenerational mobility.&quot; american economic review 111 (5): 1523–1548. 2021-08">
-<div class="pic"><img src="../png/2021-08.png" alt="分箱均值连线图，附 45 度线，用虚构数据绘制" loading="lazy" width="650"></div>
+<div class="pic"><img src="../png/2021-08.png?v=05d4ffa3" alt="分箱均值连线图，附 45 度线，用虚构数据绘制" loading="lazy" width="650"></div>
 <div class="txt"><p class="kind">分组分箱散点与拟合线 · AEA 榜单 2021</p>
 <h2 class="t"><a href="#f2021-08">分箱均值连线图，附 45 度线</a></h2>
 <p>换一种方式度量 x 变量后，两者的关系会变陡多少？</p>
@@ -5390,7 +5390,7 @@ graph export &quot;2021-08.pdf&quot;, replace
 </code></pre></details>
 </article>
 <article class="fig" id="f2021-09" data-t="event_study" data-y="2021" data-w="估计值连线，配描边的灰色置信带 效应逐期如何变化，何时异于零？ 事件研究图（带区间） joined estimates in a grey band with an outline event study with intervals increasing access to knowledge biasi, barbara, and petra moser. 2021. &quot;effects of copyrights on science: evidence from the wwii book republication program.&quot; american economic journal: microeconomics 13 (4): 218–260. 2021-09">
-<div class="pic"><img src="../png/2021-09.png" alt="估计值连线，配描边的灰色置信带，用虚构数据绘制" loading="lazy" width="650"></div>
+<div class="pic"><img src="../png/2021-09.png?v=e0a09f9c" alt="估计值连线，配描边的灰色置信带，用虚构数据绘制" loading="lazy" width="650"></div>
 <div class="txt"><p class="kind">事件研究图（带区间） · AEA 榜单 2021</p>
 <h2 class="t"><a href="#f2021-09">估计值连线，配描边的灰色置信带</a></h2>
 <p>效应逐期如何变化，何时异于零？</p>
@@ -5468,7 +5468,7 @@ graph export &quot;2021-09.pdf&quot;, replace
 </code></pre></details>
 </article>
 <article class="fig" id="f2021-10" data-t="event_lines" data-y="2021" data-w="事件路径图：颜色分组别，填充分类型 事件之后两组是否分化，差距是否因单位类型而异？ 事件前后多组走势 event paths: colour for group, fill for kind paths around an event, several groups understanding the child penalty kleven, henrik, camille landais, and jakob egholt søgaard. 2021. &quot;does biology drive child penalties? evidence from biological and adoptive families.&quot; american economic review: insights 3 (2): 183–198. 2021-10">
-<div class="pic"><img src="../png/2021-10.png" alt="事件路径图：颜色分组别，填充分类型，用虚构数据绘制" loading="lazy" width="650"></div>
+<div class="pic"><img src="../png/2021-10.png?v=d626939a" alt="事件路径图：颜色分组别，填充分类型，用虚构数据绘制" loading="lazy" width="650"></div>
 <div class="txt"><p class="kind">事件前后多组走势 · AEA 榜单 2021</p>
 <h2 class="t"><a href="#f2021-10">事件路径图：颜色分组别，填充分类型</a></h2>
 <p>事件之后两组是否分化，差距是否因单位类型而异？</p>
