@@ -25,9 +25,9 @@
  },
  {
   "title": "Name every period",
-  "why": "One label per period, with a sign, and the pooled early years marked “<-6”. Numbers on the y-axis stand upright.",
+  "why": "One label per period, with a sign, so nobody has to count. Numbers on the y-axis stand upright.",
   "title_zh": "标出每一期",
-  "why_zh": "每期一个标签，带正负号，合并的早期年份标为“<-6”。纵轴数字改为横排。"
+  "why_zh": "每期一个标签，带正负号，不用自己数。纵轴数字改为横排。"
  },
  {
   "title": "Say what is measured",
@@ -37,8 +37,8 @@
  },
  {
   "title": "Give the one number",
-  "why": "The average effect goes into the empty corner, the source under the figure. This is design 2026-01.",
+  "why": "The average effect goes into the empty corner, the source under the figure. This is design 2026-01 with one base period; the original has two.",
   "title_zh": "给出最重要的数字",
-  "why_zh": "平均效应写在空白的角落，来源写在图下。这就是 2026-01 的设计。"
+  "why_zh": "平均效应写在空白的角落，来源写在图下。这就是 2026-01 的设计，只是用一个基期；原图有两个。"
  }
 ]

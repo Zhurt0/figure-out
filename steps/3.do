@@ -1,14 +1,14 @@
 version 15
 clear all
 set seed 202601
-* The made-up estimates of do/2026-01.do: t period, b estimate, lo and hi ends of the 95 percent interval
-set obs 18
-generate t  = _n - 8
+* Made-up estimates: t period, b estimate, lo and hi ends of the 95 percent interval. Period -1 is the base period
+set obs 17
+generate t  = _n - 7
 generate b  = cond(t < 0, rnormal(0, .1), 1.5*(1 - exp(-(t + 1)/4)) + rnormal(0, .08))
 generate se = .18 + .02*abs(t)
-replace  b  = 0 if inlist(t, -7, -1)
-generate lo = b - 1.96*se if !inlist(t, -7, -1)
-generate hi = b + 1.96*se if !inlist(t, -7, -1)
+replace  b  = 0 if t == -1
+generate lo = b - 1.96*se if t != -1
+generate hi = b + 1.96*se if t != -1
 * THE FIGURE
 set scheme s1color
 twoway (scatter b t) (rcap lo hi t), ///

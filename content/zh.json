@@ -124,8 +124,8 @@
    "<h2>从 Stata 默认图到期刊水准</h2>"
   ],
   [
-   "The same made-up estimates, seven times. Each step changes one thing; the lines that change are marked. The two circles without an interval are the base periods: they are set to zero, so there is nothing to estimate.",
-   "同一组虚构估计值，画七次。每一步只改一件事，改动的代码行有标记。两个没有区间的圆圈是基期：它们设定为零，不需要估计。"
+   "The same made-up estimates, seven times. Each step changes one thing; the lines that change are marked. The circle at -1 has no interval: it is the base period, set to zero, and every other period is compared with it.",
+   "同一组虚构估计值，画七次。每一步只改一件事，改动的代码行有标记。−1 处的圆圈没有区间：它是基期，设定为零，其他各期都和它比较。"
   ],
   [
    "› Useful links",
