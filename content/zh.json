@@ -92,14 +92,6 @@
    "全部程序已在 Stata 18 中以 <code>version 15</code> 运行。历年榜单："
   ],
   [
-   "By the same author:",
-   "同一作者的其他网站："
-  ],
-  [
-   " and <a href=\"https://zhurt0.github.io/beautiful-danish-data/datamark/\">",
-   " 和 <a href=\"https://zhurt0.github.io/beautiful-danish-data/datamark/\">"
-  ],
-  [
    "Every year the American Economic Association lists its ten most-viewed Featured Charts. Figure Out takes all 60 from 2021 to 2026 and shows the code that draws each one. Copy the code, swap in your data, and the chart is yours. Or download the skill and let your AI agent draw it for you.",
    "美国经济学会每年公布浏览量最高的十张 Featured Charts。Figure Out 收齐了 2021 到 2026 年的 60 张，给出画每一张图的代码。复制代码，换上你的数据，图就是你的；也可以下载 skill，让你的 AI 助手替你画。"
   ],
@@ -144,8 +136,20 @@
    "<h2>从 Stata 默认图到期刊水准</h2>"
   ],
   [
-   "The same made-up estimates, seven times. Each step changes one thing; the lines that change are marked.",
-   "同一组虚构估计值，画七次。每一步只改一件事，改动的代码行有标记。"
+   "The same made-up estimates, seven times. Each step changes one thing; the lines that change are marked. The two circles without an interval are the base periods: they are set to zero, so there is nothing to estimate.",
+   "同一组虚构估计值，画七次。每一步只改一件事，改动的代码行有标记。两个没有区间的圆圈是基期：它们设定为零，不需要估计。"
+  ],
+  [
+   "› Useful links",
+   "› 实用链接"
+  ],
+  [
+   "Other sites",
+   "其他网站"
+  ],
+  [
+   "Typeface:",
+   "字体："
   ]
  ]
 }

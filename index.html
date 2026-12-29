@@ -9,24 +9,36 @@
 <link rel="canonical" href="https://zhurt0.github.io/figure-out/">
 <link rel="alternate" hreflang="en" href="https://zhurt0.github.io/figure-out/">
 <link rel="alternate" hreflang="zh" href="https://zhurt0.github.io/figure-out/zh/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap" rel="stylesheet">
 <style>
-:root { --ink: #1c2430; --soft: #566072; --line: #dde1e7; --bg: #ffffff; --pale: #f4f6f8; --acc: #0b5c6b; --serif: "Source Serif 4", "Iowan Old Style", Palatino, Georgia, serif; --sans: system-ui, -apple-system, "Segoe UI", Helvetica, Arial, sans-serif; --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+/* the colours and the faces of Datamark (navy, blue, warm paper; Heuristica and Inter) */
+@font-face { font-family: "Heuristica"; src: url("vendor/heuristica/Heuristica-Regular.woff2") format("woff2"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "Heuristica"; src: url("vendor/heuristica/Heuristica-Italic.woff2") format("woff2"); font-weight: 400; font-style: italic; font-display: swap; }
+@font-face { font-family: "Heuristica"; src: url("vendor/heuristica/Heuristica-Bold.woff2") format("woff2"); font-weight: 700; font-display: swap; }
+:root { --navy: #242e70; --blue: #4967aa; --mist: #e4effa; --ink: #1f2a44; --soft: #4a5672; --muted: #6b7690; --line: #e3e0d7; --bg: #f9f8f5; --pale: #f1efe9; --serif: "Heuristica", "Utopia", Georgia, serif; --sans: "Inter", "Helvetica Neue", Helvetica, Arial, sans-serif; --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+:lang(zh) { --song: "Songti SC", "STSong", "Source Han Serif SC", "Noto Serif CJK SC", "Noto Serif SC", "SimSun", serif; --serif: "Heuristica", "Utopia", Georgia, var(--song); --sans: "Inter", "Helvetica Neue", Helvetica, Arial, var(--song); }
 * { box-sizing: border-box; margin: 0; }
 html { scroll-behavior: smooth; scroll-padding-top: 70px; }
 body { font: 16px/1.55 var(--sans); color: var(--ink); background: var(--bg); }
 .w { max-width: 1120px; margin: 0 auto; padding: 0 24px; }
-a { color: var(--acc); }
-a:focus-visible, button:focus-visible, summary:focus-visible, input:focus-visible, select:focus-visible { outline: 2px solid var(--acc); outline-offset: 2px; }
-header { padding: 44px 0 30px; }
-.by { font-size: .86rem; display: flex; justify-content: space-between; }
-h1 { font: 700 clamp(2.1rem, 6vw, 3.3rem)/1.1 var(--serif); margin: 6px 0 12px; }
-.tag { font: italic 1.35rem/1.4 var(--serif); margin-bottom: 14px; }
+a { color: var(--blue); text-decoration: none; } a:hover { color: var(--navy); text-decoration: underline; }
+a:focus-visible, button:focus-visible, summary:focus-visible, input:focus-visible, select:focus-visible { outline: 2px solid var(--navy); outline-offset: 2px; }
+.top { border-bottom: 1px solid var(--line); padding: 16px 0 14px; }
+.top .w { display: flex; justify-content: space-between; align-items: flex-end; gap: 14px 24px; }
+.eyebrow { font-size: .72rem; letter-spacing: .04em; text-transform: uppercase; color: var(--muted); } .eyebrow a { color: inherit; }
+h1 { font: 700 1.7rem/1.1 var(--serif); letter-spacing: .04em; text-transform: uppercase; margin-top: 2px; white-space: nowrap; color: var(--blue); } h1 b { color: var(--navy); }
+.right { display: flex; align-items: center; gap: 8px 18px; font-size: .88rem; }
+.lang { display: flex; order: 2; font-size: .8rem; letter-spacing: .04em; border: 1px solid var(--line); border-radius: 999px; overflow: hidden; } .lang > * { padding: 3px 11px; } .lang span { background: var(--navy); color: #fff; } .lang a { color: var(--soft); }
+.intro { padding: 40px 0 34px; }
+.tag { font: 700 clamp(1.7rem, 4.6vw, 2.5rem)/1.2 var(--serif); color: var(--navy); margin-bottom: 14px; }
 .lead { font: 1.2rem/1.55 var(--serif); max-width: 42em; }
-:lang(zh) .tag, :lang(zh) em { font-style: normal; }
+:lang(zh) em { font-style: normal; }
 .note { font-size: .92rem; color: var(--soft); max-width: 54em; margin-top: 12px; }
 .skill { background: var(--pale); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); padding: 34px 0; }
 .skill .w { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); gap: 20px 48px; }
-h2 { font: 700 1.6rem/1.25 var(--serif); margin-bottom: 10px; }
+h2 { font: 700 1.6rem/1.25 var(--serif); margin-bottom: 10px;  color: var(--navy); }
 .skill p + p { margin-top: 10px; }
 .get { display: flex; flex-wrap: wrap; gap: 10px 18px; align-items: center; }
 .skill p.get { margin-top: 18px; }
@@ -36,18 +48,18 @@ h2 { font: 700 1.6rem/1.25 var(--serif); margin-bottom: 10px; }
 .steps { padding-top: 36px; padding-bottom: 36px; }
 .nav { display: flex; flex-wrap: wrap; gap: 8px; margin: 16px 0; }
 .nav button { font: inherit; font-size: .9rem; min-width: 38px; min-height: 38px; padding: 4px 12px; border: 1px solid #aeb6c2; border-radius: 6px; background: #fff; color: inherit; cursor: pointer; }
-.nav button[aria-current="step"] { background: var(--acc); border-color: var(--acc); color: #fff; }
-.nav .play { border-color: var(--acc); color: var(--acc); font-weight: 600; min-width: 6.5em; }
+.nav button[aria-current="step"] { background: var(--navy); border-color: var(--navy); color: #fff; }
+.nav .play { border-color: var(--navy); color: var(--navy); font-weight: 600; min-width: 6.5em; }
 .stage { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 0 36px; align-items: start; }
 .pics, .says { display: grid; min-width: 0; }
 .pics > *, .says > * { grid-area: 1 / 1; opacity: 0; visibility: hidden; transition: opacity .5s, visibility .5s; min-width: 0; }
 .pics > .on, .says > .on { opacity: 1; visibility: visible; }
-.pics img { width: 100%; height: auto; display: block; border: 1px solid var(--line); }
+.pics img { width: 100%; height: auto; display: block; border: 1px solid var(--line); border-radius: 6px; background: #fff; }
 .says pre { max-height: none; margin-top: 12px; padding: 10px 0; font-size: 11.5px; line-height: 1.45; } .says pre span { display: block; padding: 0 12px; width: max-content; min-width: 100%; }
-.says .new { background: #d5ecef; box-shadow: inset 3px 0 var(--acc); }
+.says .new { background: var(--mist); box-shadow: inset 3px 0 var(--blue); }
 @media (prefers-reduced-motion: reduce) { .pics > *, .says > * { transition: none; } html { scroll-behavior: auto; } }
-.btn { display: inline-block; background: var(--acc); color: #fff; text-decoration: none; font-weight: 600; padding: 11px 20px; border-radius: 6px; }
-.btn:hover { background: #084854; }
+.btn { display: inline-block; background: var(--navy); color: #fff; text-decoration: none; font-weight: 600; padding: 11px 20px; border-radius: 999px; }
+.btn:hover { background: var(--blue); color: #fff; text-decoration: none; }
 code { font: .88em var(--mono); }
 .tools { position: sticky; top: 0; background: var(--bg); border-bottom: 1px solid var(--line); padding: 10px 0; z-index: 2; }
 .tools .w { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
@@ -57,33 +69,36 @@ code { font: .88em var(--mono); }
 .chips { padding: 22px 0 4px; display: flex; flex-wrap: wrap; gap: 8px; }
 .chip { font: inherit; font-size: .86rem; padding: 5px 12px; border: 1px solid var(--line); background: #fff; color: inherit; border-radius: 99px; cursor: pointer; }
 .chip i { font-style: normal; color: var(--soft); }
-.chip:hover { border-color: var(--acc); }
-.chip[aria-pressed="true"] { background: var(--acc); border-color: var(--acc); color: #fff; } .chip[aria-pressed="true"] i { color: #fff; }
+.chip:hover { border-color: var(--navy); }
+.chip[aria-pressed="true"] { background: var(--navy); border-color: var(--navy); color: #fff; } .chip[aria-pressed="true"] i { color: #fff; }
 .fig { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 0 36px; padding: 36px 0; border-bottom: 1px solid var(--line); }
 .fig[hidden] { display: none; }
-.pic img { width: 100%; height: auto; display: block; }
+.pic { background: #fff; border: 1px solid var(--line); border-radius: 6px; padding: 10px; align-self: start; } .pic img { width: 100%; height: auto; display: block; }
 .kind { font-size: .82rem; color: var(--soft); }
 .t { font: 700 1.3rem/1.3 var(--serif); margin: 2px 0 8px; } .t a { color: inherit; text-decoration: none; } .t a:hover { text-decoration: underline; }
 .txt ul { padding-left: 1.1em; margin: 10px 0; font-size: .95rem; } .txt li { margin-bottom: 4px; }
 .chg, .cite { font-size: .88rem; margin-top: 8px; } .cite { color: var(--soft); overflow-wrap: anywhere; }
 .code { grid-column: 1 / -1; margin-top: 14px; min-width: 0; }
-summary { cursor: pointer; font-weight: 600; color: var(--acc); width: max-content; padding: 4px 0; }
+summary { cursor: pointer; font-weight: 600; color: var(--navy); width: max-content; padding: 4px 0; }
 .bar { display: flex; gap: 16px; align-items: center; margin: 8px 0; font-size: .92rem; }
-.copy { font: inherit; font-weight: 600; padding: 6px 16px; border: 1px solid var(--acc); background: #fff; color: var(--acc); border-radius: 6px; cursor: pointer; }
-pre { background: var(--pale); border: 1px solid var(--line); border-radius: 6px; padding: 16px; overflow: auto; max-height: 560px; font-size: 13px; line-height: 1.5; } pre code { font-size: inherit; }
+.copy { font: inherit; font-weight: 600; padding: 6px 16px; border: 1px solid var(--navy); background: #fff; color: var(--navy); border-radius: 6px; cursor: pointer; }
+pre { background: #fff; border: 1px solid var(--line); border-radius: 6px; padding: 16px; overflow: auto; max-height: 560px; font-size: 13px; line-height: 1.5; } pre code { font-size: inherit; }
 .none { padding: 50px 0; color: var(--soft); }
 footer { padding: 36px 0 60px; font-size: .9rem; color: var(--soft); } footer p { max-width: 62em; margin-bottom: 8px; }
-@media (max-width: 800px) { .skill .w, .fig { grid-template-columns: minmax(0, 1fr); } .stage { grid-template-columns: minmax(0, 1fr); gap: 16px 0; } .txt { margin-top: 14px; } .w { padding: 0 16px; } .chips { flex-wrap: nowrap; overflow-x: auto; padding-bottom: 8px; } .chip { flex: none; } }
+@media (max-width: 800px) { .skill .w, .fig { grid-template-columns: minmax(0, 1fr); } .stage { grid-template-columns: minmax(0, 1fr); gap: 16px 0; } .txt { margin-top: 14px; } .w { padding: 0 16px; } .top .w { flex-wrap: wrap; position: relative; } .lang { position: absolute; top: 2px; right: 16px; } .chips { flex-wrap: nowrap; overflow-x: auto; padding-bottom: 8px; } .chip { flex: none; } }
 </style>
 </head>
 <body>
-<header><div class="w">
-<p class="by"><a href="https://zhurt0.github.io/rentianzhu/">Rentian Zhu</a><a href="zh/" lang="zh-CN">中文</a></p>
-<h1>Figure Out</h1>
+<header class="top"><div class="w">
+<div><p class="eyebrow"><a href="https://zhurt0.github.io/rentianzhu/">Rentian Zhu</a> › Useful links</p>
+<h1><b>Figure</b> Out</h1></div>
+<div class="right"><p class="lang"><span>EN</span><a href="zh/" lang="zh-CN">中文</a></p><nav aria-label="Other sites"><a href="https://zhurt0.github.io/beautiful-danish-data/datamark/">Datamark</a> · <a href="https://zhurt0.github.io/beautiful-danish-data/">Beautiful Danish Data</a></nav></div>
+</div></header>
+<section class="intro"><div class="w">
 <p class="tag">How the best charts in economics are made.</p>
 <p class="lead">Every year the American Economic Association lists its ten most-viewed Featured Charts. Figure Out takes all 60 from 2021 to 2026 and shows the code that draws each one. Copy the code, swap in your data, and the chart is yours. Or download the skill and let your AI agent draw it for you.</p>
 <p class="note">The pictures here are redrawn from made-up data, so they show the form and no finding. This site is not affiliated with the AEA. If your figure follows one of these charts, cite its paper.</p>
-</div></header>
+</div></section>
 <section class="skill" id="skill"><div class="w">
 <div><h2>Give it to your AI agent</h2>
 <p>The AEA featured graph skill holds all 60 programs, and tells the agent how to choose a design for your question, put in your data and check the picture.</p>
@@ -97,7 +112,7 @@ footer { padding: 36px 0 60px; font-size: .9rem; color: var(--soft); } footer p 
 </div></section>
 <section class="steps w" id="steps" aria-label="From basic Stata to a journal figure">
 <h2>From basic Stata to a journal figure</h2>
-<p>The same made-up estimates, seven times. Each step changes one thing; the lines that change are marked.</p>
+<p>The same made-up estimates, seven times. Each step changes one thing; the lines that change are marked. The two circles without an interval are the base periods: they are set to zero, so there is nothing to estimate.</p>
 <div class="nav"><button type="button" class="play">Play</button><button type="button" data-k aria-label="1. Stata&#x27;s default" aria-current="step">1</button><button type="button" data-k aria-label="2. Take away the decoration">2</button><button type="button" data-k aria-label="3. Draw the comparison">3</button><button type="button" data-k aria-label="4. One ink, clear marks">4</button><button type="button" data-k aria-label="5. Name every period">5</button><button type="button" data-k aria-label="6. Say what is measured">6</button><button type="button" data-k aria-label="7. Give the one number">7</button></div>
 <div class="stage"><div class="pics"><img class="on" src="steps/1.png" width="1300" height="945" alt="Stata&#x27;s default"><img src="steps/2.png" width="1300" height="945" alt="Take away the decoration"><img src="steps/3.png" width="1300" height="945" alt="Draw the comparison"><img src="steps/4.png" width="1300" height="945" alt="One ink, clear marks"><img src="steps/5.png" width="1300" height="945" alt="Name every period"><img src="steps/6.png" width="1300" height="945" alt="Say what is measured"><img src="steps/7.png" width="1300" height="945" alt="Give the one number"></div><div class="says"><div class="on"><h3>1. Stata&#x27;s default</h3><p>Everything is there, and nothing says what matters: a coloured frame, a legend with variable names, an axis called t.</p><pre><code><span>set scheme s2color</span><span>twoway (scatter b t) (rcap lo hi t)</span></code></pre></div><div><h3>2. Take away the decoration</h3><p>White background, no legend, no box. What is left is data.</p><pre><code><span class="new">set scheme s1color</span><span>twoway (scatter b t) (rcap lo hi t), ///</span><span class="new">    legend(off) graphregion(color(white)) plotregion(lstyle(none))</span></code></pre></div><div><h3>3. Draw the comparison</h3><p>A dashed line at zero and one at the event: the reader now sees no effect before, and an effect after.</p><pre><code><span>set scheme s1color</span><span>twoway (scatter b t) (rcap lo hi t), ///</span><span>    legend(off) graphregion(color(white)) plotregion(lstyle(none))       ///</span><span class="new">    yline(0, lcolor(&quot;145 145 145&quot;) lpattern(dash))                       ///</span><span class="new">    xline(0, lcolor(&quot;145 145 145&quot;) lpattern(dash))</span></code></pre></div><div><h3>4. One ink, clear marks</h3><p>Colour carried no information, so it goes. Hollow circles lie over the intervals and are easy to find.</p><pre><code><span>set scheme s1color</span><span class="new">twoway (rcap lo hi t, lcolor(&quot;49 49 49&quot;) lwidth(medthick) msize(medium)) ///</span><span class="new">    (scatter b t, msymbol(Oh) msize(large) mlwidth(medthick)             ///</span><span class="new">        mcolor(&quot;49 49 49&quot;)),                                             ///</span><span>    legend(off) graphregion(color(white)) plotregion(lstyle(none))       ///</span><span>    yline(0, lcolor(&quot;145 145 145&quot;) lpattern(dash))                       ///</span><span>    xline(0, lcolor(&quot;145 145 145&quot;) lpattern(dash))</span></code></pre></div><div><h3>5. Name every period</h3><p>One label per period, with a sign, and the pooled early years marked “&lt;-6”. Numbers on the y-axis stand upright.</p><pre><code><span>set scheme s1color</span><span>twoway (rcap lo hi t, lcolor(&quot;49 49 49&quot;) lwidth(medthick) msize(medium)) ///</span><span>    (scatter b t, msymbol(Oh) msize(large) mlwidth(medthick)             ///</span><span>        mcolor(&quot;49 49 49&quot;)),                                             ///</span><span>    legend(off) graphregion(color(white)) plotregion(lstyle(none))       ///</span><span>    yline(0, lcolor(&quot;145 145 145&quot;) lpattern(dash))                       ///</span><span>    xline(0, lcolor(&quot;145 145 145&quot;) lpattern(dash))                       ///</span><span class="new">    xlabel(-7 &quot;&lt;-6&quot; -6 &quot;-6&quot; -5 &quot;-5&quot; -4 &quot;-4&quot; -3 &quot;-3&quot; -2 &quot;-2&quot; -1 &quot;-1&quot; 0 &quot;0&quot; ///</span><span class="new">        1 &quot;+1&quot; 2 &quot;+2&quot; 3 &quot;+3&quot; 4 &quot;+4&quot; 5 &quot;+5&quot; 6 &quot;+6&quot; 7 &quot;+7&quot; 8 &quot;+8&quot;          ///</span><span class="new">        9 &quot;+9&quot; 10 &quot;+10&quot;, angle(45) labsize(small))                       ///</span><span class="new">    ylabel(, angle(0) labsize(small) nogrid)</span></code></pre></div><div><h3>6. Say what is measured</h3><p>Both axes get words and a unit. The figure can now be read without the text.</p><pre><code><span>set scheme s1color</span><span>twoway (rcap lo hi t, lcolor(&quot;49 49 49&quot;) lwidth(medthick) msize(medium)) ///</span><span>    (scatter b t, msymbol(Oh) msize(large) mlwidth(medthick)             ///</span><span>        mcolor(&quot;49 49 49&quot;)),                                             ///</span><span>    legend(off) graphregion(color(white)) plotregion(lstyle(none))       ///</span><span>    yline(0, lcolor(&quot;145 145 145&quot;) lpattern(dash))                       ///</span><span>    xline(0, lcolor(&quot;145 145 145&quot;) lpattern(dash))                       ///</span><span>    xlabel(-7 &quot;&lt;-6&quot; -6 &quot;-6&quot; -5 &quot;-5&quot; -4 &quot;-4&quot; -3 &quot;-3&quot; -2 &quot;-2&quot; -1 &quot;-1&quot; 0 &quot;0&quot; ///</span><span>        1 &quot;+1&quot; 2 &quot;+2&quot; 3 &quot;+3&quot; 4 &quot;+4&quot; 5 &quot;+5&quot; 6 &quot;+6&quot; 7 &quot;+7&quot; 8 &quot;+8&quot;          ///</span><span>        9 &quot;+9&quot; 10 &quot;+10&quot;, angle(45) labsize(small))                       ///</span><span>    ylabel(, angle(0) labsize(small) nogrid)                             ///</span><span class="new">    xtitle(&quot;Years since the event&quot;)                                      ///</span><span class="new">    ytitle(&quot;Effect on the outcome (percentage points)&quot;)</span></code></pre></div><div><h3>7. Give the one number</h3><p>The average effect goes into the empty corner, the source under the figure. This is design 2026-01.</p><pre><code><span>set scheme s1color</span><span>twoway (rcap lo hi t, lcolor(&quot;49 49 49&quot;) lwidth(medthick) msize(medium)) ///</span><span>    (scatter b t, msymbol(Oh) msize(large) mlwidth(medthick)             ///</span><span>        mcolor(&quot;49 49 49&quot;)),                                             ///</span><span>    legend(off) graphregion(color(white)) plotregion(lstyle(none))       ///</span><span>    yline(0, lcolor(&quot;145 145 145&quot;) lpattern(dash))                       ///</span><span>    xline(0, lcolor(&quot;145 145 145&quot;) lpattern(dash))                       ///</span><span>    xlabel(-7 &quot;&lt;-6&quot; -6 &quot;-6&quot; -5 &quot;-5&quot; -4 &quot;-4&quot; -3 &quot;-3&quot; -2 &quot;-2&quot; -1 &quot;-1&quot; 0 &quot;0&quot; ///</span><span>        1 &quot;+1&quot; 2 &quot;+2&quot; 3 &quot;+3&quot; 4 &quot;+4&quot; 5 &quot;+5&quot; 6 &quot;+6&quot; 7 &quot;+7&quot; 8 &quot;+8&quot;          ///</span><span>        9 &quot;+9&quot; 10 &quot;+10&quot;, angle(45) labsize(small))                       ///</span><span>    ylabel(, angle(0) labsize(small) nogrid)                             ///</span><span>    xtitle(&quot;Years since the event&quot;)                                      ///</span><span>    ytitle(&quot;Effect on the outcome (percentage points)&quot;)                  ///</span><span class="new">    text(-.4 10 &quot;Average effect: 1.06&quot;, placement(w) size(small))        ///</span><span class="new">    note(&quot;Made-up data. Design after Andersen, Colmsjö, Parise, and Peijnenburg (2026), Figure 1.&quot;, ///</span><span class="new">        size(vsmall) color(gs8)) xsize(6.5) ysize(4.8)</span></code></pre></div></div></div>
 <p class="cite"><b>Design after <a href="#f2026-01">Figure 1</a> of</b> Andersen, Steffen, Elin Colmsjö, Gianpaolo Parise, and Kim Peijnenburg. 2026. &quot;Breaking Bad: How Health Shocks Prompt Crime.&quot; American Economic Journal: Applied Economics 18 (1): 88–119. <a href="https://doi.org/10.1257/app.20220769" target="_blank" rel="noopener">doi:10.1257/app.20220769</a></p>
@@ -5575,7 +5590,7 @@ graph export &quot;2021-10.pdf&quot;, replace
 </main>
 <footer><div class="w">
 <p>The programs are our own work, written after looking at the published figures; they are not the authors' code. The original charts belong to the AEA and the authors and are linked, not copied.</p>
-<p>All programs ran in Stata 18 under <code>version 15</code>. Lists: <a href="https://www.aeaweb.org/research/chart/top-ten-charts-2026">2026</a>, <a href="https://www.aeaweb.org/research/charts/top-ten-charts-2025">2025</a>, <a href="https://www.aeaweb.org/research/charts/top-ten-charts-2024">2024</a>, <a href="https://www.aeaweb.org/research/charts/top-ten-charts-2023">2023</a>, <a href="https://www.aeaweb.org/research/charts/top-ten-charts-2022">2022</a>, <a href="https://www.aeaweb.org/research/charts/top-ten-chart-of-the-week-2021">2021</a>. By the same author: <a href="https://zhurt0.github.io/beautiful-danish-data/">Beautiful Danish Data</a> and <a href="https://zhurt0.github.io/beautiful-danish-data/datamark/">Datamark</a>.</p>
+<p>All programs ran in Stata 18 under <code>version 15</code>. Lists: <a href="https://www.aeaweb.org/research/chart/top-ten-charts-2026">2026</a>, <a href="https://www.aeaweb.org/research/charts/top-ten-charts-2025">2025</a>, <a href="https://www.aeaweb.org/research/charts/top-ten-charts-2024">2024</a>, <a href="https://www.aeaweb.org/research/charts/top-ten-charts-2023">2023</a>, <a href="https://www.aeaweb.org/research/charts/top-ten-charts-2022">2022</a>, <a href="https://www.aeaweb.org/research/charts/top-ten-chart-of-the-week-2021">2021</a>. Typeface: Heuristica (<a href="vendor/heuristica/OFL.txt">OFL</a>).</p>
 </div></footer>
 <script>
 (function () {

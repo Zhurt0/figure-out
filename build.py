@@ -76,7 +76,7 @@ def write(zh):
     opts = "".join(f'<button type="button" class="chip" data-t="{t["slug"]}" aria-pressed="false">{e(ZH["types"][t["slug"]] if zh else t["name"])} <i>{len(t["figures"])}</i></button>' for t in types)
     s = (lambda x: ZH["cards"][x]) if zh else (lambda x: x)
     for k, v in {"NAME": e(SITE["name"]), "TAGLINE": e(SITE["tagline_zh" if zh else "tagline"]), "TITLE": e(SITE["tagline_zh" if zh else "tagline"].rstrip(".。")), "SELF": SITE["url"] + ("zh/" if zh else ""), "URL": SITE["url"], "ROOT": "../" if zh else "", "LANG": "zh-CN" if zh else "en",
-                 "OTHER": "../" if zh else "zh/", "OTHERLANG": "en" if zh else "zh-CN", "OTHERNAME": "English" if zh else "中文", "N": str(len(F)), "YEARS": yrs.replace(" to ", " 至 ") if zh else yrs, "CHIPS": opts,
+                 "ZH": "zh/" if zh else "", "LANGS": '<a href="../" lang="en">EN</a><span>中文</span>' if zh else '<span>EN</span><a href="zh/" lang="zh-CN">中文</a>', "N": str(len(F)), "YEARS": yrs.replace(" to ", " 至 ") if zh else yrs, "CHIPS": opts,
                  "ONE": s(" figure"), "MANY": s(" figures"), "COPY": s("Copy"), "COPIED": s("Copied"), "PRESS": s("Press Ctrl+C"), "STEPS": steps(zh), "PLAY": s("Play"), "PAUSE": s("Pause"),
                  "YOPTS": "".join(f"<option>{y}</option>" for y in sorted({f["list_year"] for f in F}, reverse=True)), "ZIP_KB": f"{len(buf.getvalue()) / 1000:.0f}"}.items():
         out = out.replace("{{" + k + "}}", v)
