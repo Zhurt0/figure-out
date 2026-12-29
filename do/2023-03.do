@@ -45,9 +45,16 @@ local ink    "35 31 32"                      // dots of the comparison group
 local pale   "172 172 172"                   // its intervals, in a paler shade
 local red    "237 28 36"                     // treated group
 local apart  = .25                           // distance between the two groups
+local xlabels "-6(2)6"                       // labels of the x-axis: first(step)last
+local ylabels "-.02(.02).06"                 // labels of the y-axis
+quietly summarize t
+local xmin   = r(min) - .2                   // ends of the x-axis, a little beyond the data
+local xmax   = r(max) + .5
+local corner 11                              // corner of the legend, as on a clock: 1, 5, 7 or 11
 
 * ---------------------------------------------------------------------
 * 3. DRAW
+*    Leave this as it is, except for the note under the figure.
 * ---------------------------------------------------------------------
 generate x = t + `apart'*(group == 2)
 twoway (rcap lo hi x if group == 1, lcolor("`pale'") lwidth(thick) msize(medlarge))          ///
@@ -55,9 +62,9 @@ twoway (rcap lo hi x if group == 1, lcolor("`pale'") lwidth(thick) msize(medlarg
        (rcap lo hi x if group == 2, lcolor("`red'") lwidth(thick) msize(medlarge))           ///
        (scatter b x if group == 2, msymbol(S) msize(vlarge) mcolor("`red'")),                ///
     yline(0, lcolor("`ink'") lpattern(dash) lwidth(medium))                                  ///
-    xlabel(-6(2)6) ylabel(-.02(.02).06, angle(0) format(%4.2f) nogrid)                       ///
-    xscale(range(-6.2 7.5)) xtitle("`xtitle'") ytitle("`ytitle'")                            ///
-    legend(order(2 "`name1'" 4 "`name2'") cols(1) ring(0) position(11) size(small)           ///
+    xlabel(`xlabels') ylabel(`ylabels', angle(0) format(%4.2f) nogrid)                       ///
+    xscale(range(`xmin' `xmax')) xtitle("`xtitle'") ytitle("`ytitle'")                       ///
+    legend(order(2 "`name1'" 4 "`name2'") cols(1) ring(0) position(`corner') size(small)     ///
         symxsize(5) region(lcolor(black) lwidth(medium) margin(medsmall)) bmargin(medlarge)) ///
     note("Made-up data. Design after Anders, Barr, and Smith (2023), Figure 2.", size(vsmall) color(gs8)) ///
     graphregion(color(white)) plotregion(lstyle(none)) xsize(6.5) ysize(4.5)

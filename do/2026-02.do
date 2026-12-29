@@ -46,11 +46,17 @@ local bar2   "222 117 121"                   // bars and intervals of group 2
 local ci2    "144 32 35"
 local zero   "237 28 37"                     // zero line
 local ink    "35 31 32"
+local ylabels "-4/0"                         // ticks of the y-axis: first/last, or first(step)last
+local texty   -3.5                           // height of the test under the bars, on the y-axis
+local meanfmt "%9.0f"                        // digits of the baseline means
+local keypos 3                               // place of the legend in the plot, as on a clock
 
 * ---------------------------------------------------------------------
 * 3. DRAW
+*    Leave this as it is, except for the note under the figure.
 * ---------------------------------------------------------------------
-* test <row> <row>: difference, F statistic and p-value of two estimates
+sort event group
+* test2 <row> <row>: difference, F statistic and p-value of two estimates
 capture program drop test2
 program test2, rclass
     args i j
@@ -64,8 +70,10 @@ forvalues g = 1/2 {                          // group g across the two panels
     test2 `g' `=`g' + 2'
     local across`g' "Dif.: `r(d)', {it:F}-stat: `r(F)', {it:p}-value: `r(p)'"
 }
+local mean1 = string(base[1], "`meanfmt'")
+local mean2 = string(base[2], "`meanfmt'")
 local below1 `" "`name2', `panel1' versus `panel2':" "`across2'" " " "`name1', `panel1' versus `panel2':" "`across1'" "'
-local below2 `" "`name2', baseline:" "Mean: `=base[2]'" " " "`name1', baseline:" "Mean: `=base[1]'" "'
+local below2 `" "`name2', baseline:" "Mean: `mean2'" " " "`name1', baseline:" "Mean: `mean1'" "'
 local side1  `"ytitle(`ytitle', size(large)) legend(off) fxsize(104)"'
 local side2  `"ytitle("") yscale(off) fxsize(80)"'
 forvalues e = 1/2 {
@@ -75,12 +83,12 @@ forvalues e = 1/2 {
            (rcap lo hi group if event == `e' & group == 1, lcolor("`ci1'") lwidth(thick) msize(huge))                  ///
            (rcap lo hi group if event == `e' & group == 2, lcolor("`ci2'") lwidth(thick) msize(huge))                  ///
            (pci 0 .1 0 2.9, lcolor("`zero'") lwidth(thick)),                                                           ///
-        text(-3.5 .75 "Difference: `r(d)'" "{it:F}-stat: `r(F)'" "{it:p}-value: `r(p)'",                               ///
+        text(`texty' .75 "Difference: `r(d)'" "{it:F}-stat: `r(F)'" "{it:p}-value: `r(p)'",                            ///
             placement(e) justification(left) size(medlarge))                                                           ///
-        legend(order(1 "`name1'" 2 "`name2'") cols(1) ring(0) position(3) yoffset(-9) size(medlarge)                   ///
+        legend(order(1 "`name1'" 2 "`name2'") cols(1) ring(0) position(`keypos') yoffset(-9) size(medlarge)            ///
             symxsize(4) symysize(4) region(fcolor(white) lcolor("`ink'") lwidth(medthick)))                            ///
         title("`panel`e''", size(vlarge) color(black)) caption(`below`e'', size(medlarge) margin(t=2))                 ///
-        ylabel(-4/0, angle(0) labsize(large) grid gmin gmax glcolor("199 200 202") glpattern(solid) glwidth(medthick)) ///
+        ylabel(`ylabels', angle(0) labsize(large) grid gmin gmax glcolor("199 200 202") glpattern(solid) glwidth(medthick)) ///
         xlabel(none) xtitle("") `side`e'' graphregion(color(white))                                                    ///
         plotregion(lstyle(none) margin(l=0 r=0)) name(p`e', replace) nodraw
 }

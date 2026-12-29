@@ -36,23 +36,31 @@ local binsleft  8                            // bins hold equally many units
 local binsright 6
 local dots     "4 108 188"
 local ink      "36 28 36"
+local bandwidth 1                            // units farther from the cutoff are left out
+* ticks: each value with its text, or simply first(step)last
+local xlabels `"-1 "-1" -.5 "-0.5" 0 "0" .5 "0.5" 1 "1""'
+local ylabels `"-.5 "-0.5" -.25 "-0.25" 0 "0" .25 "0.25" .5 "0.5""'
+local xrange  "-1.1 1.1"                     // ends of the x-axis, a little wider than the bandwidth
+local yrange "-.55 .55"                      // lowest and highest value of the y-axis
 
 * ---------------------------------------------------------------------
 * 3. DRAW. The curves are fitted to the units, not to the binned means.
+*    Leave this as it is, except for the note under the figure.
 * ---------------------------------------------------------------------
+keep if abs(x) <= `bandwidth'
 xtile bin  = x if x < 0, nquantiles(`binsleft')
 xtile binr = x if x >= 0, nquantiles(`binsright')
 replace bin = 100 + binr if x >= 0
 egen bx  = mean(x), by(bin)
 egen by  = mean(y), by(bin)
 egen one = tag(bin)
-twoway (qfit y x if x < 0, range(-1 0) lcolor("`ink'") lwidth(medthick))                      ///
-       (qfit y x if x >= 0, range(0 1) lcolor("`ink'") lwidth(medthick))                      ///
+twoway (qfit y x if x < 0, range(-`bandwidth' 0) lcolor("`ink'") lwidth(medthick))            ///
+       (qfit y x if x >= 0, range(0 `bandwidth') lcolor("`ink'") lwidth(medthick))            ///
        (scatter by bx if one, msymbol(O) msize(large) mcolor("`dots'")),                      ///
     xline(0, lcolor("`ink'") lwidth(medthick)) legend(off)                                    ///
-    ylabel(-.5 "-0.5" -.25 "-0.25" 0 "0" .25 "0.25" .5 "0.5", angle(0) nogrid labsize(medium)) ///
-    yscale(range(-.55 .55)) xscale(range(-1.1 1.1))                                           ///
-    xlabel(-1 "-1" -.5 "-0.5" 0 "0" .5 "0.5" 1 "1", labsize(medium))                          ///
+    ylabel(`ylabels', angle(0) nogrid labsize(medium))                                        ///
+    yscale(range(`yrange')) xscale(range(`xrange'))                                           ///
+    xlabel(`xlabels', labsize(medium))                                                        ///
     xtitle("`xtitle'", size(medlarge) margin(t=2)) ytitle(`ytitle', size(medlarge) margin(r=2)) ///
     title("`title'", size(medlarge) color(black) position(11) span)                           ///
     note("Made-up data. Design after Di Tella et al. (2025), Panel A of Figure 5.", size(vsmall) color(gs8)) ///

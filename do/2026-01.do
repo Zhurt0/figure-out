@@ -38,14 +38,21 @@ local xtitle "Years since the event"
 local ytitle "Effect on the outcome (percentage points)"
 local ink    "49 49 49"                      // colour of the estimates
 local ref    "145 145 145"                   // colour of the dashed lines
+local early  "<-6"                           // label of the first period, which holds all earlier ones
+quietly summarize t
+local first = r(min)
+local last  = r(max)
+* text in the corner: a plain mean here; replace by your own estimate, or leave empty
 quietly summarize b if t >= 0
 local corner = "Average effect: " + string(r(mean), "%4.2f")
+local texty  -.4                             // height of this text, on the y-axis
 
 * ---------------------------------------------------------------------
 * 3. DRAW
+*    Leave this as it is, except for the note under the figure.
 * ---------------------------------------------------------------------
-local xl `"-7 "<-6""'
-forvalues k = -6/10 {
+local xl `"`first' "`early'""'
+forvalues k = `=`first' + 1'/`last' {
     local s = cond(`k' > 0, "+", "")
     local xl `"`xl' `k' "`s'`k'""'
 }
@@ -54,7 +61,7 @@ twoway (rcap lo hi t, lcolor("`ink'") lwidth(medthick) msize(medium))           
     yline(0, lcolor("`ref'") lpattern(dash)) xline(0, lcolor("`ref'") lpattern(dash))        ///
     xlabel(`xl', angle(45) labsize(small)) ylabel(, angle(0) labsize(small) nogrid)          ///
     xtitle("`xtitle'") ytitle("`ytitle'") legend(off)                                        ///
-    text(-.4 10 "`corner'", placement(w) size(small))                                       ///
+    text(`texty' `last' "`corner'", placement(w) size(small))                                ///
     note("Made-up data. Design after Andersen, Colmsjö, Parise, and Peijnenburg (2026), Figure 1.", size(vsmall) color(gs8)) ///
     graphregion(color(white)) plotregion(lstyle(none)) xsize(6.5) ysize(4.8)
 graph export "2026-01.png", width(1300) replace

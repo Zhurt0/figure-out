@@ -53,19 +53,34 @@ local dots `" "`navy'" "`navy'" "`red'" "`navy'" "`red'" "60 132 60" "228 116 36
 local bars `" "124 148 196" "124 148 196" "228 148 140" "124 148 196" "228 148 140" "'
 local bars `" `bars' "160 192 164" "232 176 120" "156 196 196" "'
 local mark "O O Oh O Oh S Sh X"
+local event .5                               // dashed line: between the last period before and the first after
+local xlabels "-4(1)6"                       // ticks of the x-axis: first(step)last
+local xrange  "-4.2 6.5"                     // ends of the x-axis
+* ticks, and lowest and highest value, of the y-axis in each panel
+local ylabelsA `"-.1 -.05 0 "0" .05 .1"'
+local yrangeA  "-.105 .105"
+local ylabelsB `"-.05 0 "0" .05 .1"'
+local yrangeB  "-.055 .125"
+local ylabelsC `"-.1 0 "0" .1 .2 .3"'
+local yrangeC  "-.105 .34"
+local yformat "%4.2f"                        // digits of the y-axis labels
+local stepB .2                               // distance between the series within a period
+local stepC .17
+local keypos 11                              // place of the legend in the plot, as on a clock
 
 * ---------------------------------------------------------------------
 * 3. DRAW
+*    Leave this as it is, except for the note under the figure.
 * ---------------------------------------------------------------------
-local common xline(.5, lcolor(black) lpattern(dash) lwidth(medthick)) yline(0, lcolor(black))       ///
-    xlabel(-4(1)6, labsize(medlarge)) xscale(range(-4.2 6.5)) xtitle("`xtitle'", size(large))       ///
+local common xline(`event', lcolor(black) lpattern(dash) lwidth(medthick)) yline(0, lcolor(black))  ///
+    xlabel(`xlabels', labsize(medlarge)) xscale(range(`xrange')) xtitle("`xtitle'", size(large))    ///
     ytitle("`ytitle'", size(large)) graphregion(color(white)) plotregion(lstyle(none) margin(zero)) ///
     nodraw
-local grid angle(0) labsize(medlarge) grid glcolor("196 200 200") glpattern(solid)
-local box  cols(1) ring(0) position(11) size(medium) rowgap(.4) symxsize(3) region(fcolor(white) lcolor(black))
+local grid angle(0) format(`yformat') labsize(medlarge) grid glcolor("196 200 200") glpattern(solid)
+local box  cols(1) ring(0) position(`keypos') size(medium) rowgap(.4) symxsize(3) region(fcolor(white) lcolor(black))
 
 generate x = t
-foreach panel in "A 1 1 0 medium" "B 2 3 .2 medium" "C 4 8 .17 medsmall" {
+foreach panel in "A 1 1 0 medium" "B 2 3 `stepB' medium" "C 4 8 `stepC' medsmall" {
     tokenize `panel'                          // panel, first and last series, distance, dot size
     local plots ""
     local keys  ""
@@ -82,12 +97,12 @@ foreach panel in "A 1 1 0 medium" "B 2 3 .2 medium" "C 4 8 .17 medsmall" {
     local plots_`1' `"`plots'"'
     local keys_`1'  `"`keys'"'
 }
-twoway `plots_A', `common' ylabel(-.1 -.05 0 "0" .05 .1, `grid' format(%4.2f)) yscale(range(-.105 .105)) ///
+twoway `plots_A', `common' ylabel(`ylabelsA', `grid') yscale(range(`yrangeA'))                      ///
     title("`titleA'", size(vlarge) color(black) position(11) span margin(b=2)) legend(off) name(A, replace)
-twoway `plots_B', `common' ylabel(-.05 0 "0" .05 .1, `grid' format(%4.2f)) yscale(range(-.055 .125))  ///
+twoway `plots_B', `common' ylabel(`ylabelsB', `grid') yscale(range(`yrangeB'))                      ///
     title("`titleB'", size(vlarge) color(black) position(11) span margin(b=2))                      ///
     legend(order(`keys_B') `box') name(B, replace)
-twoway `plots_C', `common' ylabel(-.1 0 "0" .1 .2 .3, `grid' format(%4.2f)) yscale(range(-.105 .34)) ///
+twoway `plots_C', `common' ylabel(`ylabelsC', `grid') yscale(range(`yrangeC'))                      ///
     title("`titleC'", size(vlarge) color(black) position(11) span margin(b=2))                      ///
     legend(order(`keys_C') `box') name(C, replace)
 * Empty graphs left and right of the first panel put it in the middle.

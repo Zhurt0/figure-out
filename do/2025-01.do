@@ -49,10 +49,14 @@ local name_g "Group of the panel"
 local name_c "Comparison group"
 local cg     "247 144 28"
 local cc     "0 140 193"
-local dense  2000                             // small markers after this year
+local dense  2000                            // small markers from this year on
+local xlabels "1880(20)2020"                 // ticks of the x-axis: first(step)last
+local ylabels "0(500)3500"                   // ticks of the y-axis, the same in all panels
+local yformat "%9.0fc"                       // no decimals, comma for thousands
 
 * ---------------------------------------------------------------------
 * 3. DRAW
+*    Leave this as it is, except for the note under the figure.
 * ---------------------------------------------------------------------
 sort panel year
 forvalues p = 1/6 {
@@ -65,8 +69,8 @@ forvalues p = 1/6 {
            (scatter group year if few, msymbol(X) msize(medium) mlwidth(medthick) mcolor("`cg'"))      ///
            if panel == `p',                                                                  ///
         title("`t`p''", position(11) span size(large) color(black) margin(b=4))                          ///
-        ytitle("`ytitle'") xtitle("") xlabel(1880(20)2020, labsize(medsmall))                                   ///
-        ylabel(0(500)3500, angle(0) labsize(medsmall) format(%9.0fc) grid gmin gmax glcolor("199 200 202")) ///
+        ytitle("`ytitle'") xtitle("") xlabel(`xlabels', labsize(medsmall))                                 ///
+        ylabel(`ylabels', angle(0) labsize(medsmall) format(`yformat') grid gmin gmax glcolor("199 200 202")) ///
         legend(order(3 "`name_g'" 4 "`name_c'") cols(1) ring(0) position(11) symxsize(3)     ///
             region(lcolor(black) lwidth(medthick)))                                          ///
         graphregion(color(white) margin(r=4)) plotregion(lstyle(none))                     ///

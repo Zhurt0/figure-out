@@ -40,16 +40,20 @@ local xlab   `"1 "April" 6 "May" 10 "June" 14 "July" 19 "August" 24 "September""
 local colours `" "0 88 168" "62 60 147" "201 36 53" "243 110 34" "230 161 37" "'
 local dashes "_- solid shortdash longdash dash"
 local gap    3                                // least distance between two names
+local ylabels "60(5)100"                     // ticks of the y-axis: first(step)last
+local yrange "58 100"                        // lowest and highest value of the y-axis
+local xrange  "-1 27"                        // ends of the x-axis; the last week is where the names stand
 
 * ---------------------------------------------------------------------
 * 3. DRAW
+*    Leave this as it is, except for the note under the figure.
 * ---------------------------------------------------------------------
 * The names stand on a second y axis at the height where each line ends.
 * Lines that end close together get their names moved apart.
 sort week
 local lines
 local ends
-local above 1000
+local above .
 forvalues g = 1/5 {
     local col : word `g' of `colours'
     local das : word `g' of `dashes'
@@ -60,10 +64,10 @@ forvalues g = 1/5 {
     local ends `"`ends' `at' "`nam'""'
 }
 twoway `lines',                                                                              ///
-    ylabel(60(5)100, axis(1) angle(0) grid glcolor("199 200 202") glwidth(medthick) labsize(medium)) ///
+    ylabel(`ylabels', axis(1) angle(0) grid glcolor("199 200 202") glwidth(medthick) labsize(medium)) ///
     ylabel(`ends', axis(2) angle(0) noticks labgap(2) labsize(medium) nogrid)                          ///
-    yscale(range(58 100) axis(1)) yscale(range(58 100) axis(2) lstyle(none))                 ///
-    xlabel(`xlab', labsize(medium)) xscale(range(-1 27))                                     ///
+    yscale(range(`yrange') axis(1)) yscale(range(`yrange') axis(2) lstyle(none))             ///
+    xlabel(`xlab', labsize(medium)) xscale(range(`xrange'))                                  ///
     ytitle("`ytitle'", axis(1) size(medlarge) margin(r=2)) ytitle("", axis(2))               ///
     xtitle("") legend(off)                                                                   ///
     note("Made-up data. Design after Kuruc, LoPalo, and O'Connor (2025), Figure 2.", size(vsmall) color(gs8)) ///

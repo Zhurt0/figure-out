@@ -35,14 +35,17 @@ generate hi    = b + 1.96*se
 * ---------------------------------------------------------------------
 local panel1 "By the first trait"
 local panel2 "By the second trait"
-local low    "Q1-low"
-local high   "Q4-high"
 local ink    "35 31 32"                      // one colour for all marks
+* ticks: each value with its text
+local xlabels `"1 "Q1-low" 2 "Q2" 3 "Q3" 4 "Q4-high""'
+local ylabels `"-.4 "-0.4" -.2 "-0.2" 0 "0" .2 "0.2" .4 "0.4" .6 "0.6" .8 "0.8""'
+local xrange  ".8 4.2"                       // ends of the x-axis
 
 * ---------------------------------------------------------------------
 * 3. DRAW
+*    Leave this as it is, except for the note under the figure.
 * ---------------------------------------------------------------------
-label define panel 1 "`panel1'" 2 "`panel2'"
+label define panel 1 "`panel1'" 2 "`panel2'", replace
 label values panel panel
 twoway (rcap lo hi q, lcolor("`ink'") lwidth(medthick) msize(medlarge))                                ///
        (connected b q, msymbol(O) msize(large) color("`ink'") lwidth(medthick)),                       ///
@@ -51,10 +54,10 @@ twoway (rcap lo hi q, lcolor("`ink'") lwidth(medthick) msize(medlarge))         
             size(medsmall) color(gs8)))                                                                ///
     subtitle(, nobox position(11) justification(left) size(large) margin(b=4))                         ///
     yline(0, lcolor("`ink'") lwidth(medthick) lpattern(solid))                                         ///
-    ylabel(-.4 "-0.4" -.2 "-0.2" 0 "0" .2 "0.2" .4 "0.4" .6 "0.6" .8 "0.8", angle(0)                   ///
+    ylabel(`ylabels', angle(0)                                                                         ///
         labsize(medlarge) grid gmin gmax glcolor("199 200 202") glpattern(solid) glwidth(medthick))    ///
-    xlabel(1 "`low'" 2 "Q2" 3 "Q3" 4 "`high'", labsize(medlarge))                                      ///
-    xscale(range(.8 4.2) lwidth(medthick)) yscale(lwidth(medthick))                                    ///
+    xlabel(`xlabels', labsize(medlarge))                                                               ///
+    xscale(range(`xrange') lwidth(medthick)) yscale(lwidth(medthick))                                  ///
     xtitle("") ytitle("") plotregion(lstyle(none)) xsize(8) ysize(3)
 graph export "2026-09.png", width(1300) replace
 graph export "2026-09.pdf", replace

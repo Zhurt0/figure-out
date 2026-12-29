@@ -40,17 +40,24 @@ local ink    "35 31 32"                      // line through the estimates
 local ring   "100 100 100"                   // circles
 local pale   "140 140 140"                   // intervals
 local grid   "199 200 202"
+local event    -.5                           // where the dashed line stands, on the x-axis
+local ylabels  "-.02(.02).06"                // ticks of the y-axis: lowest(step)highest
+local yformat  "%4.2f"                       // two decimals on the y-axis
+quietly summarize t                          // the x-axis follows from the data:
+local xlabels "`r(min)'(1)`r(max)'"          // a tick for every period
+local xrange  "`=r(min) - .2' `=r(max) + .5'" // and a little room at both ends
 
 * ---------------------------------------------------------------------
 * 3. DRAW
+*    Leave this as it is, except for the note under the figure.
 * ---------------------------------------------------------------------
 twoway (rcap lo hi t, lcolor("`pale'") lwidth(thick) msize(large))                           ///
        (line b t, lcolor("`ink'") lwidth(medthick))                                          ///
        (scatter b t, msymbol(O) msize(large) mlwidth(medthick) mlcolor("`ring'") mfcolor(gs13)), ///
     yline(0, lcolor("`ink'") lpattern(shortdash) lwidth(medthick))                           ///
-    xline(-.5, lcolor("`pale'") lpattern(dash) lwidth(medthick))                             ///
-    xlabel(-7(1)7) ylabel(-.02(.02).06, angle(0) format(%4.2f) grid glcolor("`grid'") glwidth(medium)) ///
-    xscale(range(-7.2 7.5)) xtitle("`xtitle'") ytitle("") legend(off)                        ///
+    xline(`event', lcolor("`pale'") lpattern(dash) lwidth(medthick))                             ///
+    xlabel(`xlabels') ylabel(`ylabels', angle(0) format(`yformat') grid glcolor("`grid'") glwidth(medium)) ///
+    xscale(range(`xrange')) xtitle("`xtitle'") ytitle("") legend(off)                        ///
     title("`title'", size(medlarge) position(11) span)                                       ///
     note("Made-up data. Design after Gilpin, Karger, and Nencka (2024), Panel A of Figure 3.", size(vsmall) color(gs8)) ///
     graphregion(color(white)) plotregion(lstyle(none)) xsize(6) ysize(4.9)

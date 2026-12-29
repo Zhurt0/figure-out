@@ -50,46 +50,51 @@ local orange "236 108 68"
 local blue   "44 92 172"
 local wine   "172 44 84"
 local red    "236 52 60"
+local years    "2010(1)2013"                 // years with a label at January: first(step)last
+local ylabels1 "0(2)8"                       // ticks of the y-axis, upper panel: first(step)last
+local ylabels2 "1(1)5"                       // ticks of the y-axis, lower panel
+local yrange1  "-.3 8.2"                     // lowest and highest value, upper panel
+local yrange2  ".8 5.6"                      // the same, lower panel; leave room for the legend
+quietly summarize m
+local xrange `=r(min) - 1' `=r(max) + 1'     // one month more than the data on each side
 
 * ---------------------------------------------------------------------
 * 3. DRAW
+*    Leave this as it is, except for the note under the figure.
 * ---------------------------------------------------------------------
 local lines ""
 foreach d of local dates {
     local lines `lines' `=`d''
 }
 local xl ""
-forvalues y = 2010/2013 {
+forvalues y = `years' {
     local xl `"`xl' `=tm(`y'm1)' "{stSerif:`y':1}""'
 }
-foreach k in 1 2 {
-    local first = cond(`k' == 1, 0, 1)
-    local step  = cond(`k' == 1, 2, 1)
-    local last  = cond(`k' == 1, 8, 5)
+forvalues k = 1/2 {
     local yl`k' ""
-    forvalues v = `first'(`step')`last' {
+    forvalues v = `ylabels`k'' {
         local yl`k' `"`yl`k'' `v' "{stSerif:`v'}""'
     }
 }
-local common xline(`lines', lcolor("`red'") lwidth(thick)) xlabel(`xl', labsize(medlarge))      ///
-    xscale(range(`=tm(2009m12)' `=tm(2013m3)')) xtitle("")                                      ///
-    ytitle("{stSerif:`ytitle'}", size(medlarge)) graphregion(color(white))                      ///
+local common xline(`lines', lcolor("`red'") lwidth(thick)) xlabel(`xl', labsize(medlarge)) ///
+    xscale(range(`xrange')) xtitle("")                                                     ///
+    ytitle("{stSerif:`ytitle'}", size(medlarge)) graphregion(color(white))                 ///
     plotregion(lstyle(none) margin(zero)) nodraw
-local box cols(1) ring(0) position(11) size(medium) rowgap(.8) symxsize(9) bmargin(l=3 t=3)              ///
+local box cols(1) ring(0) position(11) size(medium) rowgap(.8) symxsize(9) bmargin(l=3 t=3) ///
     region(fcolor(white) lcolor(black))
-twoway (line a1 m, lcolor("`green'") lwidth(thick))                                             ///
-       (line a2 m, lcolor("`orange'") lwidth(thick) lpattern(dash)),                            ///
-    `common' ylabel(`yl1', angle(0) labsize(medlarge) nogrid) yscale(range(-.3 8.2))            ///
-    title("{stSerif:`title1'}", size(large) color(black) position(11) span)                     ///
+twoway (line a1 m, lcolor("`green'") lwidth(thick))                                    ///
+       (line a2 m, lcolor("`orange'") lwidth(thick) lpattern(dash)),                   ///
+    `common' ylabel(`yl1', angle(0) labsize(medlarge) nogrid) yscale(range(`yrange1')) ///
+    title("{stSerif:`title1'}", size(large) color(black) position(11) span)            ///
     legend(order(`keys1') `box') name(p1, replace)
-twoway (line b1 m, lcolor("`green'") lwidth(thick))                                             ///
-       (line b2 m, lcolor("`orange'") lwidth(thick))                                            ///
-       (line b3 m, lcolor("`blue'") lwidth(thick) lpattern(dash))                               ///
-       (line b4 m, lcolor("`wine'") lwidth(thick) lpattern(dash_dot)),                     ///
-    `common' ylabel(`yl2', angle(0) labsize(medlarge) nogrid) yscale(range(.8 5.6))             ///
-    title("{stSerif:`title2'}", size(large) color(black) position(11) span)                     ///
+twoway (line b1 m, lcolor("`green'") lwidth(thick))                                    ///
+       (line b2 m, lcolor("`orange'") lwidth(thick))                                   ///
+       (line b3 m, lcolor("`blue'") lwidth(thick) lpattern(dash))                      ///
+       (line b4 m, lcolor("`wine'") lwidth(thick) lpattern(dash_dot)),                 ///
+    `common' ylabel(`yl2', angle(0) labsize(medlarge) nogrid) yscale(range(`yrange2')) ///
+    title("{stSerif:`title2'}", size(large) color(black) position(11) span)            ///
     legend(order(`keys2') `box') name(p2, replace)
-graph combine p1 p2, cols(1) xsize(4.9) ysize(6.8) graphregion(color(white))                    ///
+graph combine p1 p2, cols(1) xsize(4.9) ysize(6.8) graphregion(color(white)) ///
     note("Made-up data. Design after Binder and Kamdar (2022), Figure 4.", size(vsmall) color(gs8))
 graph export "2022-02.png", width(1300) replace
 graph export "2022-02.pdf", replace

@@ -25,17 +25,16 @@ set seed 202504
 *    The base year has b = 0 and no interval (lo and hi missing).
 *    Replace this block with:  use "your_estimates.dta", clear
 * ---------------------------------------------------------------------
-local base = 2013                            // last year before the policy
 set obs 20
 egen outcome = seq(), from(1) to(2) block(10)
 egen year    = seq(), from(2008) to(2017)
 generate m2 = cond(outcome == 1, 5, 8) + .03*(year - 2008) + rnormal(0, .02)
-generate m1 = m2 + rnormal(0, .02) + cond(outcome == 1, .07, .03)*max(0, year - `base')
-replace  m1 = m2 if year == `base'
+generate m1 = m2 + rnormal(0, .02) + cond(outcome == 1, .07, .03)*max(0, year - 2013)
+replace  m1 = m2 if year == 2013
 generate b  = m1 - m2
-generate se = .025 + .004*abs(year - `base')
-generate lo = b - 1.96*se if year != `base'
-generate hi = b + 1.96*se if year != `base'
+generate se = .025 + .004*abs(year - 2013)
+generate lo = b - 1.96*se if year != 2013
+generate hi = b + 1.96*se if year != 2013
 
 * ---------------------------------------------------------------------
 * 2. CHANGE THESE LINES
@@ -46,27 +45,32 @@ local name1  "Treated"
 local name2  "Comparison"
 local blue   "44 92 172"                     // estimates and treated group
 local red    "220 36 44"                     // zero line and comparison group
-local yleft  "-.2(.1).5"                     // same scale for both outcomes
-local yright1 "5(.2)5.8"
-local yright2 "8(.2)8.8"
+local base   = 2013                          // base year, the last before the policy; upright line
+local yleft  "-.2(.1).5"                     // ticks of the estimates: lowest(step)highest, both outcomes
+local yright1 "5(.2)5.8"                     // ticks of the averages, first outcome
+local yright2 "8(.2)8.8"                     // and second outcome
+local yformat "%3.1f"                        // one decimal on the y-axes
+quietly summarize year                       // the x-axis follows from the data:
+local xlabels "`r(min)'(1)`r(max)'"          // a tick for every year
 
 * ---------------------------------------------------------------------
 * 3. DRAW
+*    Leave this as it is, except for the note under the figure.
 * ---------------------------------------------------------------------
-local common xline(`base', lcolor(black) lwidth(medium)) xlabel(2008(1)2017, angle(45)) xtitle("") ytitle("") ///
+local common xline(`base', lcolor(black) lwidth(medium)) xlabel(`xlabels', angle(45)) xtitle("") ytitle("") ///
     graphregion(color(white)) plotregion(lstyle(none)) nodraw
 local key "rows(1) ring(0) position(11) size(small) region(lcolor(black) lwidth(medium) margin(small)) bmargin(small)"
 forvalues k = 1/2 {
     twoway (rcap lo hi year if outcome == `k', lcolor("`blue'") lwidth(thick) msize(medlarge))           ///
            (scatter b year if outcome == `k', msymbol(O) msize(large) mcolor("`blue'")),                 ///
-        yline(0, lcolor("`red'") lwidth(thick)) ylabel(`yleft', angle(0) format(%3.1f) nogrid)           ///
+        yline(0, lcolor("`red'") lwidth(thick)) ylabel(`yleft', angle(0) format(`yformat') nogrid)       ///
         title("`out`k'': estimates", size(medlarge) position(11) span)                                   ///
         legend(order(2 "Estimate" 1 "95% CI") symxsize(7) `key') `common' name(left`k', replace)
     twoway (connected m1 year if outcome == `k', msymbol(O) msize(large) mcolor("`blue'")                ///
                 lcolor("`blue'") lwidth(thick))                                                          ///
            (connected m2 year if outcome == `k', msymbol(S) msize(large) mcolor("`red'")                 ///
                 lcolor("`red'") lpattern(dash) lwidth(thick)),                                           ///
-        ylabel(`yright`k'', angle(0) format(%3.1f) nogrid)                                               ///
+        ylabel(`yright`k'', angle(0) format(`yformat') nogrid)                                           ///
         title("`out`k'': group averages", size(medlarge) position(11) span)                              ///
         legend(order(1 "`name1'" 2 "`name2'") symxsize(11) `key') `common' name(right`k', replace)
 }

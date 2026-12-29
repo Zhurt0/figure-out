@@ -48,11 +48,16 @@ local name2  "Same event, other reason"
 local xtitle "Years relative to the event"
 local blue   "28 60 148"                     // first group, squares, solid line
 local orange "244 132 36"                    // second group, triangles, dotted line
-local red    "237 28 36"                     // line between year -1 and year 0
+local red    "237 28 36"                     // upright line
+local event  -.5                             // where it stands: between the last period before and the first after
 local grid   "199 200 202"
+local yformat "%4.2f"                        // two decimals on the y-axis
+quietly summarize t                          // the x-axis follows from the data:
+local xlabels "`r(min)'(1)`r(max)'"          // a tick for every period
 
 * ---------------------------------------------------------------------
 * 3. DRAW
+*    Leave this as it is, except for the note under the figure.
 * ---------------------------------------------------------------------
 * by() draws one panel per outcome with one legend under all of them.
 twoway (rcap lo hi t if group == 1, lcolor("`blue'") lwidth(medthick) msize(medium))         ///
@@ -63,9 +68,9 @@ twoway (rcap lo hi t if group == 1, lcolor("`blue'") lwidth(medthick) msize(medi
             lcolor("`orange'") lpattern(vshortdash) lwidth(medthick)),                        ///
     by(panel, cols(2) yrescale xrescale ixtitle b1title("") legend(position(6)) graphregion(color(white)) ///
         note("Made-up data. Design after Fenizia and Saggio (2024), Figure 5.", size(vsmall) color(gs8))) ///
-    subtitle(, position(11) nobox size(medium)) xline(-.5, lcolor("`red'") lpattern(dash) lwidth(medthick)) ///
-    xlabel(-5(1)9, labsize(small))                                                           ///
-    ylabel(#5, angle(0) labsize(small) format(%4.2f) grid glcolor("`grid'") glwidth(medium))               ///
+    subtitle(, position(11) nobox size(medium)) xline(`event', lcolor("`red'") lpattern(dash) lwidth(medthick)) ///
+    xlabel(`xlabels', labsize(small))                                                       ///
+    ylabel(#5, angle(0) labsize(small) format(`yformat') grid glcolor("`grid'") glwidth(medium))           ///
     xtitle("`xtitle'", size(small)) ytitle("") plotregion(lstyle(none))                                   ///
     legend(order(2 "`name1'" 4 "`name2'") rows(1) size(small) region(lcolor(black) lwidth(medium))) ///
     xsize(6.5) ysize(5.4)

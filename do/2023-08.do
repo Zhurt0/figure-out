@@ -29,26 +29,30 @@ input byte level byte group double y
 1 2  6.94
 2 2  3.08
 end
-generate x   = 2*level - 1                   // points at 1 and 3, the axis runs from 0 to 4
-generate lab = string(y, "%4.2f")
 
 * ---------------------------------------------------------------------
 * 2. CHANGE THESE LINES
 * ---------------------------------------------------------------------
 local ytitle "Mean outcome"
-local factor "first factor"
-local name1  `""Low" "second factor""'       // written above line 1, at (y x) = pos1
-local name2  `""High" "second factor""'      // written below line 2
-local pos1   "8.7 1.9"
+local level1 `""Low" "first factor""'        // under the x-axis, left and right
+local level2 `""High" "first factor""'
+local name1  `""Low" "second factor""'       // written above line 1, at pos1
+local name2  `""High" "second factor""'      // written below line 2, at pos2
+local pos1   "8.7 1.9"                       // place of the names: y, then x (points at x = 1 and 3)
 local pos2   "3.4 2.0"
-local ymax   10
+local ylabels "0(2)10"                       // labels of the y-axis: first(step)last; start at zero
+local ymax   10                              // upper end of the y-axis: the last label
+local digits "%4.2f"                         // format of the values written beside the points
 local col1   "172 172 172"
 local col2   "36 28 36"
 local grid   "199 201 203"
 
 * ---------------------------------------------------------------------
 * 3. DRAW. The y-axis starts at zero, so the gaps keep their size.
+*    Leave this as it is, except for the note under the figure.
 * ---------------------------------------------------------------------
+generate x   = 2*level - 1                   // points at 1 and 3, the axis runs from 0 to 4
+generate lab = string(y, "`digits'")
 local lab1 "mlabel(lab) mlabcolor(black) mlabsize(medium) mlabgap(3) mlabposition(9)"
 local lab2 "mlabel(lab) mlabcolor(black) mlabsize(medium) mlabgap(3) mlabposition(3)"
 twoway (line y x if group == 1, lcolor("`col1'") lwidth(vthick))                             ///
@@ -60,8 +64,8 @@ twoway (line y x if group == 1, lcolor("`col1'") lwidth(vthick))                
     text(`pos1' `name1', size(medium) box fcolor(white) lcolor(white) margin(tiny))           ///
     text(`pos2' `name2', size(medium) box fcolor(white) lcolor(white) margin(tiny))           ///
     xline(1 2 3, lcolor("`grid'"))                                                            ///
-    ylabel(0(2)`ymax', angle(0) grid glcolor("`grid'") glwidth(medium)) yscale(range(0 `ymax')) ///
-    xlabel(1 `""Low" "`factor'""' 3 `""High" "`factor'""', noticks labsize(medium))           ///
+    ylabel(`ylabels', angle(0) grid glcolor("`grid'") glwidth(medium)) yscale(range(0 `ymax'))                        ///
+    xlabel(1 `"`level1'"' 3 `"`level2'"', noticks labsize(medium))                            ///
     xscale(range(0 4)) xtitle("") ytitle("`ytitle'", size(medlarge)) legend(off)              ///
     note("Made-up data. Design after Dessein, Lo, and Minami (2022), Panel A of Figure 3.",   ///
          size(vsmall) color(gs8))                                                             ///

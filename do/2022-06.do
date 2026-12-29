@@ -19,6 +19,7 @@ set seed 202206
 * ---------------------------------------------------------------------
 * 1. YOUR DATA. One row per unit, with these variables:
 *      margin    distance to the cutoff at 0; units BELOW 0 are treated
+*      treated   1 on the treated side of the cutoff, 0 on the other
 *      y1, y2    one outcome per panel
 *    The bandwidths come from your own estimation, for example rdrobust.
 * ---------------------------------------------------------------------
@@ -40,6 +41,11 @@ local h2      .16
 * The estimate stands on a white box: choose a height where it hides no dot.
 local place1  "-.04"                         // height of the printed estimate
 local place2  "-.215"
+local textx1  = .97*`h1'                      // where it starts on the x-axis; -.97 without "reverse"
+local textx2  = .97*`h2'
+local ylabels `"0 "0" -.25(.05)-.05"'         // labels of the y-axis: first(step)last; zero without decimals
+local ymin    -.255                          // ends of the y-axis, a little beyond the labels
+local ymax    .005
 local bins    10                             // on each side
 local reverse "reverse"                      // treated units on the right; empty for the usual axis
 local dots    "44 92 156"
@@ -47,7 +53,9 @@ local fit     "172 52 76"
 local grid    "199 201 203"
 
 * ---------------------------------------------------------------------
-* 3. DRAW. The estimate in each panel is computed here: a line on each side,
+* 3. DRAW
+*    Leave this as it is, except for the note under the figure.
+*    The estimate in each panel is computed here: a line on each side,
 *    all units within the bandwidth equal, robust standard error.
 * ---------------------------------------------------------------------
 forvalues p = 1/2 {
@@ -62,10 +70,10 @@ forvalues p = 1/2 {
            (lfit y`p' margin if treated  & abs(margin) < `h', lcolor("`fit'") lwidth(thick))  ///
            (lfit y`p' margin if !treated & abs(margin) < `h', lcolor("`fit'") lwidth(thick)), ///
         xline(0, lcolor("116 116 116") lpattern(dash)) legend(off)                            ///
-        text(`place`p'' `=.97*`h'' "`est'" "Bandwidth = `=string(`h', "%4.2f")'", placement(e) ///
+        text(`place`p'' `textx`p'' "`est'" "Bandwidth = `=string(`h', "%4.2f")'", placement(e) ///
              justification(left) size(medium) box fcolor(white) lcolor(white) margin(vsmall)) ///
-        ylabel(0 "0" -.25(.05)-.05, format(%4.2f) angle(0) grid glcolor("`grid'") labsize(medium)) ///
-        yscale(range(-.255 .005)) xscale(`reverse' range(-`h' `h'))                           ///
+        ylabel(`ylabels', format(%4.2f) angle(0) grid glcolor("`grid'") labsize(medium))      ///
+        yscale(range(`ymin' `ymax')) xscale(`reverse' range(-`h' `h'))                        ///
         xlabel(-`h' 0 "0" `h', format(%4.2f) labsize(medium))                                 ///
         xtitle("`xtitle'", size(medlarge) margin(t=2)) ytitle("`ytitle'", size(medlarge))     ///
         title("`title`p''", size(large) color(black) position(11) span margin(b=3))           ///

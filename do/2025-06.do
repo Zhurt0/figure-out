@@ -48,9 +48,14 @@ local blue   "44 92 156"                     // estimates and 90 percent interva
 local pale   "148 148 156"                   // 95 percent interval, drawn first
 local grid   "199 200 202"
 local yl     "-.09(.03).09"                  // one scale for all panels
+quietly summarize year
+local years  "`r(min)'(1)`r(max)'"           // ticks of the x-axis: first(step)last
+local policy 2014.5                          // dashed line: between the last year before and the first after
+local yformat "%4.2f"                        // digits of the y-axis labels
 
 * ---------------------------------------------------------------------
 * 3. DRAW
+*    Leave this as it is, except for the note under the figure.
 * ---------------------------------------------------------------------
 foreach c in 90 95 {
     generate lo`c' = b - invnormal(.5 + `c'/200)*se
@@ -64,8 +69,8 @@ forvalues p = 1/3 {
     twoway (rcap lo95 hi95 year if panel == `p', lcolor("`pale'") lwidth(thick) msize(medlarge))         ///
            (rcap lo90 hi90 year if panel == `p', lcolor("`blue'") lwidth(thick) msize(medlarge))         ///
            (scatter b year if panel == `p', msymbol(O) msize(large) mcolor("`blue'")),                   ///
-        yline(0, lcolor(black)) xline(`=`base' + .5', lcolor(black) lpattern(dash) lwidth(medthick))     ///
-        xlabel(2010(1)2018) ylabel(`yl', angle(0) format(%4.2f) grid gmin gmax glcolor("`grid'"))        ///
+        yline(0, lcolor(black)) xline(`policy', lcolor(black) lpattern(dash) lwidth(medthick))           ///
+        xlabel(`years') ylabel(`yl', angle(0) format(`yformat') grid gmin gmax glcolor("`grid'"))        ///
         xtitle("") ytitle("`ytitle'") title("`title`p''", size(medlarge) position(11))                   ///
         legend(label(1 "95% CI") label(2 "90% CI") label(3 "Estimate")) `extra`p''                       ///
         graphregion(color(white)) plotregion(lstyle(none)) name(p`p', replace) nodraw

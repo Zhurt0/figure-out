@@ -48,17 +48,23 @@ local pale1   "156 156 164"                  // intervals, panel 1
 local dark2   "4 164 100"
 local pale2   "140 204 172"
 local zero    "220 36 44"
+local ylabels "-20(10)20"                    // ticks of the y-axis: first(step)last
+local yrange "-22 22"                        // lowest and highest value of the y-axis
+local xlabels "1 5(5)25"                     // ticks of the x-axis
+quietly summarize t
+local xrange  "`=r(min) - 1' `=r(max) + .5'"  // ends of the x-axis
 
 * ---------------------------------------------------------------------
 * 3. DRAW
+*    Leave this as it is, except for the note under the figure.
 * ---------------------------------------------------------------------
 forvalues k = 1/2 {
     twoway (rspike lo hi t if p == `k', lcolor("`pale`k''") lwidth(thick))                     ///
            (connected b t if p == `k', msymbol(T) msize(medlarge) mcolor("`dark`k''")              ///
                lcolor("`dark`k''") lwidth(medthick)),                                              ///
         yline(0, lcolor("`zero'") lpattern(dash) lwidth(thick)) legend(off)                     ///
-        ylabel(-20(10)20, angle(0) labsize(large) grid glcolor("196 200 200") glpattern(solid)) ///
-        yscale(range(-22 22)) xlabel(1 5(5)25, labsize(large)) xscale(range(0 25.5))            ///
+        ylabel(`ylabels', angle(0) labsize(large) grid glcolor("196 200 200") glpattern(solid)) ///
+        yscale(range(`yrange')) xlabel(`xlabels', labsize(large)) xscale(range(`xrange'))       ///
         xtitle(`xtitle', size(vlarge)) ytitle("`ytitle`k''", size(vlarge))                      ///
         title(`title`k'', size(vlarge) color(black) position(11) span justification(left))      ///
         graphregion(color(white)) plotregion(lstyle(none) margin(zero)) name(p`k', replace) nodraw

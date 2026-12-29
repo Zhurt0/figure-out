@@ -37,18 +37,26 @@ end
 * ---------------------------------------------------------------------
 local xtitle "Year"
 local ytitle "Outcome (first year = 1)"
-local years  "1975(5)2010"                   // only the years that are measured
+quietly levelsof year, local(years)          // labels of the x-axis: only the years that are measured
+quietly summarize year
+local xmin   = r(min)                        // ends of the x-axis
+local xmax   = r(max) + 1
+local ylabels `".8 "0.8" .9 "0.9" 1 "1" 1.1 "1.1" 1.2 "1.2""'     // labels of the y-axis: value "text"
+local yticks ".8(.02)1.24"                   // small ticks between them: first(step)last
+local ymin   .8                              // ends of the y-axis
+local ymax   1.25
 local line   "35 31 32"
 local band   "232 232 232"
 
 * ---------------------------------------------------------------------
 * 3. DRAW
+*    Leave this as it is, except for the note under the figure.
 * ---------------------------------------------------------------------
 twoway (rarea lo hi year, color("`band'") fintensity(100) lwidth(none))                                    ///
        (connected index year, lcolor("`line'") mcolor("`line'") lwidth(medthick)             ///
            msymbol(O) msize(large)),                                                         ///
-    xlabel(`years') ylabel(.8 "0.8" .9 "0.9" 1 "1" 1.1 "1.1" 1.2 "1.2", angle(0) nogrid)     ///
-    ymtick(.8(.02)1.24) yscale(range(.8 1.25)) xscale(range(1975 2011))                      ///
+    xlabel(`years') ylabel(`ylabels', angle(0) nogrid)                                       ///
+    ymtick(`yticks') yscale(range(`ymin' `ymax')) xscale(range(`xmin' `xmax'))               ///
     xtitle("`xtitle'") ytitle("`ytitle'") legend(off)                                        ///
     note("Made-up data. Design after Yeh, Macaluso, and Hershbein (2022), Figure 4.", size(vsmall) color(gs8)) ///
     graphregion(color(white)) plotregion(lstyle(none) margin(zero)) xsize(6.5) ysize(4.3)

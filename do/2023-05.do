@@ -49,12 +49,20 @@ local ytitle "Outcome (grade)"
 local blue   "60 84 164"                     // first group, circles
 local red    "172 36 44"                     // second group, squares
 local grid   "199 200 202"
+quietly summarize t
+local first  = r(min)                        // first and last period, all labelled on the x-axis
+local last   = r(max)
+local ylabels "-1(.25)1"                     // labels of the y-axis: first(step)last
+local ymin   -1.08                           // ends of the y-axis, a little beyond the labels
+local ymax   1.08
+local corner 7                               // corner of the legend, as on a clock: 1, 5, 7 or 11
 
 * ---------------------------------------------------------------------
 * 3. DRAW
+*    Leave this as it is, except for the note under the figure.
 * ---------------------------------------------------------------------
 local xl ""
-forvalues k = -10/10 {
+forvalues k = `first'/`last' {
     local s = cond(`k' > 0, "+", "")
     local xl `"`xl' `k' "`s'`k'""'
 }
@@ -64,10 +72,10 @@ forvalues p = 1/2 {
            (rcap lo hi t if panel == `p' & group == 1, lcolor("`blue'") lwidth(thick) msize(small))     ///
            (scatter b t if panel == `p' & group == 1, msymbol(O) msize(large) mcolor("`blue'")),        ///
         yline(0, lcolor(black) lpattern(dash)) xline(0, lcolor(black) lpattern(dash) lwidth(medthick))  ///
-        xlabel(`xl', angle(45) labsize(small)) ylabel(-1(.25)1, angle(0) format(%4.2f) grid glcolor("`grid'"))          ///
-        yscale(range(-1.08 1.08)) xtitle("`xtitle'", size(medlarge)) ytitle("`ytitle'", size(medlarge)) ///
+        xlabel(`xl', angle(45) labsize(small)) ylabel(`ylabels', angle(0) format(%4.2f) grid glcolor("`grid'")) ///
+        yscale(range(`ymin' `ymax')) xtitle("`xtitle'", size(medlarge)) ytitle("`ytitle'", size(medlarge)) ///
         title(`title`p'', size(medlarge) position(11) span justification(left))                         ///
-        legend(order(4 "`name1'" 2 "`name2'") cols(1) ring(0) position(7) symxsize(4)                   ///
+        legend(order(4 "`name1'" 2 "`name2'") cols(1) ring(0) position(`corner') symxsize(4)            ///
             region(lcolor(black) lwidth(medium) margin(small)) bmargin(medsmall))                       ///
         graphregion(color(white)) plotregion(lstyle(none)) name(p`p', replace) nodraw
 }

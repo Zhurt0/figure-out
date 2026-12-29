@@ -44,28 +44,38 @@ local start2 = td(01dec2022)                 // second block: start and end
 local end2   = td(15feb2023)
 local text2  `" "Second" "programme" "in place" "'
 local texty  1                               // height of the two texts
-local top    6.2                             // upper end of the blocks
+local textgap 5                              // days between the start of a block and its text
+local bottom 0                               // lower end of the blocks and of the y-axis
+local top    6.2                             // upper end of both
+local ylabels "0(2)6"                        // ticks of the y-axis: lowest(step)highest
+local month1 = tm(2022m2)                    // first month named under the x-axis
+local month2 = tm(2023m2)                    // last one
+local mstep  2                               // a name every so many months
+local xmin = td(20dec2021)                   // ends of the x-axis, a little wider than the data
+local xmax = td(15mar2023)
 local line   "4 92 172"
 local grid   "199 200 202"
 
 * ---------------------------------------------------------------------
-* 3. DRAW. The blocks are see-through, so the grid stays visible.
+* 3. DRAW
+*    Leave this as it is, except for the note under the figure.
+*    The blocks are see-through, so the grid stays visible.
 * ---------------------------------------------------------------------
 local xl ""
-forvalues m = 2(2)14 {
-    local d  = dofm(ym(2022, 1) + `m' - 1)
+forvalues m = `month1'(`mstep')`month2' {
+    local d  = dofm(`m')
     local xl `"`xl' `d' "`=string(`d', "%tdMon_CCYY")'""'
 }
-local t1 = `start1' + 5
-local t2 = `start2' + 5
-twoway (scatteri `top' `start1' `top' `end1', recast(area) color("0 0 0%11") lwidth(none))    ///
-       (scatteri `top' `start2' `top' `end2', recast(area) color("0 0 0%11") lwidth(none))    ///
+local t1 = `start1' + `textgap'
+local t2 = `start2' + `textgap'
+twoway (scatteri `top' `start1' `top' `end1', recast(area) base(`bottom') color("0 0 0%11") lwidth(none))    ///
+       (scatteri `top' `start2' `top' `end2', recast(area) base(`bottom') color("0 0 0%11") lwidth(none))    ///
        (connected y day, cmissing(n) lcolor("`line'") mcolor("`line'") lwidth(medthick)      ///
            msymbol(S) msize(medsmall)),                                                      ///
     text(`texty' `t1' `text1', placement(e) justification(left) size(medsmall))              ///
     text(`texty' `t2' `text2', placement(e) justification(left) size(medsmall))              ///
-    xlabel(`xl', labsize(small)) ylabel(0(2)6, angle(0) labsize(medsmall) grid glcolor("`grid'") glwidth(medium)) ///
-    yscale(range(0 `top')) xscale(range(`=td(20dec2021)' `=td(15mar2023)'))                  ///
+    xlabel(`xl', labsize(small)) ylabel(`ylabels', angle(0) labsize(medsmall) grid glcolor("`grid'") glwidth(medium)) ///
+    yscale(range(`bottom' `top')) xscale(range(`xmin' `xmax'))                  ///
     xtitle("") ytitle(`ytitle', size(medsmall)) legend(off)                                  ///
     note("Made-up data. Design after Ganong et al. (2024), Figure 4.", size(vsmall) color(gs8)) ///
     graphregion(color(white)) plotregion(lstyle(none) margin(zero)) xsize(6.5) ysize(3.7) scale(1.15)

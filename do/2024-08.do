@@ -41,17 +41,22 @@ local ytitle "Effect on the outcome"
 local xtitle "Years since the programme began"
 local start  `" "Programme" "starts" "'      // text at the first dashed line
 local stop   `" "Programme" "stops" "'       // text at the second dashed line
-local xstart .6
-local xstop  2.5
-local labs1  `" -.005 0 "0" .005(.005).015 "'
-local labs2  `" -.02 0 "0" .02(.02).06 "'
+local xstart .6                              // where the first dashed line stands, on the x-axis
+local xstop  2.5                             // and the second
+local xlabels `" 1 "First year" 2 "Second year" 3 "Third year" 4 "Fourth year" "'   // names of the periods
+local labs1  `" -.005 0 "0" .005(.005).015 "' // ticks of the y-axis in panel 1, zero written as 0
+local labs2  `" -.02 0 "0" .02(.02).06 "'    // and in panel 2
+local yformat "%5.3f"                        // three decimals on the y-axis
 local ytext1 .0145                           // height of the texts in panel 1
 local ytext2 .055                            // and in panel 2
 local dot    "220 36 44"
 local bar    "4 132 68"
+quietly summarize t                          // the x-axis follows from the data:
+local xrange "`=r(min) - .6' `=r(max) + .6'" // all periods and some room at both ends
 
 * ---------------------------------------------------------------------
 * 3. DRAW
+*    Leave this as it is, except for the note under the figure.
 * ---------------------------------------------------------------------
 forvalues k = 1/2 {
     twoway (rcap lo hi t if p == `k', lcolor("`bar'") lwidth(medthick) msize(large))            ///
@@ -60,8 +65,8 @@ forvalues k = 1/2 {
         xline(`xstart' `xstop', lcolor(black) lpattern(dash) lwidth(medthick)) legend(off)      ///
         text(`ytext`k'' `=`xstart' + .04' `start', placement(se) justification(left) size(medium)) ///
         text(`ytext`k'' `=`xstop' + .04' `stop', placement(se) justification(left) size(medium))   ///
-        ylabel(`labs`k'', angle(0) format(%5.3f) labsize(medium) nogrid) xscale(range(.4 4.6))   ///
-        xlabel(1 "First year" 2 "Second year" 3 "Third year" 4 "Fourth year", labsize(medium))   ///
+        ylabel(`labs`k'', angle(0) format(`yformat') labsize(medium) nogrid) xscale(range(`xrange')) ///
+        xlabel(`xlabels', labsize(medium))                                                      ///
         xtitle("`xtitle'", size(medlarge) margin(t=2)) ytitle("`ytitle'", size(medlarge))             ///
         title("`title`k''", size(large) color(black))                                           ///
         graphregion(color(white)) plotregion(lstyle(none)) name(p`k', replace) nodraw

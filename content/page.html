@@ -100,6 +100,7 @@ footer { padding: 36px 0 60px; font-size: .9rem; color: var(--soft); } footer p 
   }
   chips.forEach(function (c) { c.onclick = function () { t = c.dataset.t; chips.forEach(function (d) { d.setAttribute('aria-pressed', d === c); }); show(); }; });
   q.oninput = show; y.onchange = show;
+  chips.forEach(function (c) { if (c.dataset.t && location.hash === '#' + c.dataset.t) { c.click(); document.querySelector('main').scrollIntoView(); } });   // old links to a type of chart
   document.addEventListener('click', function (ev) {
     if (!ev.target.classList.contains('copy')) return;
     var b = ev.target, code = b.closest('.code').querySelector('code').textContent;

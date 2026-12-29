@@ -37,9 +37,11 @@ local name1  "First group"
 local name2  "Second group"
 local dark   "35 31 32"
 local grey   "129 130 133"
+local xlabels "20(10)90"                     // ticks of the x-axis: lowest(step)highest
 
 * ---------------------------------------------------------------------
 * 3. DRAW
+*    Leave this as it is, except for the note under the figure.
 * ---------------------------------------------------------------------
 * share of the group at or below each value; equal values get one height
 cumul y, generate(share) by(group) equal
@@ -49,7 +51,7 @@ twoway (line share y if group == 1, connect(J) lcolor("`dark'") lwidth(thick))  
     legend(order(1 "`name1'" 2 "`name2'") cols(1) ring(0) position(11) bmargin(l=3 t=9)      ///
         symxsize(10) size(medium) region(lcolor(black) lwidth(medthick) margin(medsmall)))   ///
     ylabel(0(.2)1, angle(0) format(%2.1f) labsize(medium) grid gmin gmax glcolor("199 200 202") glwidth(medthick)) ///
-    xlabel(20(10)90, labsize(medium))                                                        ///
+    xlabel(`xlabels', labsize(medium))                                                        ///
     xtitle("`xtitle'", size(medlarge)) ytitle("`ytitle'", size(medlarge))                    ///
     note("Made-up data. Design after Kofoed et al. (2024), Figure 2.", size(vsmall) color(gs8)) ///
     graphregion(color(white)) plotregion(lstyle(none)) xsize(5.5) ysize(4.8)

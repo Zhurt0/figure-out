@@ -37,9 +37,13 @@ generate hi = b + (1.3 + 1.1*abs(up))
 * 2. CHANGE THESE LINES
 * ---------------------------------------------------------------------
 local ytitle "Estimated probability (percent)"
-local top    30                               // upper end of the y axis
-local first  2003
-local last   2023
+local bottom 0                                // lower end of the y-axis
+local top    30                               // upper end of the y-axis
+local ystep  5                                // distance between its ticks
+quietly summarize month
+local first = year(dofm(r(min)))              // first and last year of the x-axis
+local last  = year(dofm(r(max)))
+local every  2                                // a label every so many years
 * first and last month of each grey block
 local blocks "2005m4 2006m1  2012m9 2014m2  2020m1 2020m4"
 local line   "50 55 145"
@@ -48,26 +52,27 @@ local frame  "58 83 164"
 
 * ---------------------------------------------------------------------
 * 3. DRAW
+*    Leave this as it is, except for the note under the figure.
 * ---------------------------------------------------------------------
 local grey
 while "`blocks'" != "" {
     gettoken from blocks : blocks
     gettoken to   blocks : blocks
     local blocks = trim("`blocks'")
-    local grey `"`grey' (scatteri `top' `=tm(`from')' `top' `=tm(`to')', recast(area)"'
+    local grey `"`grey' (scatteri `top' `=tm(`from')' `top' `=tm(`to')', recast(area) base(`bottom')"'
     local grey `"`grey' fcolor("150 160 155%42") lwidth(none))"'
 }
-* a tick and a grid line every year, a label every second year
+* a tick and a grid line every year, a label every `every' years
 local xl
 forvalues y = `first'/`last' {
-    local lab = cond(mod(`y' - `first', 2) == 0, "`y'", " ")
+    local lab = cond(mod(`y' - `first', `every') == 0, "`y'", " ")
     local xl `"`xl' `=tm(`y'm1)' "`lab'""'
 }
 twoway `grey'                                                                                ///
        (rarea lo hi month, fcolor("`band'") lwidth(none))                                    ///
        (line b month, lcolor("`line'") lwidth(medthick)),                                    ///
     xlabel(`xl', grid nogextend glcolor("199 200 202") labsize(medium))                                ///
-    ylabel(0(5)`top', angle(0) grid nogextend glcolor("199 200 202") labsize(medium))                  ///
+    ylabel(`bottom'(`ystep')`top', angle(0) grid nogextend glcolor("199 200 202") labsize(medium)) ///
     xtitle("") ytitle("`ytitle'", size(medlarge) margin(r=2)) legend(off)                    ///
     note("Made-up data. Design after Berndt, Duffie, and Zhu (2025), Figure 3.", size(vsmall) color(gs8)) ///
     graphregion(color(white) margin(r=6)) plotregion(margin(l=1.2 r=1.2 t=1.6 b=1.6) lcolor("`frame'") lwidth(vthick)) ///

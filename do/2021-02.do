@@ -46,26 +46,39 @@ local bar2   "166 93 99"                     // bars of period 2, and their edge
 local edge2  "144 53 59"
 local line1  "85 118 53"                     // line of period 1
 local line2  "227 128 37"                    // line of period 2
-* The two axes must keep the same ratio (here .8 to .6), so that both start at 0
+local xlabels `" 1 "0" 2 "1" 3 "2+" "'       // names of the categories: number "name"
+* Both axes start at 0. If you change one of them, check that the lines still clear the bars.
+local ymax   .8                              // highest value of the left axis
+local rmax   .6                              // highest value of the right axis
+local ylabels `" 0 "0" .2 "0.2" .4 "0.4" .6 "0.6" .8 "0.8" "'   // labels of the left axis: place "text"
+local rlabels `" 0 "0" .2 "0.2" .4 "0.4" .6 "0.6" "'             // labels of the right axis: place "text"
+* Places of the names, y (on the left axis) and x:
+local placeb1 ".405 .8"                      // above a bar of period 1
+local placeb2 ".325 1.2"                     // above a bar of period 2
+local placel1 ".67 1.45"                     // at the line of period 1
+local placel2 ".45 1.45"                     // at the line of period 2
+quietly summarize cat
+local xrange `=r(min) - .4' `=r(max) + .4'   // room for the outer bars
 
 * ---------------------------------------------------------------------
 * 3. DRAW
+*    Leave this as it is, except for the note under the figure.
 * ---------------------------------------------------------------------
 generate x = cat + cond(period == 1, -.2, .2)
 twoway (bar share x if period == 1, barwidth(.31) fcolor("`bar1'") fintensity(100) lcolor("`edge1'") lwidth(medthick)) ///
        (bar share x if period == 2, barwidth(.31) fcolor("`bar2'") fintensity(100) lcolor("`edge2'") lwidth(medthick)) ///
-       (connected rate cat if period == 1, yaxis(2) msymbol(Oh) msize(medlarge) mlwidth(medthick)                      ///
-            color("`line1'") lwidth(medthick))                                                                         ///
-       (connected rate cat if period == 2, yaxis(2) msymbol(Dh) msize(medlarge) mlwidth(medthick)                      ///
-            color("`line2'") lwidth(medthick)),                                                                        ///
-    text(.405 .8 "`name1'" .325 1.2 "`name2'", size(small))                                                            ///
-    text(.67 1.45 "`name1'" .45 1.45 "`name2'", size(small))                                                           ///
-    xlabel(1 "0" 2 "1" 3 "2+") xscale(range(.6 3.4))                                                                   ///
-    ylabel(0 "0" .2 "0.2" .4 "0.4" .6 "0.6" .8 "0.8", angle(0) nogrid)                                                 ///
-    ylabel(0 "0" .2 "0.2" .4 "0.4" .6 "0.6", axis(2) angle(0) nogrid)                                                  ///
-    yscale(range(0 .8)) yscale(range(0 .6) axis(2))                                                                    ///
-    xtitle("`xtitle'") ytitle("`ytitle'") ytitle("`rtitle'", axis(2) orientation(rvertical)) legend(off)               ///
-    note("Made-up data. Design after Cutler and Glaeser (2021), Figure 4.", size(vsmall) color(gs8))                   ///
+       (connected rate cat if period == 1, yaxis(2) msymbol(Oh) msize(medlarge) mlwidth(medthick)             ///
+            color("`line1'") lwidth(medthick))                                                                ///
+       (connected rate cat if period == 2, yaxis(2) msymbol(Dh) msize(medlarge) mlwidth(medthick)             ///
+            color("`line2'") lwidth(medthick)),                                                               ///
+    text(`placeb1' "`name1'" `placeb2' "`name2'", size(small))                                                ///
+    text(`placel1' "`name1'" `placel2' "`name2'", size(small))                                                ///
+    xlabel(`xlabels') xscale(range(`xrange'))                                                                 ///
+    ylabel(`ylabels', angle(0) nogrid)                                                                        ///
+    ylabel(`rlabels', axis(2) angle(0) nogrid)                                                                ///
+    yscale(range(0 `ymax')) yscale(range(0 `rmax') axis(2))                                                   ///
+    xtitle("`xtitle'") ytitle("`ytitle'") ytitle("`rtitle'", axis(2) orientation(rvertical)) legend(off)      ///
+    note("Made-up data. Design after Cutler and Glaeser (2021), Figure 4.", size(vsmall) color(gs8))          ///
     graphregion(color(white)) plotregion(lstyle(none)) xsize(6.5) ysize(4.6)
 graph export "2021-02.png", width(1300) replace
 graph export "2021-02.pdf", replace

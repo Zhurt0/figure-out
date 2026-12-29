@@ -38,9 +38,12 @@ local marks  "O T S +"
 local bins   18                              // number of bins of equal size
 local ylow   -1                              // the 45 degree line is cut at
 local yhigh  .9                              // these ends of the y-axis
+local ylabels `" -.5 "-0.5" 0 "0" .5 "0.5" "' // labels of the y-axis: place "text"
+local xlabels "-2(1)2"                       // ticks of the x-axis: first(step)last
 
 * ---------------------------------------------------------------------
 * 3. DRAW
+*    Leave this as it is, except for the note under the figure.
 * ---------------------------------------------------------------------
 generate bin = .
 forvalues k = 1/4 {
@@ -60,9 +63,9 @@ forvalues k = 1/4 {
     local keys  `"`keys' `k' "`n'""'
 }
 twoway `lines' (function y = x, range(`ylow' `yhigh') lcolor("196 196 198") lwidth(thick)), ///
-    ylabel(-.5 "-0.5" 0 "0" .5 "0.5", angle(0) labsize(medlarge) noticks                    ///
+    ylabel(`ylabels', angle(0) labsize(medlarge) noticks                                    ///
         grid gmin gmax glcolor("206 207 209") glpattern(solid) glwidth(medium))             ///
-    yscale(range(`ylow' `yhigh')) xlabel(-2(1)2, labsize(medlarge) noticks)                 ///
+    yscale(range(`ylow' `yhigh')) xlabel(`xlabels', labsize(medlarge) noticks)              ///
     xtitle("`xtitle'", size(medlarge) margin(t=2)) ytitle("`ytitle'", size(medlarge))       ///
     legend(order(`keys') rows(1) size(medium) symxsize(7) region(lcolor("44 46 53")))       ///
     note("Made-up data. Design after Adermon, Lindahl, and Palme (2021), Figure 1.",        ///

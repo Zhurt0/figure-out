@@ -35,13 +35,17 @@ generate y = 20 - 4*(x - 5.2)^2/3 + rnormal(0, 4.5)
 local xtitle "Log of the first variable"
 local ytitle "Second variable (percent)"
 local ink    "36 28 36"
+local xmin   2.7                             // ends of the x-axis: leave room for the codes beside the outer dots
+local xmax   8.3
 local width  .046                            // width of a code, as a share of the x-axis
 local height .026                            // height of a code, as a share of the y-axis
 
 * ---------------------------------------------------------------------
-* 3. DRAW. First a place for each code: right of its dot, or else left, above
-*    or below, whichever comes first without touching another dot or code. The dots with
-*    most neighbours choose first.
+* 3. DRAW
+*    Leave this as it is, except for the note under the figure.
+*    First a place for each code: right of its dot, or else left, above or
+*    below, whichever comes first without touching another dot or code. The
+*    dots with most neighbours choose first.
 * ---------------------------------------------------------------------
 quietly summarize x
 local w = `width'*(r(max) - r(min))
@@ -74,7 +78,7 @@ quietly count if missing(codex)
 display as text "Codes without a free place, to be set by hand: " r(N)
 twoway (scatter y x, msymbol(O) msize(medsmall) mcolor("`ink'") mlabel(code) mlabvposition(clock) ///
             mlabcolor("`ink'") mlabsize(vsmall) mlabgap(.8)),                                 ///
-    xscale(range(2.7 8.3)) ylabel(, angle(0) grid glcolor("199 201 203") glwidth(medium))                            ///
+    xscale(range(`xmin' `xmax')) ylabel(, angle(0) grid glcolor("199 201 203") glwidth(medium))   ///
     xtitle("`xtitle'", size(medlarge) margin(t=2)) ytitle("`ytitle'", size(medlarge)) legend(off) ///
     note("Made-up data. Design after Jedwab et al. (2023), Figure 3.",  ///
          size(vsmall) color(gs8))                                                             ///

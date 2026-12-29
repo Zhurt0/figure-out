@@ -43,23 +43,35 @@ local date3  = tm(1997m1)
 local step1  "Proposed"
 local step2  "Signed"
 local step3  "In force"
+local at1    2.9 `=`date1' - 1'               // place of each name: height, then month (left of its line)
+local at2    2.7 `=`date2' + 1.5'             // right of its line, lower, so that the names do not touch
+local at3    2.9 `=`date3' + 1'
+local xlabels "`=tm(1990m1)'(24)`=tm(2002m1)'"   // labels of the x-axis: first(step in months)last
+quietly summarize m
+local xmin   = r(min) - 3                    // ends of the x-axis
+local xmax   = r(max) + 3
+local ylabels "0(1)3"                        // labels of the y-axis: first(step)last
+local ymin   -.1                             // ends of the y-axis
+local ymax   3.1
+local corner 11                              // corner of the legend, as on a clock: 1, 5, 7 or 11
 local bw     4                               // bandwidth of the smooth lines, in months
 
 * ---------------------------------------------------------------------
-* 3. DRAW. The white box behind "Signed" keeps the third line off the text.
+* 3. DRAW. The white box behind the second name keeps the third line off it.
+*    Leave this as it is, except for the note under the figure.
 * ---------------------------------------------------------------------
 twoway (scatter a m, msymbol(O) msize(medium) mcolor("`colA'"))                                 ///
        (scatter b m, msymbol(X) msize(medium) mlwidth(medthick) mcolor("`colB'"))                ///
        (lpoly a m, bwidth(`bw') lcolor("`colA'") lwidth(thick))                                 ///
        (lpoly b m, bwidth(`bw') lcolor("`colB'") lwidth(thick) lpattern(dash)),                 ///
     xline(`date1' `date2' `date3', lcolor(black) lpattern(dash) lwidth(medthick))               ///
-    text(2.9 `=`date1' - 1' "`step1'", placement(w) size(medium))                               ///
-    text(2.7 `=`date2' + 1.5' "`step2'", placement(e) size(medium) box fcolor(white) lcolor(white) margin(small)) ///
-    text(2.9 `=`date3' + 1' "`step3'", placement(e) size(medium))                               ///
-    ylabel(0(1)3, angle(0) labsize(medium) nogrid) yscale(range(-.1 3.1))                       ///
-    xlabel(`=tm(1990m1)'(24)`=tm(2002m1)', format(%tmCCYY:nn) angle(45) labsize(medium))        ///
-    xscale(range(`=tm(1989m10)' `=tm(2003m3)')) xtitle("") ytitle("`ytitle'", size(medlarge))   ///
-    legend(order(3 "`nameA'" 4 "`nameB'") cols(1) ring(0) position(11) size(medium)             ///
+    text(`at1' "`step1'", placement(w) size(medium))                                            ///
+    text(`at2' "`step2'", placement(e) size(medium) box fcolor(white) lcolor(white) margin(small)) ///
+    text(`at3' "`step3'", placement(e) size(medium))                                            ///
+    ylabel(`ylabels', angle(0) labsize(medium) nogrid) yscale(range(`ymin' `ymax'))             ///
+    xlabel(`xlabels', format(%tmCCYY:nn) angle(45) labsize(medium))                             ///
+    xscale(range(`xmin' `xmax')) xtitle("") ytitle("`ytitle'", size(medlarge))                  ///
+    legend(order(3 "`nameA'" 4 "`nameB'") cols(1) ring(0) position(`corner') size(medium)       ///
         symxsize(16) bmargin(l=3 t=12) region(fcolor(white) lcolor(black) lwidth(medthick)))    ///
     note("Made-up data. Design after Tanaka, Teshima, and Verhoogen (2022), Figure 2.",         ///
         size(vsmall) color(gs8) span)                                                           ///

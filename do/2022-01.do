@@ -37,8 +37,9 @@ local nameA  "Group A"
 local nameB  "Group B"
 local title1 "Total hours"
 local title2 "Direct hours"
-local ylab1  "40(2)52"                       // each panel has its own scale
-local ylab2  "10(2)20"
+local xlabels  "2000(5)2020"                 // ticks of the x-axis: first(step)last
+local ylabels1 "40(2)52"                     // ticks of the y-axis, left panel
+local ylabels2 "10(2)20"                     // ticks of the y-axis, right panel
 local xtitle "Survey year"
 local ytitle "Hours"
 local colA   "35 31 32"
@@ -47,13 +48,14 @@ local grid   "199 200 202"
 
 * ---------------------------------------------------------------------
 * 3. DRAW
+*    Leave this as it is, except for the note under the figure.
 * ---------------------------------------------------------------------
 forvalues p = 1/2 {
     twoway (connected a`p' year, lcolor("`colA'") mcolor("`colA'") lwidth(medthick)          ///
                msymbol(Oh) mlwidth(medthick))                                                ///
            (connected b`p' year, lcolor("`colB'") mcolor("`colB'") lwidth(medthick)          ///
                msymbol(Sh) mlwidth(medthick)),                                               ///
-        xlabel(2000(5)2020) ylabel(`ylab`p'', angle(0) grid gmin gmax glcolor("`grid'"))                    ///
+        xlabel(`xlabels') ylabel(`ylabels`p'', angle(0) grid gmin gmax glcolor("`grid'"))    ///
         xtitle("`xtitle'") ytitle("`ytitle'") title("`title`p''", size(medium) color(black)) ///
         legend(order(1 "`nameA'" 2 "`nameB'") cols(1) ring(0) position(11) symxsize(9)       ///
             region(lcolor(black) fcolor(white)) bmargin(small))                              ///

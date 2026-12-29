@@ -37,6 +37,8 @@ local xtitle "Dose (minutes)"
 local ytitle "Share with the outcome"
 local panel1 "Setting 1"
 local panel2 "Setting 2"
+local xlabels "0(10)50"                      // labels of the x-axis: first(step)last
+local ylabels `"0 "0" .2 "0.2" .4 "0.4" .6 "0.6" .8 "0.8" 1 "1""'     // labels of the y-axis: value "text"
 local names  `" "Group 1" "Group 2" "Group 3" "'
 local cols   `" "91 116 184" "41 164 73" "240 83 61" "'
 local marks  "O T S"
@@ -44,6 +46,7 @@ local band   "224 225 226"                   // bands, the same grey for all gro
 
 * ---------------------------------------------------------------------
 * 3. DRAW
+*    Leave this as it is, except for the note under the figure.
 * ---------------------------------------------------------------------
 label define panel 1 "`panel1'" 2 "`panel2'"
 label values panel panel
@@ -65,9 +68,9 @@ twoway `bands' `lines',                                                         
         legend(position(6)) note("Made-up data. Design after Oh (2023), Figure 1.",                          ///
             size(small) color(gs8)))                                                                         ///
     subtitle(, nobox size(large) margin(b=4))                                                                ///
-    ylabel(0 "0" .2 "0.2" .4 "0.4" .6 "0.6" .8 "0.8" 1 "1", angle(0) labsize(medlarge)                       ///
+    ylabel(`ylabels', angle(0) labsize(medlarge)                                                             ///
         grid gmin gmax glcolor("199 200 202") glpattern(solid) glwidth(medthick))                            ///
-    xlabel(0(10)50, labsize(medlarge)) xtitle("`xtitle'", size(medlarge)) ytitle("`ytitle'", size(medlarge)) ///
+    xlabel(`xlabels', labsize(medlarge)) xtitle("`xtitle'", size(medlarge)) ytitle("`ytitle'", size(medlarge)) ///
     legend(order(`keys') rows(1) size(medlarge) symxsize(10) region(lcolor("35 31 32")))                     ///
     xscale(lwidth(medthick)) yscale(lwidth(medthick)) plotregion(lstyle(none)) xsize(8) ysize(3.8)
 graph export "2023-07.png", width(1300) replace

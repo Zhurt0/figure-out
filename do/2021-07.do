@@ -42,24 +42,28 @@ local edge1  "28 45 82"
 local bar2   "148 168 185"                   // bars of group 2, and their edge
 local edge2  "123 147 168"
 local ink    "35 31 32"                      // colour of the intervals
+local ylabels `" -1 "-1" -.5 "-0.5" 0 "0" .5 "0.5" 1 "1" 1.5 "1.5" "'   // labels of the y-axis: place "text"
+quietly summarize act
+local xrange `=r(min) - .5' `=r(max) + .4'   // room for the outer bars
 
 * ---------------------------------------------------------------------
 * 3. DRAW
+*    Leave this as it is, except for the note under the figure.
 * ---------------------------------------------------------------------
 generate x = act + cond(group == 1, -.13, .13)
 twoway (bar b x if group == 1, barwidth(.25) fcolor("`bar1'") fintensity(100) lcolor("`edge1'") lwidth(thick)) ///
        (bar b x if group == 2, barwidth(.25) fcolor("`bar2'") fintensity(100) lcolor("`edge2'") lwidth(thick)) ///
-       (rcap lo hi x, lcolor("`ink'") lwidth(medthick) msize(medsmall)),                                       ///
-    xlabel(`acts', angle(45) noticks labgap(2) labsize(medlarge))                                              ///
-    xscale(range(.5 7.4) lwidth(medthick)) yscale(lwidth(medthick))                                            ///
-    xtitle("")                                                                                                 ///
-    ylabel(-1 "-1" -.5 "-0.5" 0 "0" .5 "0.5" 1 "1" 1.5 "1.5", angle(0) labsize(medlarge)                       ///
-        grid gmin gmax glcolor("199 200 202") glpattern(solid) glwidth(medthick))                              ///
-    ytitle("`ytitle'", size(large))                                                                            ///
-    legend(order(1 "`name1'" 2 "`name2'") rows(1) ring(0) position(5) size(medlarge)                           ///
-        symxsize(9) region(fcolor(white) lcolor("`ink'") lwidth(medthick)))                                    ///
-    note("Made-up data. Design after Deryugina, Shurchkov, and Stearns (2021), Figure 2.",                     ///
-        size(vsmall) color(gs8))                                                                               ///
+       (rcap lo hi x, lcolor("`ink'") lwidth(medthick) msize(medsmall)),                                      ///
+    xlabel(`acts', angle(45) noticks labgap(2) labsize(medlarge))                                             ///
+    xscale(range(`xrange') lwidth(medthick)) yscale(lwidth(medthick))                                         ///
+    xtitle("")                                                                                                ///
+    ylabel(`ylabels', angle(0) labsize(medlarge)                                                              ///
+        grid gmin gmax glcolor("199 200 202") glpattern(solid) glwidth(medthick))                             ///
+    ytitle("`ytitle'", size(large))                                                                           ///
+    legend(order(1 "`name1'" 2 "`name2'") rows(1) ring(0) position(5) size(medlarge)                          ///
+        symxsize(9) region(fcolor(white) lcolor("`ink'") lwidth(medthick)))                                   ///
+    note("Made-up data. Design after Deryugina, Shurchkov, and Stearns (2021), Figure 2.",                    ///
+        size(vsmall) color(gs8))                                                                              ///
     graphregion(color(white)) plotregion(lstyle(none)) xsize(6.5) ysize(4.5)
 graph export "2021-07.png", width(1300) replace
 graph export "2021-07.pdf", replace

@@ -42,9 +42,15 @@ local names   `" "Group 1" "Group 2" "Group 3" "Group 4" "Group 5" "'
 local colours `" "219 33 41" "0 171 78" "36 92 170" "251 176 24" "129 42 144" "'
 local markers "T S T D O"
 local turned  3                               // the triangle of this group points down
+local xlabels "10(10)90"                     // ticks of the x-axis: first(step)last
+local ylabels "-.7(.1)0"                     // ticks of the y-axis: first(step)last
+local yformat "%3.1f"                        // digits of the y-axis labels
+local yrange "-.75 .03"                      // lowest and highest value of the y-axis
+local keypos 7                               // place of the legend in the plot, as on a clock
 
 * ---------------------------------------------------------------------
 * 3. DRAW
+*    Leave this as it is, except for the note under the figure.
 * ---------------------------------------------------------------------
 * all bands first, then the lines, so that no band covers a line
 local bands
@@ -62,10 +68,10 @@ forvalues g = 1/5 {
 }
 twoway `bands' `lines',                                                                      ///
     yline(0, lcolor(black) lwidth(medthin))                                                  ///
-    ylabel(-.7(.1)0, angle(0) format(%3.1f) labsize(medium) grid gmin glcolor("199 200 202")) ///
-    yscale(range(-.75 .03)) xlabel(10(10)90, labsize(medium))                                ///
+    ylabel(`ylabels', angle(0) format(`yformat') labsize(medium) grid gmin glcolor("199 200 202")) ///
+    yscale(range(`yrange')) xlabel(`xlabels', labsize(medium))                               ///
     xtitle("`xtitle'", size(medlarge)) ytitle("`ytitle'", size(medlarge))                    ///
-    legend(order(`order') cols(1) ring(0) position(7) bmargin(l=3 b=3) symxsize(12)          ///
+    legend(order(`order') cols(1) ring(0) position(`keypos') bmargin(l=3 b=3) symxsize(12)   ///
         region(lcolor(black) lwidth(medthick)))                                              ///
     note("Made-up data. Design after Carpenter et al. (2026), Figure 1.", size(vsmall) color(gs8)) ///
     graphregion(color(white)) plotregion(lstyle(none)) xsize(7) ysize(4.5)

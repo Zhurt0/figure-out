@@ -25,11 +25,10 @@ set seed 202109
 * ---------------------------------------------------------------------
 set obs 20
 generate year = 1978 + 2*_n
-local base = 1990                            // year left out of the regression
-generate b  = cond(year < `base', rnormal(0, .05), -.5*sin((year - `base')/9) + rnormal(0, .05))
-generate se = .06 + .004*abs(year - `base')
-replace  b  = 0 if year == `base'
-replace  se = 0 if year == `base'
+generate b  = cond(year < 1990, rnormal(0, .05), -.5*sin((year - 1990)/9) + rnormal(0, .05))
+generate se = .06 + .004*abs(year - 1990)
+replace  b  = 0 if year == 1990
+replace  se = 0 if year == 1990
 generate lo = b - 1.96*se
 generate hi = b + 1.96*se
 
@@ -41,20 +40,29 @@ local ytitle ""                              // write yours between the quotes
 local band   "167 169 172"                   // fill of the band
 local edge   "108 108 116"                   // outline of the band
 local ink    "35 31 32"                      // estimates
-local policy = `base' + 1                    // place of the vertical line
-local xlab   "1980 1990 2000 2010 2018"
+local policy 1991                            // place of the vertical line, here just after the base year
+local xlabels "1980 1990 2000 2010 2018"     // years with a label
+local xticks  "1980(2)2018"                  // years with a small tick: first(step)last
+local ylabels "-1(.5).5"                     // ticks of the y-axis: first(step)last
+local yformat "%3.1f"                        // decimals of the labels of the y-axis
+local ymin   -1.03                           // lower end of the vertical line
+local ymax   .53                             // upper end of the vertical line
+quietly summarize year
+local xmin = r(min) - 1                      // the x-axis and the zero line are
+local xmax = r(max) + 1                      // a little wider than the data
 
 * ---------------------------------------------------------------------
 * 3. DRAW
+*    Leave this as it is, except for the note under the figure.
 * ---------------------------------------------------------------------
 * The dotted lines are drawn as plots so that they lie on the band.
-twoway (rarea lo hi year, fcolor("`band'") fintensity(100) lcolor("`edge'") lwidth(medthick))                ///
-       (pci 0 1979 0 2019, lcolor("`ink'") lpattern(vshortdash) lwidth(medthick))                      ///
-       (pci -1.03 `policy' .53 `policy', lcolor("`ink'") lpattern(vshortdash) lwidth(medthick))            ///
-       (connected b year, msymbol(O) msize(medlarge) mcolor("`ink'") lcolor("`ink'") lwidth(thick)), ///
-    xlabel(`xlab') xmtick(1980(2)2018, tlength(*1.6)) ylabel(-1(.5).5, angle(0) format(%3.1f) nogrid) ///
-    xscale(range(1979 2019)) xtitle("`xtitle'") ytitle("`ytitle'") legend(off)               ///
-    note("Made-up data. Design after Biasi and Moser (2021), Figure 4.", size(vsmall) color(gs8)) ///
+twoway (rarea lo hi year, fcolor("`band'") fintensity(100) lcolor("`edge'") lwidth(medthick))              ///
+       (pci 0 `xmin' 0 `xmax', lcolor("`ink'") lpattern(vshortdash) lwidth(medthick))                      ///
+       (pci `ymin' `policy' `ymax' `policy', lcolor("`ink'") lpattern(vshortdash) lwidth(medthick))        ///
+       (connected b year, msymbol(O) msize(medlarge) mcolor("`ink'") lcolor("`ink'") lwidth(thick)),       ///
+    xlabel(`xlabels') xmtick(`xticks', tlength(*1.6)) ylabel(`ylabels', angle(0) format(`yformat') nogrid) ///
+    xscale(range(`xmin' `xmax')) xtitle("`xtitle'") ytitle("`ytitle'") legend(off)                         ///
+    note("Made-up data. Design after Biasi and Moser (2021), Figure 4.", size(vsmall) color(gs8))          ///
     graphregion(color(white)) plotregion(lstyle(none)) xsize(6.5) ysize(4.7)
 graph export "2021-09.png", width(1300) replace
 graph export "2021-09.pdf", replace

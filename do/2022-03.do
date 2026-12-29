@@ -33,25 +33,30 @@ generate coef  = .355 - .0033*_n + .02*cos(_n/5) + rnormal(0, .004)
 * ---------------------------------------------------------------------
 local name1  "Ratio of two groups (left axis)"
 local name2  "Coefficient (right axis)"
-local left   "1.5(.2)3.5"
-local right  ".2(.05).5"
+local left   "1.5(.2)3.5"                    // ticks of the left axis: first(step)last
+local right  ".2(.05).5"                     // ticks of the right axis
+local format1 "%3.1f"                        // decimals on the left axis
+local format2 "%4.2f"                        // decimals on the right axis
+local xlabels "1986(2)2020"                  // years with a label
+local xticks  "1985(1)2020"                  // years with a tick
 local col1   "76 124 188"
 local col2   "196 28 60"
 
 * ---------------------------------------------------------------------
 * 3. DRAW
+*    Leave this as it is, except for the note under the figure.
 * ---------------------------------------------------------------------
-twoway (connected ratio year, lcolor("`col1'") mcolor("`col1'") lwidth(medthick)             ///
-           msymbol(O) msize(medlarge))                                                          ///
-       (connected coef year, yaxis(2) lcolor("`col2'") mcolor("`col2'") lwidth(medthick)     ///
-           msymbol(S) msize(medium)),                                                      ///
-    xlabel(1986(2)2020, angle(45) labsize(small)) xtick(1985(1)2020)                         ///
-    ylabel(`left', angle(0) format(%3.1f) labsize(small) nogrid)                             ///
-    ylabel(`right', axis(2) angle(0) format(%4.2f) labsize(small))                           ///
-    xtitle("") ytitle("") ytitle("", axis(2))                                                ///
+twoway (connected ratio year, lcolor("`col1'") mcolor("`col1'") lwidth(medthick)               ///
+           msymbol(O) msize(medlarge))                                                         ///
+       (connected coef year, yaxis(2) lcolor("`col2'") mcolor("`col2'") lwidth(medthick)       ///
+           msymbol(S) msize(medium)),                                                          ///
+    xlabel(`xlabels', angle(45) labsize(small)) xtick(`xticks')                                ///
+    ylabel(`left', angle(0) format(`format1') labsize(small) nogrid)                           ///
+    ylabel(`right', axis(2) angle(0) format(`format2') labsize(small))                         ///
+    xtitle("") ytitle("") ytitle("", axis(2))                                                  ///
     legend(order(1 "`name1'" 2 "`name2'") cols(1) ring(0) position(1) symxsize(10) size(small) ///
-        region(lcolor(black)) bmargin(small))                                                ///
-    note("Made-up data. Design after Zhang (2021), Figure 3.", size(vsmall) color(gs8))      ///
+        region(lcolor(black)) bmargin(small))                                                  ///
+    note("Made-up data. Design after Zhang (2021), Figure 3.", size(vsmall) color(gs8))        ///
     graphregion(color(white)) plotregion(lstyle(none) margin(b=0 t=0 l=2 r=2)) xsize(6.5) ysize(4.1) scale(1.1)
 graph export "2022-03.png", width(1300) replace
 graph export "2022-03.pdf", replace

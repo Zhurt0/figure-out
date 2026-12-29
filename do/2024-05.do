@@ -20,6 +20,7 @@ set seed 202405
 * 1. YOUR DATA. One row per answer, with these variables:
 *      group   1, 2 or 3
 *      y       the answer, zero or more
+*    Replace this block with:  use "your_answers.dta", clear
 * ---------------------------------------------------------------------
 set obs 1050
 generate group = 1 + mod(_n, 3)
@@ -36,17 +37,23 @@ local name2  "Question 2"
 local name3  "Question 3"
 local title1 "All questions"
 local title2 "Question 3, full scale"
+local alone  3                               // the group shown alone in the right panel
 local col1   "220 100 44"
 local col2   "36 164 108"
 local col3   "108 108 180"
 local top1   300                             // end of the scale in the left panel
-local step1  50
-local top2   1000                            // and in the right one, which shows group 3 only
+local step1  50                              // and distance between its ticks
+local top2   1000                            // the same two for the right panel
 local step2  100
+local yformat "%9.0fc"                       // no decimals, comma for thousands
+local wide1  28                              // width of the densities in the left panel: a larger number is wider
+local wide2  85                              // and in the right one
 local bw     "9 8 25"                        // bandwidth of the density, one per group
 
 * ---------------------------------------------------------------------
-* 3. DRAW. Around the place of a group (1, 2, 3): dots within .15, the box
+* 3. DRAW
+*    Leave this as it is, except for the note under the figure.
+*    Around the place of a group (1, 2, 3): dots within .15, the box
 *    within .055, the density from .2 to the right.
 * ---------------------------------------------------------------------
 generate xdot = group + .3*(runiform() - .5)
@@ -58,11 +65,10 @@ egen tag  = tag(group)
 generate at = group if tag                    // one box and one mean per group
 generate left  = group - .055
 generate right = group + .055
-generate base = .
-generate dens = .
+if _N < 301 quietly set obs 301              // the density is drawn through 301 points
 forvalues p = 1/2 {
     local t = `top`p''
-    local groups = cond(`p' == 1, "1 2 3", "3")
+    local groups = cond(`p' == 1, "1 2 3", "`alone'")
     local layers ""
     local xl ""
     generate grid`p' = `t'*(_n - 1)/300 in 1/301
@@ -70,7 +76,7 @@ forvalues p = 1/2 {
         local s = `g' + .2                   // where the density begins
         kdensity y if group == `g', at(grid`p') bwidth(`=word("`bw'", `g')') generate(d`p'`g') kernel(gaussian) nograph
         generate from`p'`g' = `s'
-        generate to`p'`g'   = `s' + d`p'`g'*cond(`p' == 1, 28, 85)
+        generate to`p'`g'   = `s' + d`p'`g'*`wide`p''
         local c "`col`g''"
         local layers `"`layers' (scatter y xdot if group == `g' & y <= `t', msize(vsmall) mcolor("`c'") mlwidth(none))"'
         local layers `"`layers' (rbar p25 p75 at if at == `g', barwidth(.11) fcolor("`c'%60") lcolor(black) lwidth(medium))"'
@@ -81,8 +87,8 @@ forvalues p = 1/2 {
         local xl `"`xl' `g' "`name`g''""'
     }
     twoway `layers', legend(off) xlabel(`xl', labsize(medsmall)) xtitle("")                   ///
-        xscale(range(`=cond(`p' == 1, .8, 2.8)' 3.6))                ///
-        ylabel(0(`step`p'')`t', format(%9.0fc) angle(0) nogrid labsize(medsmall))        ///
+        xscale(range(`=cond(`p' == 1, 1, `alone') - .2' `=cond(`p' == 1, 3, `alone') + .6')) ///
+        ylabel(0(`step`p'')`t', format(`yformat') angle(0) nogrid labsize(medsmall))        ///
         yscale(range(0 `=1.02*`t'')) ytitle("`=cond(`p' == 1, "`ytitle'", "")'", size(medlarge)) ///
         title("`title`p''", size(medium) color(black) position(11) span)                      ///
         fxsize(`=cond(`p' == 1, 100, 40)') graphregion(color(white))                          ///

@@ -64,9 +64,14 @@ local names   `""0" "(0, 0.5]" "(0.5, 1]" "(1, 2]" "(2, 8]""'
 local shades  `""white" "229 229 231" "209 210 212" "183 184 187" "157 158 162""'
 local borders "120 121 125"
 local line    "The new road"
+local xmin    -2.8                           // ends of the picture on the x-axis; room for the legend on the left
+local xmax    19
+local gap     .7                             // from a town to its name, in units of the x-axis
+local corner  7                              // corner of the legend, as on a clock: 1, 5, 7 or 11
 
 * ---------------------------------------------------------------------
 * 3. DRAW. One layer per class; each district is a closed area.
+*    Leave this as it is, except for the note under the figure.
 * ---------------------------------------------------------------------
 local box "placement(e) size(medium) box fcolor(white) lcolor(white) margin(tiny)"
 forvalues p = 1/2 {
@@ -84,15 +89,15 @@ forvalues p = 1/2 {
         local keys `"`k' "`name'" `keys'"'
     }
     local towns ""
-    forvalues i = `=`n' + 1'/`=_N' {         // names of the towns on white
-        if town[`i'] != "" local towns `"`towns' text(`=ly[`i']' `=lx[`i'] + .7' "`=town[`i']'", `box')"'
+    forvalues i = 1/`=_N' {                  // names of the towns on white
+        if town[`i'] != "" local towns `"`towns' text(`=ly[`i']' `=lx[`i'] + `gap'' "`=town[`i']'", `box')"'
     }
     twoway `layers' (line ly lx, lcolor("50 48 50") lwidth(vthick))                           ///
         (scatter ly lx if town != "", msymbol(O) msize(vlarge) mcolor(black)),                ///
         `towns'                                                                              ///
-        legend(order(`keys' 6 "`line'") cols(1) position(7) ring(0) symxsize(6) rowgap(*.4) ///
+        legend(order(`keys' 6 "`line'") cols(1) position(`corner') ring(0) symxsize(6) rowgap(*.4) ///
                size(small) region(lcolor(black) fcolor(white)))                            ///
-        title("`title`p''", size(large) color(black)) xscale(off range(-2.8 19)) yscale(off)                 ///
+        title("`title`p''", size(large) color(black)) xscale(off range(`xmin' `xmax')) yscale(off) ///
         ylabel(, nogrid) xlabel(, nogrid) aspectratio(1.35)                                    ///
         graphregion(color(white) margin(zero)) plotregion(lstyle(none) margin(small)) name(map`p', replace) nodraw
 }

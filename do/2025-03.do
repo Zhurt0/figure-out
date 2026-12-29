@@ -40,23 +40,26 @@ local fill   "231 231 232"                   // bars
 local ink    "35 31 32"                      // intervals and text
 local ytext  .125                            // height of the name inside the bar
 local yvalue .025                            // height of the value inside the bar
+local format "%5.3f"                         // three decimals in that value
+local ylabels `" 0 "0" .1 "0.1" .2 "0.2" .3 "0.3" .4 "0.4" .5 "0.5" "'   // ticks of the y-axis and what is written there
 
 * ---------------------------------------------------------------------
 * 3. DRAW
+*    Leave this as it is, except for the note under the figure.
 * ---------------------------------------------------------------------
 sort p
 generate x = _n
 local inside ""
 forvalues i = 1/`=_N' {
-    local v = string(p[`i'], "%5.3f")
+    local v = string(p[`i'], "`format'")
     local inside `"`inside' text(`ytext' `i' "`=w1[`i']'" "`=w2[`i']'" "`=w3[`i']'" "`=w4[`i']'", size(medlarge))"'
     local inside `"`inside' text(`yvalue' `i' "`v'", size(medlarge))"'
 }
 twoway (bar p x, barwidth(.9) color("`fill'") fintensity(100) lwidth(none))              ///
        (rcap lo hi x, lcolor("`ink'") lwidth(thick) msize(large)),                       ///
     `inside' xlabel(none) xtitle("") legend(off)                                         ///
-    xscale(range(.5 8.5) lwidth(medthick)) yscale(lwidth(medthick))                      ///
-    ylabel(0 "0" .1 "0.1" .2 "0.2" .3 "0.3" .4 "0.4" .5 "0.5", angle(0) labsize(medium)  ///
+    xscale(range(.5 `=_N + .5') lwidth(medthick)) yscale(lwidth(medthick))                      ///
+    ylabel(`ylabels', angle(0) labsize(medium)                                           ///
         grid gmin gmax glcolor("199 200 202") glpattern(solid) glwidth(medthick))        ///
     ytitle("`ytitle'", size(medlarge))                                                   ///
     note("Made-up data. Design after Ajzenman, Ferman, and Sant'Anna (2025), Figure 1.", ///

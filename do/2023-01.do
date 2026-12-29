@@ -51,6 +51,13 @@ local title_c `""Panel C. An earlier period," "1860–1930""'
 local names_a `"1 "Group A1" 2 "Group A2" 3 "Group A3" 4 "Group A4""'
 local names_b `"1 "Region B1" 2 "Region B2" 3 "Region B3" 4 "Region B4""'
 local names_c `"1 "Group C1" 2 "Group C2" 3 "Group C3" 4 "Group C4" 5 "Group C5" 6 "Group C6""'
+* labels of the axes in each panel: first(step)last
+local xlab_a  "1980(20)2020"
+local xlab_b  "1980(20)2020"
+local xlab_c  "1870(20)1930"
+local ylab_a  "0(.01).05"
+local ylab_b  "0(.02).1"
+local ylab_c  "0(.02).1"
 * colour, dash and marker of the first to the sixth line
 local colours `" "35 31 32" "148 149 152" "0 157 225" "0 154 77" "210 107 157" "231 90 37" "'
 local dashes  "solid solid shortdash _- dash _--"
@@ -58,6 +65,7 @@ local markers "Oh Sh Dh Th + X"
 
 * ---------------------------------------------------------------------
 * 3. DRAW
+*    Leave this as it is, except for the note under the figure.
 * ---------------------------------------------------------------------
 * "key" is a fourth graph without data: it holds only the legend of panel C
 foreach p in a b c key {
@@ -72,8 +80,6 @@ foreach p in a b c key {
         local lines `"`lines' lcolor("`col'") lpattern(`das') lwidth(medthick)"'
         local lines `"`lines' msymbol(`mar') mcolor("`col'") msize(medlarge) mlwidth(medthick))"'
     }
-    local xlab = cond("`v'" == "c", "1870(20)1930", "1980(20)2020")
-    local ylab = cond("`v'" == "a", "0(.01).05", "0(.02).1")
     local box "cols(1) symxsize(14) keygap(2) rowgap(.6) size(medium) region(lcolor(black) lwidth(medthick))"
     local leg "legend(order(`names_`v'') position(6) `box')"
     if "`p'" == "c"   local leg "legend(off)"
@@ -81,8 +87,8 @@ foreach p in a b c key {
     local grid = cond("`p'" == "key", "nogrid", "grid gmin gmax")
     twoway `lines',                                                                          ///
         title(`title_`p'', position(11) span justification(left) size(medlarge) color(black) margin(b=3)) ///
-        ytitle("`ytitle'", size(medlarge)) xtitle("") xlabel(`xlab', labsize(medium))        ///
-        ylabel(`ylab', angle(0) labsize(medium) format(%4.2f) `grid' glcolor("199 200 202")) ///
+        ytitle("`ytitle'", size(medlarge)) xtitle("") xlabel(`xlab_`v'', labsize(medium))    ///
+        ylabel(`ylab_`v'', angle(0) labsize(medium) format(%4.2f) `grid' glcolor("199 200 202")) ///
         `leg' graphregion(color(white)) plotregion(lstyle(none)) xsize(3) ysize(3) name(`p', replace) nodraw
 }
 graph combine a b c key, cols(2) iscale(*.7) xsize(6) ysize(6.2) graphregion(color(white))  ///

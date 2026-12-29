@@ -49,17 +49,23 @@ local sub3   "Sample: group A"
 local sub4   "Sample: group B"
 local band   "220 220 220"
 local ylabs  "-4000(2000)6000"               // the same scale in every panel
+local yrange "-4500 6500"                    // lowest and highest value of the y-axis
+local yformat "%6.0fc"                       // digits of the y-axis labels
+quietly summarize age
+local xlabels "`r(min)'(1)`r(max)'"          // ticks of the x-axis: first(step)last
+local xrange  "`=r(min) - .5' `=r(max) + .5'"  // ends of the x-axis and of the zero line
 
 * ---------------------------------------------------------------------
 * 3. DRAW. The zero line comes after the band, so that it stays visible.
+*    Leave this as it is, except for the note under the figure.
 * ---------------------------------------------------------------------
 forvalues k = 1/4 {
     twoway (rarea lo hi age if p == `k', color("`band'") lwidth(none))                          ///
-           (function y = 0, range(17.5 29.5) lcolor(black) lwidth(medium))                      ///
+           (function y = 0, range(`xrange') lcolor(black) lwidth(medium))                       ///
            (connected b age if p == `k', msymbol(O) msize(medium) mcolor(black)               ///
                lcolor(black) lwidth(medthick)),                                                 ///
-        ylabel(`ylabs', angle(0) format(%6.0fc) labsize(medium) nogrid)                       ///
-        yscale(range(-4500 6500)) xlabel(18(1)29, labsize(medium)) xscale(range(17.5 29.5))   ///
+        ylabel(`ylabs', angle(0) format(`yformat') labsize(medium) nogrid)                      ///
+        yscale(range(`yrange')) xlabel(`xlabels', labsize(medium)) xscale(range(`xrange'))      ///
         xtitle("`xtitle'", size(medlarge)) ytitle("`ytitle'", size(medlarge)) legend(off)             ///
         title("`title`k''", size(medlarge) color(black) position(11) span)                     ///
         subtitle("`sub`k''", size(medium) color(black) position(11) span margin(b=3))                ///

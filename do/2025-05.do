@@ -36,23 +36,27 @@ local base   = tq(2006q4)                    // last quarter before the event; s
 local title1 "First outcome"
 local title2 "Second outcome"
 local ytitle `" "Difference in the outcome" "(relative to 2006:IV)" "'
+* ticks of the y-axis and what is written there, for each panel
 local ylab1  `" -.02 "-0.02" -.015 "-0.015" -.01 "-0.01" -.005 "-0.005" 0 "0" "'
 local ylab2  `" -.005 "-0.005" 0 "0" .005 "0.005" .01 "0.01" "'
+local xstep  4                               // a date every so many quarters, from the first one on
 local xtitle "Date"
 local dots   "44 92 172"
 local fit    "220 36 44"
 local grid   "199 200 202"
 
 * ---------------------------------------------------------------------
-* 3. DRAW. Both lines run to the event line, half a quarter after the base.
+* 3. DRAW
+*    Leave this as it is, except for the note under the figure.
+*    Both lines run to the event line, half a quarter after the base.
 * ---------------------------------------------------------------------
 local event = `base' + .5
 quietly summarize q
 local first = r(min)
 local last  = r(max)
 local xl ""
-forvalues k = `first'(4)`last' {
-    local xl `"`xl' `k' "`=yofd(dofq(`k'))':I""'
+forvalues k = `first'(`xstep')`last' {
+    local xl `"`xl' `k' "`=yofd(dofq(`k'))':`=word("I II III IV", quarter(dofq(`k')))'""'
 }
 forvalues p = 1/2 {
     quietly summarize y`p' if q == `base'

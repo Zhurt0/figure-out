@@ -40,19 +40,23 @@ local col1   "35 31 32"
 local col2   "141 141 145"
 local axis   "141 141 145"                   // colour of the axes
 local grid   "228 228 228"
+local xlabels "1400(50)2000"                 // ticks of the x-axis: first(step)last
+local xrange  "1400 2025"                    // first and last year of the x-axis
+local ylabels "30(10)100"                    // ticks of the y-axis: first(step)last
 
 * ---------------------------------------------------------------------
 * 3. DRAW
+*    Leave this as it is, except for the note under the figure.
 * ---------------------------------------------------------------------
-twoway (line s1 year, lcolor("`col1'") lwidth(vthick))                                       ///
-       (line s2 year, lcolor("`col2'") lwidth(vthick)),                                      ///
-    xlabel(1400(50)2000, labsize(medsmall) tlcolor("`axis'"))                                ///
-    ylabel(30(10)100, angle(0) labsize(medsmall) tlcolor("`axis'") grid gmin gmax glcolor("`grid'") glwidth(medium)) ///
-    xscale(lcolor("`axis'") range(1400 2025)) yscale(lcolor("`axis'"))                       ///
-    xtitle("`xtitle'", margin(t=2)) ytitle("`ytitle'", size(medsmall))                       ///
-    legend(order(1 "`name1'" 2 "`name2'") cols(1) ring(0) position(5) symxsize(8) size(medsmall) ///
-        region(lcolor(black) fcolor(white)) bmargin(small))                                  ///
-    note("Made-up data. Design after Alfani (2021), Figure 8.", size(vsmall) color(gs8))     ///
+twoway (line s1 year, lcolor("`col1'") lwidth(vthick))                                                        ///
+       (line s2 year, lcolor("`col2'") lwidth(vthick)),                                                       ///
+    xlabel(`xlabels', labsize(medsmall) tlcolor("`axis'"))                                                    ///
+    ylabel(`ylabels', angle(0) labsize(medsmall) tlcolor("`axis'") grid gmin gmax glcolor("`grid'") glwidth(medium)) ///
+    xscale(lcolor("`axis'") range(`xrange')) yscale(lcolor("`axis'"))                                         ///
+    xtitle("`xtitle'", margin(t=2)) ytitle("`ytitle'", size(medsmall))                                        ///
+    legend(order(1 "`name1'" 2 "`name2'") cols(1) ring(0) position(5) symxsize(8) size(medsmall)              ///
+        region(lcolor(black) fcolor(white)) bmargin(small))                                                   ///
+    note("Made-up data. Design after Alfani (2021), Figure 8.", size(vsmall) color(gs8))                      ///
     graphregion(color(white) margin(r=5)) plotregion(lstyle(none) margin(zero)) xsize(6.5) ysize(3.4) scale(1.2)
 graph export "2021-03.png", width(1300) replace
 graph export "2021-03.pdf", replace

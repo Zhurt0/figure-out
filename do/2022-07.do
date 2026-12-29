@@ -35,12 +35,15 @@ local title    "With controls"
 local xtitle   "Rate (per 1,000)"
 local ytitle   "Outcome (percent)"
 local controls "z1 z2"
+local xlabels  "0(5)25"                      // labels of the x-axis: first(step)last
+local ylabels  "36(4)52"                     // labels of the y-axis
 local bins     20                            // number of bins of equal size
 local dot      "0 79 120"                    // colour of the binned means
 local fit      "160 31 65"                   // colour of the line
 
 * ---------------------------------------------------------------------
 * 3. DRAW
+*    Leave this as it is, except for the note under the figure.
 * ---------------------------------------------------------------------
 * Take the controls out of x and y, and add the means back
 foreach v in x y {
@@ -59,9 +62,9 @@ generate fit = `a' + `b'*rx
 twoway (scatter ry rx, msymbol(O) msize(large) mcolor("`dot'"))                                                 ///
        (line fit rx, sort lcolor("`fit'") lwidth(medthick)),                                                    ///
     title("`title'", size(medlarge) color(black)) legend(off) yscale(lwidth(medthick)) xscale(lwidth(medthick)) ///
-    ylabel(36(4)52, angle(0) labsize(medium)                                                                    ///
+    ylabel(`ylabels', angle(0) labsize(medium)                                                                  ///
         grid gmin gmax glcolor("199 200 202") glpattern(solid) glwidth(medthick))                               ///
-    xlabel(0(5)25, labsize(medium)) xtitle("`xtitle'", size(medlarge)) ytitle("`ytitle'", size(medlarge))       ///
+    xlabel(`xlabels', labsize(medium)) xtitle("`xtitle'", size(medlarge)) ytitle("`ytitle'", size(medlarge))    ///
     note("Made-up data. Design after Williams (2022), right panel of Figure 5.", size(vsmall) color(gs8))       ///
     graphregion(color(white)) plotregion(lstyle(none)) xsize(4) ysize(5.4)
 graph export "2022-07.png", width(1300) replace

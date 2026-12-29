@@ -49,22 +49,25 @@ local top1   "220 108 132"                   // light red:  top group, after
 local low0   "4 140 188"                     // dark blue:  bottom group, before
 local low1   "100 188 220"                   // light blue: bottom group, after
 local grid   "199 200 202"
+local xlabels "1990(5)2020"                  // ticks of the x-axis: first(step)last
+local ylabels "10(5)50"                      // ticks of the y-axis: first(step)last, both panels
 
 * ---------------------------------------------------------------------
 * 3. DRAW
+*    Leave this as it is, except for the note under the figure.
 * ---------------------------------------------------------------------
-twoway (connected top0 year, lcolor("`top0'") mcolor("`top0'") msymbol(O) lwidth(medthick))   ///
-       (connected top1 year, lcolor("`top1'") mcolor("`top1'") msymbol(S) lwidth(medthick))   ///
+twoway (connected top0 year, lcolor("`top0'") mcolor("`top0'") msymbol(O) lwidth(medthick))                   ///
+       (connected top1 year, lcolor("`top1'") mcolor("`top1'") msymbol(S) lwidth(medthick))                   ///
        (connected low0 year, lcolor("`low0'") mcolor("`low0'") msymbol(Oh) lwidth(medthick) mlwidth(medthick)) ///
        (connected low1 year, lcolor("`low1'") mcolor("`low1'") msymbol(Sh) lwidth(medthick) mlwidth(medthick)), ///
-    by(region, cols(2) iyaxes ixaxes iylabel ixlabel iytitle l1title("") legend(position(6))  ///
+    by(region, cols(2) iyaxes ixaxes iylabel ixlabel iytitle l1title("") legend(position(6))                  ///
         note("Made-up data. Design after Blanchet, Chancel, and Gethin (2022), Figure 8.", size(vsmall) color(gs8)) ///
-        graphregion(color(white)) plotregion(color(white)))                                  ///
-    subtitle(, nobox size(medlarge))                                                         ///
-    xlabel(1990(5)2020) ylabel(10(5)50, angle(0) grid gmin gmax glcolor("`grid'") glwidth(medium))          ///
-    xtitle("") ytitle("`ytitle'")                                                            ///
-    legend(order(- "`pair1'" 1 "`before'" 2 "`after'" - "`pair2'" 3 "`before'" 4 "`after'")  ///
-        cols(2) colfirst symxsize(9) size(medsmall) region(lcolor(black)))                   ///
+        graphregion(color(white)) plotregion(color(white)))                                                   ///
+    subtitle(, nobox size(medlarge))                                                                          ///
+    xlabel(`xlabels') ylabel(`ylabels', angle(0) grid gmin gmax glcolor("`grid'") glwidth(medium))            ///
+    xtitle("") ytitle("`ytitle'")                                                                             ///
+    legend(order(- "`pair1'" 1 "`before'" 2 "`after'" - "`pair2'" 3 "`before'" 4 "`after'")                   ///
+        cols(2) colfirst symxsize(9) size(medsmall) region(lcolor(black)))                                    ///
     plotregion(lstyle(none)) xsize(6.5) ysize(4.2)
 graph export "2022-04.png", width(1300) replace
 graph export "2022-04.pdf", replace

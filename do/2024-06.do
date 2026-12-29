@@ -43,18 +43,21 @@ local title2 "Second outcome"
 local xtitle "Month from the event"
 local others "172 172 172"
 local red    "220 36 44"
+local xlabels "-5(5)10"                      // ticks of the x-axis: first(step)last
 
 * ---------------------------------------------------------------------
-* 3. DRAW. connect(L) breaks the line where the next unit starts.
+* 3. DRAW
+*    Leave this as it is, except for the note under the figure.
+*    connect(L) breaks the line where the next unit starts.
 * ---------------------------------------------------------------------
 sort id t
 forvalues k = 1/2 {
     egen mean`k' = mean(y`k'), by(t)
     twoway (line y`k' t, connect(L) lcolor("`others'") lwidth(medium))                          ///
-           (line mean`k' t if id == 1, lcolor(black) lwidth(thick))                             ///
+           (line mean`k' t if id == `marked', lcolor(black) lwidth(thick))                      ///
            (line y`k' t if id == `marked', lcolor("`red'") lwidth(thick)),                      ///
         xline(0, lcolor("100 100 100") lwidth(medthick)) legend(off)                            ///
-        ylabel(, angle(0) labsize(large) nogrid) xlabel(-5(5)10, labsize(large))                ///
+        ylabel(, angle(0) labsize(large) nogrid) xlabel(`xlabels', labsize(large))               ///
         xtitle("`xtitle'", size(vlarge)) ytitle("")                                             ///
         title("`title`k''", size(vlarge) color(black))                                          ///
         graphregion(color(white)) plotregion(lstyle(none) margin(zero)) name(p`k', replace) nodraw

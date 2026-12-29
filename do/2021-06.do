@@ -36,14 +36,17 @@ local ytitle "Effect on the outcome"
 local dot    "148 68 72"                     // colour of the estimates
 local ci     "50 82 117"                     // colour of the intervals
 local ink    "55 53 53"                      // colour of the zero line
+local xlabels "1/4"                          // the groups on the x-axis: first/last
+local ylabels `" -1 "-1" -.5 "-0.5" 0 "0" .5 "0.5" 1 "1" "'   // labels of the y-axis: place "text"
 
 * ---------------------------------------------------------------------
 * 3. DRAW
+*    Leave this as it is, except for the note under the figure.
 * ---------------------------------------------------------------------
 twoway (rcap lo hi q, lcolor("`ci'") lwidth(medthick) msize(medium))                       ///
        (scatter b q, msymbol(O) msize(medlarge) mcolor("`dot'")),                          ///
     yline(0, lcolor("`ink'") lwidth(medthick) lpattern(solid)) legend(off)                 ///
-    ylabel(-1 "-1" -.5 "-0.5" 0 "0" .5 "0.5" 1 "1", angle(0) nogrid) xlabel(1/4)           ///
+    ylabel(`ylabels', angle(0) nogrid) xlabel(`xlabels')                                   ///
     xtitle("`xtitle'", margin(t=3)) ytitle("`ytitle'")                                     ///
     note("Made-up data. Design after Ajzenman (2021), Figure 3.", size(vsmall) color(gs8)) ///
     graphregion(color(white)) plotregion(lstyle(none)) xsize(6.5) ysize(4.8)

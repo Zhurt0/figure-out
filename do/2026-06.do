@@ -49,26 +49,33 @@ local black  "35 31 32"
 local red    "220 36 44"
 local green  "84 140 68"
 local grid   "199 200 202"
+quietly summarize m
+* years with a label: first(step)last
+local years "`=year(dofm(r(min)))'(2)`=year(dofm(r(max)))'"
+local ylabels1 "-20(10)20"                   // ticks of the y-axis, left panel: first(step)last
+local ylabels2 "-10(5)10"                    // the same, right panel
+local keypos 11                              // place of the legend in the plot, as on a clock
 
 * ---------------------------------------------------------------------
 * 3. DRAW
+*    Leave this as it is, except for the note under the figure.
 * ---------------------------------------------------------------------
 local xl ""
-forvalues y = 2006(2)2012 {
+forvalues y = `years' {
     local xl `"`xl' `=ym(`y', 1)' "`y':1""'
 }
 local look    xlabel(`xl') xtitle("")                                                        ///
               graphregion(color(white)) plotregion(lstyle(none)) nodraw
 local ylook   angle(0) grid gmin gmax glcolor("`grid'") glwidth(medium)
-local key     cols(1) ring(0) position(11) symxsize(9) size(medium) region(lcolor(black) fcolor(white)) bmargin(medium)
+local key     cols(1) ring(0) position(`keypos') symxsize(9) size(medium) region(lcolor(black) fcolor(white)) bmargin(medium)
 twoway (line y1 m, lcolor("`black'") lwidth(thick))                                          ///
        (line y2 m, lcolor("`red'") lwidth(thick) lpattern(dash)),                            ///
-    `look' ylabel(-20(10)20, `ylook') ytitle("`ytitle1'")                                    ///
+    `look' ylabel(`ylabels1', `ylook') ytitle("`ytitle1'")                                   ///
     legend(order(`groups') `key') name(left, replace)
 twoway (line s1 m, lcolor("`red'") lwidth(thick) lpattern(dash))                             ///
        (line s2 m, lcolor("`black'") lwidth(thick))                                          ///
        (line s3 m, lcolor("`green'") lwidth(thick) lpattern(shortdash)),                     ///
-    `look' ylabel(-10(5)10, `ylook') ytitle("`ytitle2'")                                     ///
+    `look' ylabel(`ylabels2', `ylook') ytitle("`ytitle2'")                                   ///
     legend(order(`states') `key') name(right, replace)
 graph combine left right, cols(2) xsize(6.5) ysize(4.5) graphregion(color(white)) iscale(.8) ///
     note("Made-up data. Design after Bloom, Dahl, and Rooth (2026), Figure 1.", size(vsmall) color(gs8))

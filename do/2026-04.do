@@ -38,9 +38,13 @@ local cols   `" "36 75 131" "52 153 97" "95 167 220" "'
 local marks  "O T S"
 local bins   35                              // number of bins of equal size
 local ylab   "15 30 60 120 240"              // plain numbers, evenly spaced in logs
+* ticks of the x-axis: each value with its text, or simply first(step)last
+local xlab   `"0 "0" .2 "0.2" .4 "0.4" .6 "0.6" .8 "0.8""'
+local keypos 11                              // place of the legend in the plot, as on a clock
 
 * ---------------------------------------------------------------------
 * 3. DRAW
+*    Leave this as it is, except for the note under the figure.
 * ---------------------------------------------------------------------
 generate lsize = ln(size)
 generate bin = .
@@ -71,9 +75,9 @@ forvalues k = 1/3 {
 twoway `dots' `lines', yscale(log lwidth(medthick)) xscale(lwidth(medthick))                    ///
     ylabel(`ylab', angle(0) labsize(medlarge)                                                   ///
         grid gmin gmax glcolor("199 200 202") glpattern(solid) glwidth(medthick))               ///
-    xlabel(0 "0" .2 "0.2" .4 "0.4" .6 "0.6" .8 "0.8", labsize(medlarge))                        ///
+    xlabel(`xlab', labsize(medlarge))                                                           ///
     xtitle("`xtitle'", size(medlarge)) ytitle("`ytitle'", size(large))                          ///
-    legend(order(`keys') cols(1) ring(0) position(11) bmargin(l=4 t=3) size(medlarge) rowgap(2) ///
+    legend(order(`keys') cols(1) ring(0) position(`keypos') bmargin(l=4 t=3) size(medlarge) rowgap(2) ///
         region(fcolor(white) lcolor("35 31 32") lwidth(medthick)))                              ///
     note("Made-up data. Design after Bloom et al. (2026), Figure 3.", size(vsmall) color(gs8))  ///
     graphregion(color(white)) plotregion(lstyle(none)) xsize(6.5) ysize(4.3)

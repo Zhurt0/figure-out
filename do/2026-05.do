@@ -47,9 +47,13 @@ local name_d3 `".435 2003 "Part 3""'
 local name_u1 `"1.145 1996 "Part 4""'
 local name_u2 `"1.145 2012 "Part 5""'
 local arrow   "1.10 1996 1.012 1996"          // from the name to its thin layer: y x y x
+local xlabels "1990(5)2020"                  // ticks of the x-axis: first(step)last
+local ylabels `".5 "0.5" .6 "0.6" .8 "0.8" 1"'  // ticks of the y-axis, each with its text
+local yrange ".40 1.18"                      // lowest and highest value of the y-axis
 
 * ---------------------------------------------------------------------
 * 3. DRAW
+*    Leave this as it is, except for the note under the figure.
 * ---------------------------------------------------------------------
 * edges of the layers: downwards from 1, then upwards from 1
 generate one   = 1
@@ -69,8 +73,8 @@ twoway (rarea one edge1 year,   fcolor("`fill_d1'") `edge')                     
     text(`name_d1', size(medlarge)) text(`name_d2', size(medlarge))                          ///
     text(`name_d3', size(medlarge)) text(`name_u1', size(medlarge))                          ///
     text(`name_u2', size(medlarge))                                                          ///
-    yscale(log range(.40 1.18)) ylabel(.5 "0.5" .6 "0.6" .8 "0.8" 1, angle(0) nogrid labsize(medlarge)) ///
-    xlabel(1990(5)2020 `r(max)' " ", labsize(medlarge)) xscale(range(`r(min)' `r(max)'))     ///
+    yscale(log range(`yrange')) ylabel(`ylabels', angle(0) nogrid labsize(medlarge))         ///
+    xlabel(`xlabels' `r(max)' " ", labsize(medlarge)) xscale(range(`r(min)' `r(max)'))       ///
     xtitle("") ytitle("") legend(off)                                                        ///
     note("Made-up data. Design after Brouillette, Jones, and Klenow (2025), Figure 3.", size(vsmall) color(gs8)) ///
     graphregion(color(white) margin(r=5)) plotregion(lstyle(none) margin(zero)) xsize(6.5) ysize(4.5)
