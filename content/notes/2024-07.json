@@ -1,0 +1,12 @@
+{
+ "id": "2024-07",
+ "title": "Six regression discontinuities with bin intervals",
+ "message": "Which of several outcomes jump at the same cutoff?",
+ "why": [
+  "All panels have the same form, so the reader learns it once.",
+  "Pale broken lines for the intervals leave the fit in front.",
+  "Intervals and fits stop at the cutoff, so the jump stays open."
+ ],
+ "change": "Put your data in long form, one row per unit and outcome, and set the cutoff and the axis labels.",
+ "differs": "The intervals are short dashes, where the original has fine dots."
+}

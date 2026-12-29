@@ -1,0 +1,12 @@
+{
+ "id": "2026-09",
+ "title": "Effects by quartile in two panels, dots joined",
+ "message": "Does the effect change from low to high along two different traits?",
+ "why": [
+  "Both panels have the same y-axis, so the two traits can be compared.",
+  "A thin line joins the dots, so the direction from low to high is seen.",
+  "Only the ends are named low and high; black is the only colour."
+ ],
+ "change": "Put in your estimates and intervals for both traits, and the two panel names.",
+ "differs": "The panel letters are left out."
+}

@@ -1,0 +1,12 @@
+{
+ "id": "2025-06",
+ "title": "A difference on top, its two parts below",
+ "message": "Which of the two groups drives the change in the difference between them?",
+ "why": [
+  "The difference stands on top and the two groups below it, all with one scale.",
+  "The 90 percent interval lies on the 95 percent interval in a stronger colour.",
+  "The dashed line stands between the last untreated and the first treated year."
+ ],
+ "change": "Put the estimates and standard errors in block 1, one row per panel and year.",
+ "differs": ""
+}

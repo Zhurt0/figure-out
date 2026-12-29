@@ -1,0 +1,12 @@
+{
+ "id": "2026-02",
+ "title": "Hanging bars in two panels, tests printed below",
+ "message": "Is the loss larger for one group than for the other, and does that hold after both kinds of event?",
+ "why": [
+  "Losses hang down from a red zero line, so the sign is seen before any number is read.",
+  "The difference between the two bars, its F statistic and its p-value stand right under them.",
+  "The tests across panels stand below the axis, away from the bars."
+ ],
+ "change": "Put in your four estimates and standard errors; if they come from one regression, replace the test by your own from test or lincom.",
+ "differs": ""
+}

@@ -1,0 +1,12 @@
+{
+ "id": "2025-07",
+ "title": "Regression discontinuity with a curve on each side",
+ "message": "Does the outcome jump at the cutoff when the relation is curved?",
+ "why": [
+  "Few bins with equally many units keep the picture calm.",
+  "The curves stop at the cutoff, so the jump can be read off the vertical line.",
+  "Dots in blue and curves in black keep data and fit apart."
+ ],
+ "change": "Put your running variable, centred at the cutoff, and your outcome in block 1.",
+ "differs": ""
+}

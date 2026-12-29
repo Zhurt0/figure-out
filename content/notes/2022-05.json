@@ -1,0 +1,12 @@
+{
+ "id": "2022-05",
+ "title": "Treated unit and synthetic control with policy steps",
+ "message": "Does the treated unit leave its weighted comparison after the policy?",
+ "why": [
+  "The two lines lie close together before the policy, which the reader can check.",
+  "Solid black against dashed blue also works in grey print.",
+  "Each step of the policy has a vertical line with its text along it."
+ ],
+ "change": "Put in the two series, the base quarter, and the date and text of each policy step.",
+ "differs": "The texts end below the lines; in the original one text crosses the solid line."
+}

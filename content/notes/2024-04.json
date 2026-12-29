@@ -1,0 +1,12 @@
+{
+ "id": "2024-04",
+ "title": "Weekly series with grey blocks for dated periods",
+ "message": "How does the outcome move while a programme is in place and after it ends?",
+ "why": [
+  "Each grey block carries its own text, so no legend is needed.",
+  "The y axis starts at zero, so the size of the drop or rise can be read as a share.",
+  "The line is broken where weeks are left out, so nobody reads a value there."
+ ],
+ "change": "Change the start and end dates of the two blocks and their texts.",
+ "differs": "The texts stand between two grid lines; in the original a grid line runs through them."
+}

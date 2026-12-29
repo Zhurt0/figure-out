@@ -1,0 +1,12 @@
+{
+ "id": "2022-04",
+ "title": "Four lines read as two pairs, one panel per region",
+ "message": "How far do taxes narrow the gap between two income groups, and is it the same in two regions?",
+ "why": [
+  "Hue tells the group and depth of colour tells before or after taxes, so four lines are read as two pairs.",
+  "Both panels have one scale, so levels can be compared across regions.",
+  "One legend with two headings serves both panels."
+ ],
+ "change": "Change the value label that names the two panels, then the group names.",
+ "differs": "The headings in the legend stand above the texts, not above the line samples."
+}

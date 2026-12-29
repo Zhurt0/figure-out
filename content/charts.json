@@ -1,0 +1,1082 @@
+{
+ "charts": [
+  {
+   "id": "2026-01",
+   "list_year": 2026,
+   "rank": 1,
+   "chart_title": "The hidden social costs of cancer",
+   "aea_page": "https://www.aeaweb.org/research/chart/health-shocks-prompt-crime",
+   "figure": "Figure 1",
+   "type": "event_study",
+   "type_name": "Event study with intervals",
+   "doi_url": "https://doi.org/10.1257/app.20220769",
+   "replication": {
+    "found": true,
+    "urls": [
+     "https://doi.org/10.3886/E198861"
+    ]
+   },
+   "citation": "Andersen, Steffen, Elin Colmsjö, Gianpaolo Parise, and Kim Peijnenburg. 2026. \"Breaking Bad: How Health Shocks Prompt Crime.\" American Economic Journal: Applied Economics 18 (1): 88–119."
+  },
+  {
+   "id": "2026-02",
+   "list_year": 2026,
+   "rank": 2,
+   "chart_title": "The effect of parental death on individual earnings",
+   "aea_page": "https://www.aeaweb.org/research/chart/parental-death-labor-market",
+   "figure": "Figure 2",
+   "type": "bars",
+   "type_name": "Bars by group",
+   "doi_url": "https://doi.org/10.1257/aer.20240432",
+   "replication": {
+    "found": true,
+    "urls": [
+     "https://doi.org/10.3886/E239029"
+    ]
+   },
+   "citation": "Jensen, Mathias Fjællegaard, and Ning Zhang. 2026. \"Effects of Parental Death on Labor Market Outcomes.\" American Economic Review 116 (5): 1811–1836."
+  },
+  {
+   "id": "2026-03",
+   "list_year": 2026,
+   "rank": 3,
+   "chart_title": "Devolving power to local governments",
+   "aea_page": "https://www.aeaweb.org/research/chart/government-decentralizing-development-brazil",
+   "figure": "Panel A of Figure 6",
+   "type": "event_study",
+   "type_name": "Event study with intervals",
+   "doi_url": "https://doi.org/10.1257/app.20240009",
+   "replication": {
+    "found": true,
+    "urls": [
+     "https://doi.org/10.3886/E209961"
+    ]
+   },
+   "citation": "Dahis, Ricardo, and Christiane Szerman. 2026. \"Decentralizing Development: The Economic Impacts of Government Splits.\" American Economic Journal: Applied Economics 18 (3): 220–253."
+  },
+  {
+   "id": "2026-04",
+   "list_year": 2026,
+   "rank": 4,
+   "chart_title": "Resource misallocation",
+   "aea_page": "https://www.aeaweb.org/research/chart/management-misallocation-mexico-us",
+   "figure": "Figure 3",
+   "type": "binscatter",
+   "type_name": "Binned scatter with a fit, by group",
+   "doi_url": "https://doi.org/10.1257/mac.20220034",
+   "replication": {
+    "found": false,
+    "urls": []
+   },
+   "citation": "Bloom, Nicholas, Leonardo Iacovone, Mariana Pereira-López, and John Van Reenen. 2026. \"Management and Misallocation in Mexico.\" American Economic Journal: Macroeconomics 18 (2): 429–456."
+  },
+  {
+   "id": "2026-05",
+   "list_year": 2026,
+   "rank": 5,
+   "chart_title": "Measuring welfare",
+   "aea_page": "https://www.aeaweb.org/research/chart/race-economic-well-being-us",
+   "figure": "Figure 3",
+   "type": "stacked_area",
+   "type_name": "Stacked areas",
+   "doi_url": "https://doi.org/10.1257/aeri.20240467",
+   "replication": {
+    "found": true,
+    "urls": [
+     "https://doi.org/10.3886/E212862"
+    ]
+   },
+   "citation": "Brouillette, Jean-Félix, Charles I. Jones, and Peter J. Klenow. 2025. \"Race and Economic Well-Being in the United States.\" American Economic Review: Insights 7 (4): 429–446."
+  },
+  {
+   "id": "2026-06",
+   "list_year": 2026,
+   "rank": 6,
+   "chart_title": "The effects of remote work on the disability employment gap",
+   "aea_page": "https://www.aeaweb.org/research/chart/work-from-home-disability",
+   "figure": "Figure 1",
+   "type": "series_shock",
+   "type_name": "Series around a dated shock",
+   "doi_url": "https://doi.org/10.1257/aeri.20240538",
+   "replication": {
+    "found": true,
+    "urls": [
+     "https://doi.org/10.3886/E228047"
+    ]
+   },
+   "citation": "Bloom, Nicholas, Gordon B. Dahl, and Dan-Olof Rooth. 2026. \"Work from Home and Disability Employment.\" American Economic Review: Insights 8 (2): 179–195."
+  },
+  {
+   "id": "2026-07",
+   "list_year": 2026,
+   "rank": 7,
+   "chart_title": "Technological change and the transformation of women's work in the twentieth century",
+   "aea_page": "https://www.aeaweb.org/research/chart/gender-biased-technological-change",
+   "figure": "Figure 4",
+   "type": "effect_path",
+   "type_name": "Effect by age or time since treatment",
+   "doi_url": "https://doi.org/10.1257/aer.20240167",
+   "replication": {
+    "found": true,
+    "urls": [
+     "https://doi.org/10.3886/E235542"
+    ]
+   },
+   "citation": "Ager, Philipp, Marc Goñi, and Kjell G. Salvanes. 2026. \"Gender-Biased Technological Change: Milking Machines and the Exodus of Women from Farming.\" American Economic Review 116 (1): 246–286."
+  },
+  {
+   "id": "2026-08",
+   "list_year": 2026,
+   "rank": 8,
+   "chart_title": "Gender and income",
+   "aea_page": "https://www.aeaweb.org/research/chart/nonbinary-transgender-identities-earnings",
+   "figure": "Figure 1",
+   "type": "quantile",
+   "type_name": "Effects along the distribution",
+   "doi_url": "https://doi.org/10.1257/aeri.20240571",
+   "replication": {
+    "found": false,
+    "urls": []
+   },
+   "citation": "Carpenter, Christopher S., Donn Feir, Krishna Pendakur, and Casey Warman. 2026. \"Nonbinary and Transgender Identities and Earnings: Evidence from a National Census.\" American Economic Review: Insights 8 (1): 36–52."
+  },
+  {
+   "id": "2026-09",
+   "list_year": 2026,
+   "rank": 9,
+   "chart_title": "The effects of tariffs on consumer credit terms",
+   "aea_page": "https://www.aeaweb.org/research/chart/consumer-credit-incidence-tariffs",
+   "figure": "Figure 9",
+   "type": "coef_groups",
+   "type_name": "Estimates by group or quartile",
+   "doi_url": "https://doi.org/10.1257/aer.20230432",
+   "replication": {
+    "found": true,
+    "urls": [
+     "https://doi.org/10.3886/E231722"
+    ]
+   },
+   "citation": "Hankins, Kristine W., Morteza Momeni, and David Sovich. 2026. \"Consumer Credit and the Incidence of Tariffs: Evidence from the Auto Industry.\" American Economic Review 116 (2): 627–673."
+  },
+  {
+   "id": "2026-10",
+   "list_year": 2026,
+   "rank": 10,
+   "chart_title": "Unionization and wage inequality",
+   "aea_page": "https://www.aeaweb.org/research/chart/unions-wage-higher-education",
+   "figure": "Figure 2",
+   "type": "event_study",
+   "type_name": "Event study with intervals",
+   "doi_url": "https://doi.org/10.1257/aeri.20240722",
+   "replication": {
+    "found": true,
+    "urls": [
+     "https://doi.org/10.3886/E234261"
+    ]
+   },
+   "citation": "Baker, Michael, Yosh Halberstam, Kory Kroft, Alexandre Mas, and Derek Messacar. 2026. \"The Impact of Unions on the Wage Distribution: Evidence from Higher Education.\" American Economic Review: Insights 8 (2): 196–213."
+  },
+  {
+   "id": "2025-01",
+   "list_year": 2025,
+   "rank": 1,
+   "chart_title": "The immigration–crime link",
+   "aea_page": "https://www.aeaweb.org/research/chart/incarceration-immigrants-us-born",
+   "figure": "Figure 1",
+   "type": "series_trend",
+   "type_name": "Long trends, one or several groups",
+   "doi_url": "https://doi.org/10.1257/aeri.20230459",
+   "replication": {
+    "found": true,
+    "urls": [
+     "https://doi.org/10.3886/E197981"
+    ]
+   },
+   "citation": "Abramitzky, Ran, Leah Boustan, Elisa Jácome, Santiago Pérez, and Juan David Torres. 2024. \"Law-Abiding Immigrants: The Incarceration Gap between Immigrants and the US-Born, 1870–2020.\" American Economic Review: Insights 6 (4): 453–471."
+  },
+  {
+   "id": "2025-02",
+   "list_year": 2025,
+   "rank": 2,
+   "chart_title": "The George Floyd Effect",
+   "aea_page": "https://www.aeaweb.org/research/chart/community-engagement-law-enforcement",
+   "figure": "Figure 3",
+   "type": "series_shock",
+   "type_name": "Series around a dated shock",
+   "doi_url": "https://doi.org/10.1257/aeri.20230572",
+   "replication": {
+    "found": true,
+    "urls": [
+     "https://doi.org/10.3886/E203321"
+    ]
+   },
+   "citation": "Ang, Desmond, Panka Bencsik, Jesse Bruhn, and Ellora Derenoncourt. 2025. \"Community Engagement with Law Enforcement after High-Profile Acts of Police Violence.\" American Economic Review: Insights 7 (1): 124–140."
+  },
+  {
+   "id": "2025-03",
+   "list_year": 2025,
+   "rank": 3,
+   "chart_title": "Bias in academic networking",
+   "aea_page": "https://www.aeaweb.org/research/charts/discrimination-academic-networks-twitter",
+   "figure": "Figure 1",
+   "type": "bars",
+   "type_name": "Bars by group",
+   "doi_url": "https://doi.org/10.1257/aeri.20240298",
+   "replication": {
+    "found": true,
+    "urls": [
+     "https://doi.org/10.3886/E210084"
+    ]
+   },
+   "citation": "Ajzenman, Nicolás, Bruno Ferman, and Pedro C. Sant'Anna. 2025. \"Discrimination in the Formation of Academic Networks: A Field Experiment on #EconTwitter.\" American Economic Review: Insights 7 (3): 357–375."
+  },
+  {
+   "id": "2025-04",
+   "list_year": 2025,
+   "rank": 4,
+   "chart_title": "Regulation and conglomerate production",
+   "aea_page": "https://www.aeaweb.org/research/chart/regulating-conglomerates-energy-china",
+   "figure": "Figure 3",
+   "type": "event_study",
+   "type_name": "Event study with intervals",
+   "doi_url": "https://doi.org/10.1257/aer.20211455",
+   "replication": {
+    "found": true,
+    "urls": [
+     "https://doi.org/10.3886/E196012"
+    ]
+   },
+   "citation": "Chen, Qiaoyi, Zhao Chen, Zhikuo Liu, Juan Carlos Suárez Serrato, and Daniel Yi Xu. 2025. \"Regulating Conglomerates: Evidence from an Energy Conservation Program in China.\" American Economic Review 115 (2): 408–447."
+  },
+  {
+   "id": "2025-05",
+   "list_year": 2025,
+   "rank": 5,
+   "chart_title": "The effects of unemployment benefit duration",
+   "aea_page": "https://www.aeaweb.org/research/chart/unemployment-benefit-extensions-2014",
+   "figure": "Figure 1",
+   "type": "series_shock",
+   "type_name": "Series around a dated shock",
+   "doi_url": "https://doi.org/10.1257/mac.20200239",
+   "replication": {
+    "found": true,
+    "urls": [
+     "https://doi.org/10.3886/E205681"
+    ]
+   },
+   "citation": "Hagedorn, Marcus, Iourii Manovskii, and Kurt Mitman. 2025. \"The Impact of Unemployment Benefit Extensions on Employment: The 2014 Employment Miracle?\" American Economic Journal: Macroeconomics 17 (4): 168–203."
+  },
+  {
+   "id": "2025-06",
+   "list_year": 2025,
+   "rank": 6,
+   "chart_title": "Tackling gender inequality in the labor market",
+   "aea_page": "https://www.aeaweb.org/research/chart/pay-transparency-gender-equality",
+   "figure": "Figure 2",
+   "type": "event_study",
+   "type_name": "Event study with intervals",
+   "doi_url": "https://doi.org/10.1257/pol.20220766",
+   "replication": {
+    "found": true,
+    "urls": [
+     "https://doi.org/10.3886/E194342"
+    ]
+   },
+   "citation": "Blundell, Jack, Emma Duchini, Ştefania Simion, and Arthur Turrell. 2025. \"Pay Transparency and Gender Equality.\" American Economic Journal: Economic Policy 17 (2): 418–445."
+  },
+  {
+   "id": "2025-07",
+   "list_year": 2025,
+   "rank": 7,
+   "chart_title": "Moving toward the center",
+   "aea_page": "https://www.aeaweb.org/research/charts/strategic-platform-adjustments-elections",
+   "figure": "Panel A of Figure 5",
+   "type": "rd",
+   "type_name": "Regression discontinuity",
+   "doi_url": "https://doi.org/10.1257/aer.20231045",
+   "replication": {
+    "found": true,
+    "urls": [
+     "https://doi.org/10.3886/E232001",
+     "https://doi.org/10.3886/E226001"
+    ]
+   },
+   "citation": "Di Tella, Rafael, Randy Kotti, Caroline Le Pennec, and Vincent Pons. 2025. \"Keep Your Enemies Closer: Strategic Platform Adjustments during US and French Elections.\" American Economic Review 115 (8): 2488–2528."
+  },
+  {
+   "id": "2025-08",
+   "list_year": 2025,
+   "rank": 8,
+   "chart_title": "The effect of informational and financial interventions on student outcomes",
+   "aea_page": "https://www.aeaweb.org/research/chart/career-guidance-financial-aid",
+   "figure": "Figure 1",
+   "type": "effect_path",
+   "type_name": "Effect by age or time since treatment",
+   "doi_url": "https://doi.org/10.1257/app.20230342",
+   "replication": {
+    "found": true,
+    "urls": [
+     "https://doi.org/10.3886/E197802"
+    ]
+   },
+   "citation": "Renée, Laetitia. 2025. \"The Long-Term Effects of Career Guidance in High School and Student Financial Aid: Evidence from a Randomized Experiment.\" American Economic Journal: Applied Economics 17 (2): 165–183."
+  },
+  {
+   "id": "2025-09",
+   "list_year": 2025,
+   "rank": 9,
+   "chart_title": "Still too big to fail?",
+   "aea_page": "https://www.aeaweb.org/research/chart/too-big-to-fail-decline",
+   "figure": "Figure 3",
+   "type": "series_trend",
+   "type_name": "Long trends, one or several groups",
+   "doi_url": "https://doi.org/10.1257/aer.20220846",
+   "replication": {
+    "found": true,
+    "urls": [
+     "https://doi.org/10.3886/E199621"
+    ]
+   },
+   "citation": "Berndt, Antje, Darrell Duffie, and Yichao Zhu. 2025. \"The Decline of Too Big to Fail.\" American Economic Review 115 (3): 945–974."
+  },
+  {
+   "id": "2025-10",
+   "list_year": 2025,
+   "rank": 10,
+   "chart_title": "Beating the heat",
+   "aea_page": "https://www.aeaweb.org/research/chart/pay-cooler-day-baseball",
+   "figure": "Figure 2",
+   "type": "series_trend",
+   "type_name": "Long trends, one or several groups",
+   "doi_url": "https://doi.org/10.1257/app.20220606",
+   "replication": {
+    "found": true,
+    "urls": [
+     "https://doi.org/10.3886/E192427"
+    ]
+   },
+   "citation": "Kuruc, Kevin, Melissa LoPalo, and Sean O'Connor. 2025. \"The Willingness to Pay for a Cooler Day: Evidence from 50 Years of Major League Baseball Games.\" American Economic Journal: Applied Economics 17 (1): 126–159."
+  },
+  {
+   "id": "2024-01",
+   "list_year": 2024,
+   "rank": 1,
+   "chart_title": "The educational benefits of public libraries",
+   "aea_page": "https://www.aeaweb.org/research/charts/public-library-returns-investment",
+   "figure": "Panel A of Figure 3",
+   "type": "event_study",
+   "type_name": "Event study with intervals",
+   "doi_url": "https://doi.org/10.1257/pol.20210300",
+   "replication": {
+    "found": true,
+    "urls": [
+     "https://doi.org/10.3886/E190961"
+    ]
+   },
+   "citation": "Gilpin, Gregory, Ezra Karger, and Peter Nencka. 2024. \"The Returns to Public Library Investment.\" American Economic Journal: Economic Policy 16 (2): 78–109."
+  },
+  {
+   "id": "2024-02",
+   "list_year": 2024,
+   "rank": 2,
+   "chart_title": "Remote learning",
+   "aea_page": "https://www.aeaweb.org/research/charts/college-online-learning-covid",
+   "figure": "Figure 2",
+   "type": "cdf",
+   "type_name": "Cumulative distributions",
+   "doi_url": "https://doi.org/10.1257/aeri.20230077",
+   "replication": {
+    "found": true,
+    "urls": [
+     "https://doi.org/10.3886/E193362"
+    ]
+   },
+   "citation": "Kofoed, Michael S., Lucas Gebhart, Dallas Gilmore, and Ryan Moschitto. 2024. \"Zooming to Class? Experimental Evidence on College Students’ Online Learning during COVID-19.\" American Economic Review: Insights 6 (3): 324–340."
+  },
+  {
+   "id": "2024-03",
+   "list_year": 2024,
+   "rank": 3,
+   "chart_title": "Age limits for judges",
+   "aea_page": "https://www.aeaweb.org/research/charts/mandatory-retirement-judges-us",
+   "figure": "Figure 2",
+   "type": "event_study",
+   "type_name": "Event study with intervals",
+   "doi_url": "https://doi.org/10.1257/pol.20210667",
+   "replication": {
+    "found": true,
+    "urls": [
+     "https://doi.org/10.3886/E185261"
+    ]
+   },
+   "citation": "Ash, Elliott, and W. Bentley MacLeod. 2024. \"Mandatory Retirement for Judges Improved the Performance of US State Supreme Courts.\" American Economic Journal: Economic Policy 16 (1): 518–548."
+  },
+  {
+   "id": "2024-04",
+   "list_year": 2024,
+   "rank": 4,
+   "chart_title": "Job search and unemployment insurance",
+   "aea_page": "https://www.aeaweb.org/research/charts/job-finding-unemployment-benefits",
+   "figure": "Figure 4",
+   "type": "series_shock",
+   "type_name": "Series around a dated shock",
+   "doi_url": "https://doi.org/10.1257/aer.20220973",
+   "replication": {
+    "found": true,
+    "urls": [
+     "https://doi.org/10.3886/E198945"
+    ]
+   },
+   "citation": "Ganong, Peter, Fiona Greig, Pascal Noel, Daniel M. Sullivan, and Joseph Vavra. 2024. \"Spending and Job-Finding Impacts of Expanded Unemployment Benefits: Evidence from Administrative Micro Data.\" American Economic Review 114 (9): 2898–2939."
+  },
+  {
+   "id": "2024-05",
+   "list_year": 2024,
+   "rank": 5,
+   "chart_title": "Carbon pricing",
+   "aea_page": "https://www.aeaweb.org/research/charts/pricing-carbon-expert-recommendations",
+   "figure": "Figure 1",
+   "type": "raincloud",
+   "type_name": "Dots, box and density together",
+   "doi_url": "https://doi.org/10.1257/pol.20220571",
+   "replication": {
+    "found": true,
+    "urls": [
+     "https://doi.org/10.3886/E188642"
+    ]
+   },
+   "citation": "Drupp, Moritz A., Frikk Nesje, and Robert C. Schmidt. 2024. \"Pricing Carbon: Evidence from Expert Recommendations.\" American Economic Journal: Economic Policy 16 (4): 68–99."
+  },
+  {
+   "id": "2024-06",
+   "list_year": 2024,
+   "rank": 6,
+   "chart_title": "Recovering from economic depressions",
+   "aea_page": "https://www.aeaweb.org/research/charts/depressions-gold-standard-recovery",
+   "figure": "Figure 11",
+   "type": "event_lines",
+   "type_name": "Paths around an event, several groups",
+   "doi_url": "https://doi.org/10.1257/aer.20221479",
+   "replication": {
+    "found": true,
+    "urls": [
+     "https://doi.org/10.3886/E191743"
+    ]
+   },
+   "citation": "Ellison, Martin, Sang Seok Lee, and Kevin Hjortshøj O’Rourke. 2024. \"The Ends of 27 Big Depressions.\" American Economic Review 114 (1): 134–168."
+  },
+  {
+   "id": "2024-07",
+   "list_year": 2024,
+   "rank": 7,
+   "chart_title": "The optimal size of local governments",
+   "aea_page": "https://www.aeaweb.org/research/charts/polity-size-government-performance",
+   "figure": "Figure 2",
+   "type": "rd",
+   "type_name": "Regression discontinuity",
+   "doi_url": "https://doi.org/10.1257/aer.20221712",
+   "replication": {
+    "found": true,
+    "urls": [
+     "https://doi.org/10.3886/E202444"
+    ]
+   },
+   "citation": "Narasimhan, Veda, and Jeffrey Weaver. 2024. \"Polity Size and Local Government Performance: Evidence from India.\" American Economic Review 114 (11): 3385–3426."
+  },
+  {
+   "id": "2024-08",
+   "list_year": 2024,
+   "rank": 8,
+   "chart_title": "Policy interventions in conflict areas",
+   "aea_page": "https://www.aeaweb.org/research/charts/cash-transfer-conflict-niger",
+   "figure": "Figure 1",
+   "type": "effect_path",
+   "type_name": "Effect by age or time since treatment",
+   "doi_url": "https://doi.org/10.1257/aeri.20230069",
+   "replication": {
+    "found": true,
+    "urls": [
+     "https://doi.org/10.3886/E192721"
+    ]
+   },
+   "citation": "Premand, Patrick, and Dominic Rohner. 2024. \"Cash and Conflict: Large-Scale Experimental Evidence from Niger.\" American Economic Review: Insights 6 (1): 137–153."
+  },
+  {
+   "id": "2024-09",
+   "list_year": 2024,
+   "rank": 9,
+   "chart_title": "The costs of species extinction",
+   "aea_page": "https://www.aeaweb.org/research/charts/keystone-species-collapse-india",
+   "figure": "Figure 4",
+   "type": "event_study",
+   "type_name": "Event study with intervals",
+   "doi_url": "https://doi.org/10.1257/aer.20230016",
+   "replication": {
+    "found": true,
+    "urls": [
+     "https://doi.org/10.3886/E196461"
+    ]
+   },
+   "citation": "Frank, Eyal, and Anant Sudarshan. 2024. \"The Social Costs of Keystone Species Collapse: Evidence from the Decline of Vultures in India.\" American Economic Review 114 (10): 3007–3040."
+  },
+  {
+   "id": "2024-10",
+   "list_year": 2024,
+   "rank": 10,
+   "chart_title": "Curtailing Mafia influence",
+   "aea_page": "https://www.aeaweb.org/research/charts/organized-crime-economic-growth",
+   "figure": "Figure 5",
+   "type": "event_study",
+   "type_name": "Event study with intervals",
+   "doi_url": "https://doi.org/10.1257/aer.20221687",
+   "replication": {
+    "found": true,
+    "urls": [
+     "https://doi.org/10.3886/E197843"
+    ]
+   },
+   "citation": "Fenizia, Alessandra, and Raffaele Saggio. 2024. \"Organized Crime and Economic Growth: Evidence from Municipalities Infiltrated by the Mafia.\" American Economic Review 114 (7): 2171–2200."
+  },
+  {
+   "id": "2023-01",
+   "list_year": 2023,
+   "rank": 1,
+   "chart_title": "Latin American immigration to the United States",
+   "aea_page": "https://www.aeaweb.org/research/charts/immigration-latin-america-historical-us",
+   "figure": "Figure 1",
+   "type": "series_trend",
+   "type_name": "Long trends, one or several groups",
+   "doi_url": "https://doi.org/10.1257/jep.37.1.199",
+   "replication": {
+    "found": true,
+    "urls": [
+     "https://doi.org/10.3886/E183147"
+    ]
+   },
+   "citation": "Hanson, Gordon, Pia Orrenius, and Madeline Zavodny. 2023. \"US Immigration from Latin America in Historical Perspective.\" Journal of Economic Perspectives 37 (1): 199–222."
+  },
+  {
+   "id": "2023-02",
+   "list_year": 2023,
+   "rank": 2,
+   "chart_title": "Comparing labor market efficiency across Europe",
+   "aea_page": "https://www.aeaweb.org/research/charts/job-loss-across-countries",
+   "figure": "Figure 1",
+   "type": "event_lines",
+   "type_name": "Paths around an event, several groups",
+   "doi_url": "https://doi.org/10.1257/aeri.20220006",
+   "replication": {
+    "found": true,
+    "urls": [
+     "https://doi.org/10.3886/E172381"
+    ]
+   },
+   "citation": "Bertheau, Antoine, Edoardo Maria Acabbi, Cristina Barceló, Andreas Gulyas, Stefano Lombardi, and Raffaele Saggio. 2023. \"The Unequal Consequences of Job Loss across Countries.\" American Economic Review: Insights 5 (3): 393–408."
+  },
+  {
+   "id": "2023-03",
+   "list_year": 2023,
+   "rank": 3,
+   "chart_title": "Early childhood education and crime reduction",
+   "aea_page": "https://www.aeaweb.org/research/charts/early-childhood-education-adult-criminality",
+   "figure": "Figure 2",
+   "type": "event_study",
+   "type_name": "Event study with intervals",
+   "doi_url": "https://doi.org/10.1257/pol.20200660",
+   "replication": {
+    "found": true,
+    "urls": [
+     "https://doi.org/10.3886/E140241"
+    ]
+   },
+   "citation": "Anders, John, Andrew C. Barr, and Alexander A. Smith. 2023. \"The Effect of Early Childhood Education on Adult Criminality: Evidence from the 1960s through 1990s.\" American Economic Journal: Economic Policy 15 (1): 37–69."
+  },
+  {
+   "id": "2023-04",
+   "list_year": 2023,
+   "rank": 4,
+   "chart_title": "Climate policies around the world",
+   "aea_page": "https://www.aeaweb.org/research/charts/climate-policies-across-countries",
+   "figure": "Figure 1",
+   "type": "labelled_scatter",
+   "type_name": "Scatter with named points",
+   "doi_url": "https://doi.org/10.1257/jep.37.3.137",
+   "replication": {
+    "found": true,
+    "urls": [
+     "https://doi.org/10.3886/E192048"
+    ]
+   },
+   "citation": "Clausing, Kimberly A., and Catherine Wolfram. 2023. \"Carbon Border Adjustments, Climate Clubs, and Subsidy Races When Climate Policies Vary.\" Journal of Economic Perspectives 37 (3): 137–162."
+  },
+  {
+   "id": "2023-05",
+   "list_year": 2023,
+   "rank": 5,
+   "chart_title": "Bonding with the boss",
+   "aea_page": "https://www.aeaweb.org/research/charts/gender-gap-schmoozing-southeast-asia",
+   "figure": "Figure 6",
+   "type": "event_study",
+   "type_name": "Event study with intervals",
+   "doi_url": "https://doi.org/10.1257/aer.20210863",
+   "replication": {
+    "found": true,
+    "urls": [
+     "https://doi.org/10.3886/E182243"
+    ]
+   },
+   "citation": "Cullen, Zoë, and Ricardo Perez-Truglia. 2023. \"The Old Boys’ Club: Schmoozing and the Gender Gap.\" American Economic Review 113 (7): 1703–1740."
+  },
+  {
+   "id": "2023-06",
+   "list_year": 2023,
+   "rank": 6,
+   "chart_title": "Implications of work experience for economic development",
+   "aea_page": "https://www.aeaweb.org/research/charts/human-capital-accumulation-work",
+   "figure": "Figure 3",
+   "type": "labelled_scatter",
+   "type_name": "Scatter with named points",
+   "doi_url": "https://doi.org/10.1257/mac.20210002",
+   "replication": {
+    "found": true,
+    "urls": [
+     "https://doi.org/10.3886/E176481"
+    ]
+   },
+   "citation": "Jedwab, Remi, Paul Romer, Asif M. Islam, and Roberto Samaniego. 2023. \"Human Capital Accumulation at Work: Estimates for the World and Implications for Development.\" American Economic Journal: Macroeconomics 15 (3): 191–223."
+  },
+  {
+   "id": "2023-07",
+   "list_year": 2023,
+   "rank": 7,
+   "chart_title": "Social identity and labor market decisions",
+   "aea_page": "https://www.aeaweb.org/research/charts/labor-supply-castes-india",
+   "figure": "Figure 1",
+   "type": "dose_profile",
+   "type_name": "Outcome along a dose, by group",
+   "doi_url": "https://doi.org/10.1257/aer.20211826",
+   "replication": {
+    "found": true,
+    "urls": [
+     "https://doi.org/10.3886/E184161"
+    ]
+   },
+   "citation": "Oh, Suanna. 2023. \"Does Identity Affect Labor Supply?\" American Economic Review 113 (8): 2055–2083."
+  },
+  {
+   "id": "2023-08",
+   "list_year": 2023,
+   "rank": 8,
+   "chart_title": "Delegating authority",
+   "aea_page": "https://www.aeaweb.org/research/charts/coordination-organization-design-volatility",
+   "figure": "Panel A of Figure 3",
+   "type": "dose_profile",
+   "type_name": "Outcome along a dose, by group",
+   "doi_url": "https://doi.org/10.1257/mic.20200307",
+   "replication": {
+    "found": true,
+    "urls": [
+     "https://doi.org/10.3886/E138281"
+    ]
+   },
+   "citation": "Dessein, Wouter, Desmond (Ho-Fu) Lo, and Chieko Minami. 2022. \"Coordination and Organization Design: Theory and Micro-Evidence.\" American Economic Journal: Microeconomics 14 (4): 804–843."
+  },
+  {
+   "id": "2023-09",
+   "list_year": 2023,
+   "rank": 9,
+   "chart_title": "Unequal growth in learning",
+   "aea_page": "https://www.aeaweb.org/research/charts/remote-hybrid-educational-consequences",
+   "figure": "Figure 2",
+   "type": "dose_profile",
+   "type_name": "Outcome along a dose, by group",
+   "doi_url": "https://doi.org/10.1257/aeri.20220180",
+   "replication": {
+    "found": true,
+    "urls": [
+     "https://doi.org/10.3886/E179641"
+    ]
+   },
+   "citation": "Goldhaber, Dan, Thomas J. Kane, Andrew McEachin, Emily Morton, Tyler Patterson, and Douglas O. Staiger. 2023. \"The Educational Consequences of Remote and Hybrid Instruction during the Pandemic.\" American Economic Review: Insights 5 (3): 377–392."
+  },
+  {
+   "id": "2023-10",
+   "list_year": 2023,
+   "rank": 10,
+   "chart_title": "The cost of building highways",
+   "aea_page": "https://www.aeaweb.org/research/charts/infrastructure-costs-highways-us",
+   "figure": "Figure 5",
+   "type": "series_trend",
+   "type_name": "Long trends, one or several groups",
+   "doi_url": "https://doi.org/10.1257/app.20200398",
+   "replication": {
+    "found": true,
+    "urls": [
+     "https://doi.org/10.3886/E144281"
+    ]
+   },
+   "citation": "Brooks, Leah, and Zachary Liscow. 2023. \"Infrastructure Costs.\" American Economic Journal: Applied Economics 15 (2): 1–30."
+  },
+  {
+   "id": "2022-01",
+   "list_year": 2022,
+   "rank": 1,
+   "chart_title": "Childcare and inequality",
+   "aea_page": "https://www.aeaweb.org/research/charts/mothers-socioeconomic-status-time-spent",
+   "figure": "Figure 1",
+   "type": "series_trend",
+   "type_name": "Long trends, one or several groups",
+   "doi_url": "https://doi.org/10.1257/jep.36.2.199",
+   "replication": {
+    "found": true,
+    "urls": [
+     "https://doi.org/10.3886/E163061",
+     "https://doi.org/10.3886/E165661"
+    ]
+   },
+   "citation": "Flood, Sarah, Joel McMurry, Aaron Sojourner, and Matthew Wiswall. 2022. \"Inequality in Early Care Experienced by US Children.\" Journal of Economic Perspectives 36 (2): 199–222."
+  },
+  {
+   "id": "2022-02",
+   "list_year": 2022,
+   "rank": 2,
+   "chart_title": "Inflation expectations and economic outcomes",
+   "aea_page": "https://www.aeaweb.org/research/charts/inflation-expected-realized-history",
+   "figure": "Figure 4",
+   "type": "series_shock",
+   "type_name": "Series around a dated shock",
+   "doi_url": "https://doi.org/10.1257/jep.36.3.131",
+   "replication": {
+    "found": true,
+    "urls": [
+     "https://doi.org/10.3886/E166881"
+    ]
+   },
+   "citation": "Binder, Carola, and Rupal Kamdar. 2022. \"Expected and Realized Inflation in Historical Perspective.\" Journal of Economic Perspectives 36 (3): 131–155."
+  },
+  {
+   "id": "2022-03",
+   "list_year": 2022,
+   "rank": 3,
+   "chart_title": "The income gap in China",
+   "aea_page": "https://www.aeaweb.org/research/charts/china-income-gap-rural-urban",
+   "figure": "Figure 3",
+   "type": "series_trend",
+   "type_name": "Long trends, one or several groups",
+   "doi_url": "https://doi.org/10.1257/jel.20201495",
+   "replication": {
+    "found": true,
+    "urls": [
+     "https://doi.org/10.3886/E119261"
+    ]
+   },
+   "citation": "Zhang, Junsen. 2021. \"A Survey on Income Inequality in China.\" Journal of Economic Literature 59 (4): 1191–1239."
+  },
+  {
+   "id": "2022-04",
+   "list_year": 2022,
+   "rank": 4,
+   "chart_title": "Predistribution vs redistribution",
+   "aea_page": "https://www.aeaweb.org/research/charts/equality-predistribution-europe-us",
+   "figure": "Figure 8",
+   "type": "series_trend",
+   "type_name": "Long trends, one or several groups",
+   "doi_url": "https://doi.org/10.1257/app.20200703",
+   "replication": {
+    "found": true,
+    "urls": [
+     "https://doi.org/10.3886/E150641"
+    ]
+   },
+   "citation": "Blanchet, Thomas, Lucas Chancel, and Amory Gethin. 2022. \"Why Is Europe More Equal than the United States?\" American Economic Journal: Applied Economics 14 (4): 480–518."
+  },
+  {
+   "id": "2022-05",
+   "list_year": 2022,
+   "rank": 5,
+   "chart_title": "Higher pay, fewer hours",
+   "aea_page": "https://www.aeaweb.org/research/charts/seattle-minimum-wage-increase",
+   "figure": "Figure 5",
+   "type": "synthetic",
+   "type_name": "Treated unit against a weighted comparison",
+   "doi_url": "https://doi.org/10.1257/pol.20180578",
+   "replication": {
+    "found": true,
+    "urls": [
+     "https://doi.org/10.3886/E133921"
+    ]
+   },
+   "citation": "Jardim, Ekaterina, Mark C. Long, Robert Plotnick, Emma van Inwegen, Jacob Vigdor, and Hilary Wething. 2022. \"Minimum-Wage Increases and Low-Wage Employment: Evidence from Seattle.\" American Economic Journal: Economic Policy 14 (2): 263–314."
+  },
+  {
+   "id": "2022-06",
+   "list_year": 2022,
+   "rank": 6,
+   "chart_title": "Political turnover and education quality in Brazil",
+   "aea_page": "https://www.aeaweb.org/research/charts/political-bureaucratic-turnover-education-brazil",
+   "figure": "Figure 4",
+   "type": "rd",
+   "type_name": "Regression discontinuity",
+   "doi_url": "https://doi.org/10.1257/aer.20171867",
+   "replication": {
+    "found": true,
+    "urls": [
+     "https://doi.org/10.3886/E150323"
+    ]
+   },
+   "citation": "Akhtari, Mitra, Diana Moreira, and Laura Trucco. 2022. \"Political Turnover, Bureaucratic Turnover, and the Quality of Public Services.\" American Economic Review 112 (2): 442–493."
+  },
+  {
+   "id": "2022-07",
+   "list_year": 2022,
+   "rank": 7,
+   "chart_title": "The far-reaching legacy of lynchings",
+   "aea_page": "https://www.aeaweb.org/research/charts/lynchings-contemporary-voting-blacks",
+   "figure": "Right panel of Figure 5",
+   "type": "binscatter",
+   "type_name": "Binned scatter with a fit, by group",
+   "doi_url": "https://doi.org/10.1257/app.20190549",
+   "replication": {
+    "found": true,
+    "urls": [
+     "https://doi.org/10.3886/E136741"
+    ]
+   },
+   "citation": "Williams, Jhacova. 2022. \"Historical Lynchings and the Contemporary Voting Behavior of Blacks.\" American Economic Journal: Applied Economics 14 (3): 224–253."
+  },
+  {
+   "id": "2022-08",
+   "list_year": 2022,
+   "rank": 8,
+   "chart_title": "China’s Grand Canal",
+   "aea_page": "https://www.aeaweb.org/research/charts/disrupted-trade-conflict-china",
+   "figure": "Figure 3",
+   "type": "map",
+   "type_name": "Map",
+   "doi_url": "https://doi.org/10.1257/aer.20201283",
+   "replication": {
+    "found": true,
+    "urls": [
+     "https://doi.org/10.3886/E157781"
+    ]
+   },
+   "citation": "Cao, Yiming, and Shuo Chen. 2022. \"Rebel on the Canal: Disrupted Trade Access and Social Conflict in China, 1650–1911.\" American Economic Review 112 (5): 1555–1590."
+  },
+  {
+   "id": "2022-09",
+   "list_year": 2022,
+   "rank": 9,
+   "chart_title": "Monopsony trends",
+   "aea_page": "https://www.aeaweb.org/research/charts/monopsony-us-labor-market",
+   "figure": "Figure 4",
+   "type": "series_trend",
+   "type_name": "Long trends, one or several groups",
+   "doi_url": "https://doi.org/10.1257/aer.20200025",
+   "replication": {
+    "found": true,
+    "urls": [
+     "https://doi.org/10.3886/E162581"
+    ]
+   },
+   "citation": "Yeh, Chen, Claudia Macaluso, and Brad Hershbein. 2022. \"Monopsony in the US Labor Market.\" American Economic Review 112 (7): 2099–2138."
+  },
+  {
+   "id": "2022-10",
+   "list_year": 2022,
+   "rank": 10,
+   "chart_title": "Testing the pollution-haven hypothesis",
+   "aea_page": "https://www.aeaweb.org/research/charts/environmental-regulation-displacement-batteries",
+   "figure": "Figure 2",
+   "type": "series_shock",
+   "type_name": "Series around a dated shock",
+   "doi_url": "https://doi.org/10.1257/aeri.20210201",
+   "replication": {
+    "found": true,
+    "urls": [
+     "https://doi.org/10.3886/E148361"
+    ]
+   },
+   "citation": "Tanaka, Shinsuke, Kensuke Teshima, and Eric Verhoogen. 2022. \"North-South Displacement Effects of Environmental Regulation: The Case of Battery Recycling.\" American Economic Review: Insights 4 (3): 271–288."
+  },
+  {
+   "id": "2021-01",
+   "list_year": 2021,
+   "rank": 1,
+   "chart_title": "The long-run benefits of Medicaid",
+   "aea_page": "https://www.aeaweb.org/research/charts/childhood-insurance-medicaid-adult-health",
+   "figure": "Panel B of Figure 6",
+   "type": "event_study",
+   "type_name": "Event study with intervals",
+   "doi_url": "https://doi.org/10.1257/aer.20171671",
+   "replication": {
+    "found": true,
+    "urls": [
+     "https://doi.org/10.3886/E130328",
+     "https://doi.org/10.3886/E127621"
+    ]
+   },
+   "citation": "Goodman-Bacon, Andrew. 2021. \"The Long-Run Effects of Childhood Insurance Coverage: Medicaid Implementation, Adult Health, and Labor Market Outcomes.\" American Economic Review 111 (8): 2550–2593."
+  },
+  {
+   "id": "2021-02",
+   "list_year": 2021,
+   "rank": 2,
+   "chart_title": "Regressive innovation",
+   "aea_page": "https://www.aeaweb.org/research/charts/opioid-innovation-negative-consequences",
+   "figure": "Figure 4",
+   "type": "bars",
+   "type_name": "Bars by group",
+   "doi_url": "https://doi.org/10.1257/jep.35.4.171",
+   "replication": {
+    "found": true,
+    "urls": [
+     "https://doi.org/10.3886/E138262"
+    ]
+   },
+   "citation": "Cutler, David M., and Edward L. Glaeser. 2021. \"When Innovation Goes Wrong: Technological Regress and the Opioid Epidemic.\" Journal of Economic Perspectives 35 (4): 171–196."
+  },
+  {
+   "id": "2021-03",
+   "list_year": 2021,
+   "rank": 3,
+   "chart_title": "The top 10 percent through the ages",
+   "aea_page": "https://www.aeaweb.org/research/charts/economic-inequality-preindustrial-times",
+   "figure": "Figure 8",
+   "type": "series_trend",
+   "type_name": "Long trends, one or several groups",
+   "doi_url": "https://doi.org/10.1257/jel.20191449",
+   "replication": {
+    "found": true,
+    "urls": [
+     "https://doi.org/10.3886/E119067"
+    ]
+   },
+   "citation": "Alfani, Guido. 2021. \"Economic Inequality in Preindustrial Times: Europe and Beyond.\" Journal of Economic Literature 59 (1): 3–44."
+  },
+  {
+   "id": "2021-04",
+   "list_year": 2021,
+   "rank": 4,
+   "chart_title": "Business incomes at the top",
+   "aea_page": "https://www.aeaweb.org/research/chart/inequality-pass-through-income-us",
+   "figure": "Figure 3",
+   "type": "series_trend",
+   "type_name": "Long trends, one or several groups",
+   "doi_url": "https://doi.org/10.1257/jep.34.4.27",
+   "replication": {
+    "found": false,
+    "urls": []
+   },
+   "citation": "Kopczuk, Wojciech, and Eric Zwick. 2020. \"Business Incomes at the Top.\" Journal of Economic Perspectives 34 (4): 27–51."
+  },
+  {
+   "id": "2021-05",
+   "list_year": 2021,
+   "rank": 5,
+   "chart_title": "Relative Income in Households",
+   "aea_page": "https://www.aeaweb.org/research/charts/coworking-couples-earnings-gender-breadwinner",
+   "figure": "Figure 9",
+   "type": "threshold_density",
+   "type_name": "Distribution around a threshold",
+   "doi_url": "https://doi.org/10.1257/app.20180542",
+   "replication": {
+    "found": true,
+    "urls": [
+     "https://doi.org/10.3886/E120468"
+    ]
+   },
+   "citation": "Zinovyeva, Natalia, and Maryna Tverdostup. 2021. \"Gender Identity, Coworking Spouses, and Relative Income within Households.\" American Economic Journal: Applied Economics 13 (4): 258–284."
+  },
+  {
+   "id": "2021-06",
+   "list_year": 2021,
+   "rank": 6,
+   "chart_title": "Trickle down corruption",
+   "aea_page": "https://www.aeaweb.org/research/charts/corruption-test-cheating-mexico",
+   "figure": "Figure 3",
+   "type": "coef_groups",
+   "type_name": "Estimates by group or quartile",
+   "doi_url": "https://doi.org/10.1257/app.20180612",
+   "replication": {
+    "found": true,
+    "urls": [
+     "https://doi.org/10.3886/E118971"
+    ]
+   },
+   "citation": "Ajzenman, Nicolás. 2021. \"The Power of Example: Corruption Spurs Corruption.\" American Economic Journal: Applied Economics 13 (2): 230–257."
+  },
+  {
+   "id": "2021-07",
+   "list_year": 2021,
+   "rank": 7,
+   "chart_title": "How COVID-19 exacerbated the gender gap in academia",
+   "aea_page": "https://www.aeaweb.org/research/charts/covid-disruptions-gender-gap-academia",
+   "figure": "Figure 2",
+   "type": "bars",
+   "type_name": "Bars by group",
+   "doi_url": "https://doi.org/10.1257/pandp.20211017",
+   "replication": {
+    "found": true,
+    "urls": [
+     "https://doi.org/10.3886/E139263",
+     "https://doi.org/10.3886/E131761"
+    ]
+   },
+   "citation": "Deryugina, Tatyana, Olga Shurchkov, and Jenna Stearns. 2021. \"COVID-19 Disruptions Disproportionately Affect Female Academics.\" AEA Papers and Proceedings 111: 164–168."
+  },
+  {
+   "id": "2021-08",
+   "list_year": 2021,
+   "rank": 8,
+   "chart_title": "Building a family dynasty",
+   "aea_page": "https://www.aeaweb.org/research/charts/extended-family-dynasty-education",
+   "figure": "Figure 1",
+   "type": "binscatter",
+   "type_name": "Binned scatter with a fit, by group",
+   "doi_url": "https://doi.org/10.1257/aer.20190553",
+   "replication": {
+    "found": true,
+    "urls": [
+     "https://doi.org/10.3886/E123761"
+    ]
+   },
+   "citation": "Adermon, Adrian, Mikael Lindahl, and Mårten Palme. 2021. \"Dynastic Human Capital, Inequality, and Intergenerational Mobility.\" American Economic Review 111 (5): 1523–1548."
+  },
+  {
+   "id": "2021-09",
+   "list_year": 2021,
+   "rank": 9,
+   "chart_title": "Increasing access to knowledge",
+   "aea_page": "https://www.aeaweb.org/research/charts/copyright-protections-scientific-innovation",
+   "figure": "Figure 4",
+   "type": "event_study",
+   "type_name": "Event study with intervals",
+   "doi_url": "https://doi.org/10.1257/mic.20190113",
+   "replication": {
+    "found": true,
+    "urls": [
+     "https://doi.org/10.3886/E118468"
+    ]
+   },
+   "citation": "Biasi, Barbara, and Petra Moser. 2021. \"Effects of Copyrights on Science: Evidence from the WWII Book Republication Program.\" American Economic Journal: Microeconomics 13 (4): 218–260."
+  },
+  {
+   "id": "2021-10",
+   "list_year": 2021,
+   "rank": 10,
+   "chart_title": "Understanding the child penalty",
+   "aea_page": "https://www.aeaweb.org/research/charts/child-penalties-biological-adoptive-families",
+   "figure": "Panel A of Figure 1",
+   "type": "event_lines",
+   "type_name": "Paths around an event, several groups",
+   "doi_url": "https://doi.org/10.1257/aeri.20200260",
+   "replication": {
+    "found": true,
+    "urls": [
+     "https://doi.org/10.3886/E120831"
+    ]
+   },
+   "citation": "Kleven, Henrik, Camille Landais, and Jakob Egholt Søgaard. 2021. \"Does Biology Drive Child Penalties? Evidence from Biological and Adoptive Families.\" American Economic Review: Insights 3 (2): 183–198."
+  }
+ ]
+}

@@ -1,0 +1,12 @@
+{
+ "id": "2024-02",
+ "title": "Two cumulative distributions as step lines",
+ "message": "At which values of the outcome do two groups differ?",
+ "why": [
+  "The full distribution of both groups is shown without choosing bins.",
+  "The distance between the lines can be read at every value.",
+  "Solid black against dashed grey works without colour."
+ ],
+ "change": "Put in one row per person with the outcome and the group, then set the range of the x axis.",
+ "differs": ""
+}

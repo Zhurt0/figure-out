@@ -1,0 +1,73 @@
+"""Builds the site: index.html, figures.json, the skill and its zip, from content/ (charts.json, types.json, notes/, SKILL.src.md) and do/, png/.   python3 build.py"""
+import html, io, json, re, zipfile
+from pathlib import Path
+R = Path(__file__).resolve().parent; C = R / "content"; e = html.escape
+SITE = json.loads((C / "site.json").read_text())
+charts = sorted(json.loads((C / "charts.json").read_text())["charts"], key=lambda c: (-c["list_year"], c["rank"]))
+T = {t["slug"]: t for t in json.loads((C / "types.json").read_text())["types"]}
+ORDER = [t for t in T if any(c["type"] == t for c in charts)]
+F = []
+for c in charts:
+    n = json.loads((C / "notes" / f'{c["id"]}.json').read_text()); assert (R / "do" / f'{c["id"]}.do').exists() and (R / "png" / f'{c["id"]}.png').exists(), c["id"]
+    F.append({"id": c["id"], "type": c["type"], "type_name": c["type_name"], "title": n["title"], "answers": n["message"], "why_it_works": n["why"], "change_first": n["change"], "differs_from_original": n["differs"],
+              "do_file": f'do/{c["id"]}.do', "list_year": c["list_year"], "aea_title": c["chart_title"], "aea_page": c["aea_page"], "figure": c["figure"], "citation": c["citation"], "doi": c["doi_url"],
+              "replication_package": c["replication"]["urls"] if c["replication"]["found"] else []})
+assert len(F) == 60 and len({f["title"] for f in F}) == 60, [t for t in {f["title"] for f in F} if [f["title"] for f in F].count(t) > 1]
+types = [{k: T[t][k] for k in ("slug", "name", "question", "use_when", "do_not_use_when")} | {"figures": [f["id"] for f in F if f["type"] == t]} for t in ORDER]
+index = {"name": "aea-featured-graph", "site": SITE["url"], "data": "All data in the do-files are made up.", "rights": "The do-files are our own code. The published charts belong to the AEA and the authors: follow the links, do not copy them. Cite the paper whose design you follow.", "types": types, "figures": F}
+(R / "figures.json").write_text(json.dumps(index, ensure_ascii=False, indent=1) + "\n")
+yrs = f'{min(f["list_year"] for f in F)} to {max(f["list_year"] for f in F)}'
+table = "| The question | Type | Figures |\n|---|---|---|\n" + "\n".join(f'| {t["question"]} | {t["name"]} | {", ".join(t["figures"])} |' for t in types)
+skill = (C / "SKILL.src.md").read_text().replace("{years}", yrs).replace("{site}", SITE["url"]).replace("{table}", table); assert "{" not in re.sub(r"`[^`]*`", "", skill)
+(R / "SKILL.md").write_text(skill)
+buf = io.BytesIO()
+with zipfile.ZipFile(buf, "w", zipfile.ZIP_DEFLATED) as z:      # a fixed date: the same input gives the same zip
+    for name, body in [("SKILL.md", skill), ("figures.json", (R / "figures.json").read_text())] + [(f["do_file"], (R / f["do_file"]).read_text()) for f in F]:
+        i = zipfile.ZipInfo("aea-featured-graph/" + name, (2026, 1, 1, 0, 0, 0)); i.compress_type = zipfile.ZIP_DEFLATED; i.external_attr = 0o644 << 16; z.writestr(i, body)
+(R / "aea-featured-graph.zip").write_bytes(buf.getvalue())
+link = lambda u, t: f'<a href="{e(u)}" target="_blank" rel="noopener">{t}</a>'
+ZH = json.loads((C / "zh.json").read_text()); page = (C / "page.html").read_text()
+NZ = {c["id"]: json.loads((C / "notes_zh" / f'{c["id"]}.json').read_text()) for c in charts}
+for f in F:
+    n = json.loads((C / "notes" / f'{f["id"]}.json').read_text()); z = NZ[f["id"]]
+    assert set(n) == set(z) and len(n["why"]) == len(z["why"]) and bool(n["differs"]) == bool(z["differs"]), f["id"]
+assert len({z["title"] for z in NZ.values()}) == len(F) and set(ZH["types"]) == set(ORDER)
+
+
+def card(f, zh):
+    s, root, n = (lambda x: ZH["cards"][x]) if zh else (lambda x: x), "../" if zh else "", NZ[f["id"]] if zh else {"title": f["title"], "message": f["answers"], "why": f["why_it_works"], "change": f["change_first"], "differs": f["differs_from_original"]}
+    kind = ZH["types"][f["type"]] if zh else f["type_name"]
+    pack = "".join(" · " + link(u, s("Authors' replication package")) for u in f["replication_package"][:1])
+    cite = e(f["citation"]) + " " + link(f["doi"], e(f["doi"].replace("https://doi.org/", "doi:")))
+    words = " ".join([n["title"], n["message"], kind, f["title"], f["type_name"], f["aea_title"], f["citation"], f["id"]]).lower()
+    differs = f"""<p class="chg"><b>{s("Not as in the original:")}</b> {e(n["differs"])}</p>""" if n["differs"] else ""
+    return f'''<article class="fig" id="f{f["id"]}" data-t="{f["type"]}" data-y="{f["list_year"]}" data-w="{e(words)}">
+<div class="pic"><img src="{root}png/{f["id"]}.png" alt="{e(n["title"])}{s(", drawn with made-up data")}" loading="lazy" width="650"></div>
+<div class="txt"><p class="kind">{e(kind)} · {s("AEA list of")} {f["list_year"]}</p>
+<h2 class="t"><a href="#f{f["id"]}">{e(n["title"])}</a></h2>
+<p>{e(n["message"])}</p>
+<ul>{"".join(f"<li>{e(w)}</li>" for w in n["why"])}</ul>
+<p class="chg"><b>{s("Change first:")}</b> {e(n["change"])}</p>{differs}
+<p class="cite"><b>{s("Design after")} {e(f["figure"])}{s(" of")}</b> {cite}<br>{link(f["aea_page"], s("Original chart at the AEA"))}{pack}</p></div>
+<details class="code"><summary>{s("Stata code")}</summary><div class="bar"><button type="button" class="copy">{s("Copy")}</button><a href="{root}{f["do_file"]}" download>{s("Download")} {f["id"]}.do</a></div><pre><code>{e((R / f["do_file"]).read_text())}</code></pre></details>
+</article>'''
+
+
+def write(zh):
+    out = page
+    if zh:
+        for a, b in ZH["page"]:      # the English sentence of page.html, then the Chinese one
+            assert out.count(a) == 1, (out.count(a), a); out = out.replace(a, b)
+    opts = "".join(f'<button type="button" class="chip" data-t="{t["slug"]}" aria-pressed="false">{e(ZH["types"][t["slug"]] if zh else t["name"])} <i>{len(t["figures"])}</i></button>' for t in types)
+    s = (lambda x: ZH["cards"][x]) if zh else (lambda x: x)
+    for k, v in {"NAME": e(SITE["name"]), "TAGLINE": e(SITE["tagline_zh" if zh else "tagline"]), "TITLE": e(SITE["tagline_zh" if zh else "tagline"].rstrip(".。")), "SELF": SITE["url"] + ("zh/" if zh else ""), "URL": SITE["url"], "ROOT": "../" if zh else "", "LANG": "zh-CN" if zh else "en",
+                 "OTHER": "../" if zh else "zh/", "OTHERLANG": "en" if zh else "zh-CN", "OTHERNAME": "English" if zh else "中文", "N": str(len(F)), "YEARS": yrs.replace(" to ", " 至 ") if zh else yrs, "CHIPS": opts,
+                 "ONE": s(" figure"), "MANY": s(" figures"), "COPY": s("Copy"), "COPIED": s("Copied"), "PRESS": s("Press Ctrl+C"),
+                 "YOPTS": "".join(f"<option>{y}</option>" for y in sorted({f["list_year"] for f in F}, reverse=True)), "ZIP_KB": f"{len(buf.getvalue()) / 1000:.0f}"}.items():
+        out = out.replace("{{" + k + "}}", v)
+    assert not re.search(r"\{\{(?!CARDS)[A-Z]", out); out = out.replace("{{CARDS}}", "\n".join(card(f, zh) for f in F))
+    (R / ("zh/index.html" if zh else "index.html")).write_text(out); return out
+
+
+(R / "zh").mkdir(exist_ok=True)
+print(f"built {len(F)} figures in {len(types)} types; pages {len(write(False)) / 1000:.0f} and {len(write(True)) / 1000:.0f} KB, zip {len(buf.getvalue()) / 1000:.0f} KB")

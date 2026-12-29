@@ -1,0 +1,12 @@
+{
+ "id": "2026-10",
+ "title": "Event study for all, then split two ways",
+ "message": "Does the average effect hide differences between periods or between groups?",
+ "why": [
+  "The average stands alone on top, so it is read first.",
+  "The two panels below split the same estimate and keep the same time axis.",
+  "Dark dots on paler intervals keep the estimates visible where the intervals overlap."
+ ],
+ "change": "Bring one row per series and period, and set which series belong to which panel in the foreach line.",
+ "differs": "The groups in the third panel stand further apart than in the original, so that fewer intervals overlap."
+}

@@ -1,0 +1,12 @@
+{
+ "id": "2025-04",
+ "title": "Estimates on the left, group averages on the right",
+ "message": "Does the estimated effect come from the treated group or from the comparison group?",
+ "why": [
+  "Each row shows one outcome twice, as estimates and as the averages behind them.",
+  "The vertical line marks the last year before the policy, where the two groups meet.",
+  "Both estimate panels have one scale."
+ ],
+ "change": "Put the group averages and the estimates in block 1, one row per outcome and year.",
+ "differs": "The panels on the right start in the same year as those on the left; in the original they start one year later."
+}

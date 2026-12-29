@@ -1,0 +1,12 @@
+{
+ "id": "2025-09",
+ "title": "Monthly line in a pale band with grey period blocks",
+ "message": "How does an estimate move over many years, and how sure is it?",
+ "why": [
+  "One dark line in a pale band keeps the estimate and its range apart.",
+  "Grey blocks behind the line mark periods such as recessions without extra words.",
+  "A light grid in both directions helps to read off dates and values."
+ ],
+ "change": "Put in your monthly estimates with the ends of the band, then the first and last month of each grey block.",
+ "differs": "The grid lies under the band and stops at the frame; in the original it runs on top and past the frame."
+}

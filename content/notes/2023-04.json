@@ -1,0 +1,12 @@
+{
+ "id": "2023-04",
+ "title": "Bubble scatter with names and a key for size",
+ "message": "Where does each unit stand on two measures, and how much does it weigh in the total?",
+ "why": [
+  "The name stands beside each bubble in the colour of its region.",
+  "The area shows the weight, and a key with three circles tells how to read it.",
+  "Small and large units can be compared in one picture."
+ ],
+ "change": "Put your units in block 1, with a clock position for each name so that names do not touch.",
+ "differs": "The paler bubble for a union of countries is left out; the font has serifs but is not the journal's."
+}

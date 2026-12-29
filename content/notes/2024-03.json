@@ -1,0 +1,12 @@
+{
+ "id": "2024-03",
+ "title": "Circles on plain spikes with joint tests printed",
+ "message": "Are the estimates jointly zero before the reform, and jointly different from zero after it?",
+ "why": [
+  "The two p-values stand above the periods they test.",
+  "Plain spikes without caps keep many intervals light.",
+  "The dashed lines cross at the base period."
+ ],
+ "change": "Put your estimates and standard errors in block 1, and take the two p-values from joint tests after your own regression.",
+ "differs": "The p-values stand clear of the intervals; in the original one of them touches an interval."
+}

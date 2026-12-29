@@ -1,0 +1,12 @@
+{
+ "id": "2025-05",
+ "title": "Dots with one fitted line on each side of an event",
+ "message": "Does the trend in the difference between two groups break at the event?",
+ "why": [
+  "The dots show every quarter, so the reader can judge how well the straight lines fit.",
+  "Both fitted lines run to the event line, so a jump and a change of slope can both be seen.",
+  "The difference is set to zero in the last quarter before the event."
+ ],
+ "change": "Change the base quarter; the fitted lines and the event line follow from it.",
+ "differs": "A little taller than the original, so that the text stays readable in a small picture."
+}

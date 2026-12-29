@@ -1,0 +1,12 @@
+{
+ "id": "2026-05",
+ "title": "Stacked layers below and above parity, log scale",
+ "message": "Which parts make up the gap between two groups, and how do they change?",
+ "why": [
+  "Layers go down from parity at 1, so the lower edge of the last layer is the total without the parts that raise it.",
+  "The log scale lets the parts add up.",
+  "Names stand in or beside the layers, and an arrow points at a thin one."
+ ],
+ "change": "Put in the parts in logs, those that lower the ratio apart from those that raise it, then move the names.",
+ "differs": ""
+}

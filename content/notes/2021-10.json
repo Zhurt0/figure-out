@@ -1,0 +1,12 @@
+{
+ "id": "2021-10",
+ "title": "Event paths: colour for group, fill for kind",
+ "message": "Do two groups part after an event, and does the gap depend on the kind of unit?",
+ "why": [
+  "Colour shows the group and filled or hollow markers show the kind, so four paths need only two codes.",
+  "The event is named beside the dashed line.",
+  "The long-run numbers with standard errors are printed in an empty corner."
+ ],
+ "change": "Bring b and se for the four series, and replace the long-run numbers in the corner with your own estimates.",
+ "differs": "The printed numbers have a white box, so that the grid line does not run through them."
+}

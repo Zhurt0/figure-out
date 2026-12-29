@@ -1,0 +1,12 @@
+{
+ "id": "2023-03",
+ "title": "Two groups side by side, circles and squares",
+ "message": "Does the effect appear only in the group that should be affected?",
+ "why": [
+  "The two groups stand slightly apart, so their intervals can be read in the same period.",
+  "Colour and marker both tell the groups apart.",
+  "The paler intervals keep the comparison group in the background."
+ ],
+ "change": "Put the estimates for both groups in block 1, one row per group and period.",
+ "differs": "The legend stands at the top left, where the made-up data leave room."
+}

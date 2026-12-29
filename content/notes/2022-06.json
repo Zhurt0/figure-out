@@ -1,0 +1,12 @@
+{
+ "id": "2022-06",
+ "title": "Regression discontinuity with the estimate printed",
+ "message": "Does the outcome jump at the cutoff, in two groups?",
+ "why": [
+  "Binned means show the data, and the two lines show the jump.",
+  "The estimate, its standard error and the bandwidth stand in the panel.",
+  "Both panels have the same y-axis."
+ ],
+ "change": "Put in your running variable and outcomes, and the bandwidths from your own estimation.",
+ "differs": "The estimate comes from a plain linear regression within the bandwidth, computed in the do-file."
+}

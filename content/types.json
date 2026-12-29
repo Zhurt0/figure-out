@@ -1,0 +1,130 @@
+{
+ "types": [
+  {
+   "slug": "event_study",
+   "name": "Event study with intervals",
+   "question": "Did the outcome move after the event, and was it flat before?",
+   "use_when": "Units are treated at a known date and you have several periods on both sides.",
+   "do_not_use_when": "Few periods before the event, or many units treated at different dates with a plain two-way fixed effects model behind the dots. Say which estimator you used."
+  },
+  {
+   "slug": "effect_path",
+   "name": "Effect by age or time since treatment",
+   "question": "How does an effect grow or fade, when there is no period before to show?",
+   "use_when": "Trials, programmes and exposure by year: one estimate for each age or year since the start.",
+   "do_not_use_when": "If you do have years before, show them: use the event study."
+  },
+  {
+   "slug": "event_lines",
+   "name": "Paths around an event, several groups",
+   "question": "Do groups or places take different paths after the same kind of event?",
+   "use_when": "The comparison between groups is the message and the event is the same for all.",
+   "do_not_use_when": "When the reader must judge each line's precision. With more than about seven lines, grey out all but one."
+  },
+  {
+   "slug": "series_shock",
+   "name": "Series around a dated shock",
+   "question": "What did the raw numbers do when the shock hit?",
+   "use_when": "The date is known, data are monthly or weekly, and the jump can be seen without a model.",
+   "do_not_use_when": "Slow changes or several shocks at once. The picture alone is not a causal estimate."
+  },
+  {
+   "slug": "series_trend",
+   "name": "Long trends, one or several groups",
+   "question": "How did a level, share or gap change over the years?",
+   "use_when": "Opening figure of a paper; two to six groups; long periods.",
+   "do_not_use_when": "More than six lines in one plot, or a claim about causes."
+  },
+  {
+   "slug": "synthetic",
+   "name": "Treated unit against a weighted comparison",
+   "question": "What would have happened to this one place without the policy?",
+   "use_when": "One or few treated places, a long period before, many places to draw on.",
+   "do_not_use_when": "A poor fit before the policy, or a short period before it."
+  },
+  {
+   "slug": "binscatter",
+   "name": "Binned scatter with a fit, by group",
+   "question": "What shape does the relation between two variables have?",
+   "use_when": "Many observations; you want to show the form and not only a slope.",
+   "do_not_use_when": "Small samples. Do not read the spread of the dots as the spread of the data."
+  },
+  {
+   "slug": "rd",
+   "name": "Regression discontinuity",
+   "question": "Does the outcome jump where a rule changes at a cutoff?",
+   "use_when": "Treatment depends on a score crossing a known cutoff that people cannot fine-tune.",
+   "do_not_use_when": "Few observations near the cutoff, or signs that people sort around it."
+  },
+  {
+   "slug": "threshold_density",
+   "name": "Distribution around a threshold",
+   "question": "Do people pile up at, or avoid, a certain value?",
+   "use_when": "Tax kinks, eligibility limits, social norms such as earning more than one's husband.",
+   "do_not_use_when": "Rounded values: heaps at round numbers look like behaviour."
+  },
+  {
+   "slug": "coef_groups",
+   "name": "Estimates by group or quartile",
+   "question": "For whom is the effect large?",
+   "use_when": "One effect estimated in a few groups that were chosen in advance.",
+   "do_not_use_when": "Many groups picked after seeing the data. Overlapping intervals do not prove that two effects are equal."
+  },
+  {
+   "slug": "bars",
+   "name": "Bars by group",
+   "question": "How large are a few group means or effects, and do they differ?",
+   "use_when": "Two to eight groups; the size counted from zero matters.",
+   "do_not_use_when": "Many periods, or when a small difference far from zero is the point. Bars must start at zero."
+  },
+  {
+   "slug": "quantile",
+   "name": "Effects along the distribution",
+   "question": "Is the gap or effect the same at the bottom and at the top?",
+   "use_when": "Outcomes such as wages where the mean hides the story.",
+   "do_not_use_when": "Small groups at the far ends. An effect on a quantile is not the effect on the person who was there."
+  },
+  {
+   "slug": "dose_profile",
+   "name": "Outcome along a dose, by group",
+   "question": "Does the outcome rise or fall with the amount, and does the slope differ by group?",
+   "use_when": "A few ordered levels on x: minutes, share of the year, number of children. Also two by two designs.",
+   "do_not_use_when": "Unordered categories, or levels with very few people."
+  },
+  {
+   "slug": "stacked_area",
+   "name": "Stacked areas",
+   "question": "What is a total made of, and how does the mix change?",
+   "use_when": "Parts add up to a whole and change slowly; three to six parts.",
+   "do_not_use_when": "When the reader must follow a middle layer closely: its base moves. Use lines."
+  },
+  {
+   "slug": "cdf",
+   "name": "Cumulative distributions",
+   "question": "Where in the distribution do two groups differ?",
+   "use_when": "Trials and two-group comparisons where no bin width should be chosen.",
+   "do_not_use_when": "Readers who only need the mean, or more than three groups."
+  },
+  {
+   "slug": "raincloud",
+   "name": "Dots, box and density together",
+   "question": "What do the answers really look like: spread, heaps, tails?",
+   "use_when": "Surveys and small samples with a few groups.",
+   "do_not_use_when": "Large registers: dots merge, and single people may not be shown."
+  },
+  {
+   "slug": "labelled_scatter",
+   "name": "Scatter with named points",
+   "question": "How do places compare on two measures, and which one is where?",
+   "use_when": "Countries, municipalities or industries that readers know by name.",
+   "do_not_use_when": "Names of single firms or people. More than about a hundred points."
+  },
+  {
+   "slug": "map",
+   "name": "Map",
+   "question": "Where is it?",
+   "use_when": "The place itself explains the result: a canal, a border, a coast.",
+   "do_not_use_when": "When the message is a ranking or a relation. Large empty areas catch the eye."
+  }
+ ]
+}

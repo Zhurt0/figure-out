@@ -1,0 +1,12 @@
+{
+ "id": "2022-09",
+ "title": "Index with a band that is not symmetric",
+ "message": "How has an estimate moved since the first year, and how sure is each value?",
+ "why": [
+  "The band is light and lies behind the line, so the estimates are read first.",
+  "The very wide interval in one year is shown in full and not cut.",
+  "Dots mark the years that are measured; the line between them is only a guide."
+ ],
+ "change": "Divide the estimate and both ends of its interval by the estimate in the first year.",
+ "differs": ""
+}

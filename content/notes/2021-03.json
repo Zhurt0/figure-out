@@ -1,0 +1,12 @@
+{
+ "id": "2021-03",
+ "title": "Two sources over centuries with an open break",
+ "message": "How has a share moved over centuries when no single source covers them all?",
+ "why": [
+  "The two sources have their own shade and are not joined, so the reader sees where the source changes.",
+  "Both have a value in the decade where they meet, which shows how far they differ.",
+  "Only light horizontal lines stand behind the data."
+ ],
+ "change": "Change the names of the two sources and the range of years.",
+ "differs": "A title was added to the y axis; the original has none. The original is set in the journal's serif font."
+}

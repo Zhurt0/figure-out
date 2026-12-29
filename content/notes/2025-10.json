@@ -1,0 +1,12 @@
+{
+ "id": "2025-10",
+ "title": "Five lines named at their right ends",
+ "message": "How do several units move over the weeks of one season?",
+ "why": [
+  "Each line has its own colour and dash.",
+  "The name stands at the end of the line, so the eye does not go back to a legend.",
+  "The y axis starts near the lowest value, which makes the moves visible."
+ ],
+ "change": "Put in one variable per unit, ordered by the last value from high to low, and the names in the same order.",
+ "differs": "The dash and dot line has long and short dashes instead."
+}

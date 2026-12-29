@@ -1,0 +1,12 @@
+{
+ "id": "2021-04",
+ "title": "Actual and counterfactual series, arrows split the rise",
+ "message": "How much of the rise since a base year comes from one part of the total?",
+ "why": [
+  "Both series meet in the base year, so the gap after it is the contribution of the part held fixed.",
+  "The arrows at the right turn that gap into two numbers that add up to the whole rise.",
+  "Filled circles and hollow squares keep the series apart without colour."
+ ],
+ "change": "Change the base year; the fixed series, the arrows and their numbers follow from it.",
+ "differs": "The arrows have filled heads. The original is set in the journal's serif font."
+}

@@ -1,0 +1,12 @@
+{
+ "id": "2025-03",
+ "title": "Sorted bars with names and values inside",
+ "message": "Which of many groups has the highest share, and by how much?",
+ "why": [
+  "Each bar carries its own name and value, so there is no legend and no tilted text.",
+  "The bars are sorted, so the order is the message.",
+  "The bars are pale, so the black intervals and the text stand out."
+ ],
+ "change": "Put in your shares, and the name of each group as up to four short words in w1 to w4.",
+ "differs": ""
+}

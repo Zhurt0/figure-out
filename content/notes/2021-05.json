@@ -1,0 +1,12 @@
+{
+ "id": "2021-05",
+ "title": "Binned distribution with a fit on each side of a threshold",
+ "message": "Is there a jump in the distribution at a threshold?",
+ "why": [
+  "Dots show the raw share in each narrow bin.",
+  "The smooth line is fitted apart on each side, so a jump is not smoothed away.",
+  "Units exactly at the threshold are shown both in and out."
+ ],
+ "change": "Put in one row per unit with the variable and the kind of unit, then set the threshold and the width of a bin.",
+ "differs": ""
+}

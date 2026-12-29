@@ -1,0 +1,12 @@
+{
+ "id": "2026-06",
+ "title": "Two groups beside three states, change since the start",
+ "message": "How did two groups fare after a shock, and into which states did people move?",
+ "why": [
+  "The three lines on the right sum to zero, so a loss in one state shows up as a gain in another.",
+  "Lines differ in pattern as well as colour, so the figure can be printed in black and white.",
+  "The drop is so sharp that it needs no event line."
+ ],
+ "change": "Change the names of the groups and states, and check that zero is the same starting month in all series.",
+ "differs": ""
+}

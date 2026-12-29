@@ -1,0 +1,12 @@
+{
+ "id": "2025-08",
+ "title": "Effects by age in four panels on one scale",
+ "message": "At which age does an effect appear, and is it the same for each programme and sample?",
+ "why": [
+  "All four panels have the same scale, so sizes can be compared at a glance.",
+  "The grey band shows the uncertainty without hiding the joined dots.",
+  "A thin zero line lies over the band, so it is clear where the band includes zero."
+ ],
+ "change": "Bring one row per panel and age, and set the y labels and range to fit your numbers.",
+ "differs": ""
+}

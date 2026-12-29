@@ -1,0 +1,12 @@
+{
+ "id": "2026-03",
+ "title": "Event study with three groups side by side",
+ "message": "How does the effect develop over time in three groups at once?",
+ "why": [
+  "Each group sits slightly beside the others within a year, so the intervals do not cover one another.",
+  "Colour and marker shape both tell the groups apart.",
+  "A single coloured line separates the years before from the years after."
+ ],
+ "change": "Bring one row per group and period with b, lo and hi, and set the base period to b = 0 without an interval.",
+ "differs": ""
+}

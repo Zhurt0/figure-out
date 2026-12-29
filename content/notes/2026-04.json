@@ -1,0 +1,12 @@
+{
+ "id": "2026-04",
+ "title": "Binned means on a log axis, slopes in the legend",
+ "message": "Is the slope between two variables steeper in one group than in another?",
+ "why": [
+  "The slope and its standard error stand in the legend beside the name of the group.",
+  "The y-axis is in logs but its labels are plain numbers.",
+  "Colour and marker shape both differ, so the groups can be told apart where they overlap."
+ ],
+ "change": "Put in your variables, and choose y-axis labels that are evenly spaced in logs in the local ylab.",
+ "differs": "The x-axis has a title; the original has none."
+}

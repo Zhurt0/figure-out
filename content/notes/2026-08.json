@@ -1,0 +1,12 @@
+{
+ "id": "2026-08",
+ "title": "Effects by quantile for five groups with pale bands",
+ "message": "Is the gap larger at the bottom or at the top of the distribution?",
+ "why": [
+  "Colour and marker both differ between the groups.",
+  "The bands are see-through and lie behind all lines, so they may overlap.",
+  "The zero line is black and the grid is grey, so the reference is easy to find."
+ ],
+ "change": "Put in one row per quantile and group with the estimate and the ends of its interval, then the group names.",
+ "differs": "The legend stands at the lower left, where the made-up lines leave room; in the original it is at the lower right."
+}

@@ -1,0 +1,12 @@
+{
+ "id": "2022-10",
+ "title": "Raw months and smooth lines around a dated law",
+ "message": "Did a monthly series change when a law was proposed, signed and put in force?",
+ "why": [
+  "The raw values stay visible behind the smooth lines, so the noise can be judged.",
+  "Three dashed lines carry the names of the steps on the plot.",
+  "Dots and crosses, solid and dashed lines tell the series apart without colour."
+ ],
+ "change": "Bring one row per month with the two series, and set the three dates and the bandwidth of the smooth lines.",
+ "differs": ""
+}

@@ -1,0 +1,12 @@
+{
+ "id": "2024-05",
+ "title": "Dots, box and half a density for each question",
+ "message": "How do single answers spread, and where do the mean and the median lie?",
+ "why": [
+  "Each answer is a dot, so heaps at round numbers can be seen.",
+  "The box and the cross give quartiles, median and mean at one glance.",
+  "A second panel with its own scale shows the long tail without pressing the others flat."
+ ],
+ "change": "Put your answers and groups in block 1, then set the ends of the two scales and the bandwidths in block 2.",
+ "differs": ""
+}

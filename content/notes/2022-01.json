@@ -1,0 +1,12 @@
+{
+ "id": "2022-01",
+ "title": "Two measures side by side for the same two groups",
+ "message": "Do two groups part in the same way on a wide and on a narrow measure?",
+ "why": [
+  "Each group keeps its shade and its marker in both panels.",
+  "Each panel has its own scale, so small changes in the smaller measure can be seen.",
+  "Hollow markers show every survey year without hiding the line."
+ ],
+ "change": "Change the y labels of each panel, and tell the reader that the scales differ and do not start at zero.",
+ "differs": "The original is set in the journal's serif font."
+}

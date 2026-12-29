@@ -1,0 +1,12 @@
+{
+ "id": "2021-09",
+ "title": "Joined estimates in a grey band with an outline",
+ "message": "How does the effect move from period to period, and when is it different from zero?",
+ "why": [
+  "The band closes to a point in the base year, so the reader sees what all else is compared with.",
+  "The dotted lines lie on the band and stay visible.",
+  "Small ticks show every period, but only a few years are written out."
+ ],
+ "change": "Put your years, estimates and interval ends in block 1, and set the base year.",
+ "differs": ""
+}

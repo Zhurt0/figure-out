@@ -1,0 +1,12 @@
+{
+ "id": "2022-02",
+ "title": "Actual series above, expected series below",
+ "message": "How did a series and the expectations about it move around two dates?",
+ "why": [
+  "The panels share one time axis, and the red lines are at the same dates in both.",
+  "Line pattern and colour both differ, so close series can be told apart.",
+  "White legend boxes lie inside the empty upper left corners."
+ ],
+ "change": "Bring one row per month with your series, and set the two dates in the local dates.",
+ "differs": "The font is Times, not the journal's own serif font."
+}

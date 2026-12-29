@@ -1,0 +1,12 @@
+{
+ "id": "2026-07",
+ "title": "Effect in one group, and its gap to the other",
+ "message": "Is the effect in one group also different from the effect in the other group?",
+ "why": [
+  "The left panel shows the effect itself and the right panel tests the difference between groups.",
+  "Pale spikes without caps let the joined markers stand in front.",
+  "The dashed red zero line shows the reference at every year."
+ ],
+ "change": "Bring one row per panel and year, and set the base year in the local base.",
+ "differs": "Both panels have exactly the same y scale; in the original the scales differ slightly."
+}

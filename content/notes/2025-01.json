@@ -1,0 +1,12 @@
+{
+ "id": "2025-01",
+ "title": "Six small panels with the same comparison line",
+ "message": "How does each group compare with one common comparison group over a long time?",
+ "why": [
+  "The same comparison line and the same scale stand in all panels, so panels can be compared.",
+  "Points show which years were measured: every ten years first, every year later.",
+  "Crosses mark points that rest on few observations."
+ ],
+ "change": "Put in your panels, years and rates, and set the rule that marks points with few observations.",
+ "differs": ""
+}

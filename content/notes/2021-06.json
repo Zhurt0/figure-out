@@ -1,0 +1,12 @@
+{
+ "id": "2021-06",
+ "title": "One estimate and interval per quartile",
+ "message": "Does the effect grow or shrink from the lowest to the highest quartile of a group variable?",
+ "why": [
+  "One dot and one interval per quartile, and nothing else.",
+  "The interval is in another colour than the dot, so both are seen where they meet.",
+  "A solid zero line shows at once which intervals reach zero."
+ ],
+ "change": "Put in your four estimates and intervals, and set the y-axis labels to your range.",
+ "differs": ""
+}

@@ -1,0 +1,12 @@
+{
+ "id": "2023-09",
+ "title": "Outcome along a dose for three groups, zero line on top",
+ "message": "Does the outcome move with the dose, and does it do so equally in all groups?",
+ "why": [
+  "The red line at zero shows at once that all values lie below the expectation.",
+  "Each group has its own colour and its own marker, so it also reads in grey.",
+  "Points stand at the mean dose of their step, not at even distances."
+ ],
+ "change": "Put the group means and mean doses in block 1 and the names of the groups in block 2.",
+ "differs": ""
+}

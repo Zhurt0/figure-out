@@ -1,0 +1,12 @@
+{
+ "id": "2023-07",
+ "title": "Outcome along a dose, three groups in two panels",
+ "message": "How does the outcome change with the dose, and do the groups part in one setting but not in the other?",
+ "why": [
+  "The same groups keep the same colour and marker in both panels.",
+  "Bands are one pale grey for all groups, so the lines stay in front.",
+  "The y-axis runs from 0 to 1 in both panels, and one legend serves both."
+ ],
+ "change": "Put in your means and intervals per dose, group and panel, and set the x-axis labels to your doses.",
+ "differs": ""
+}

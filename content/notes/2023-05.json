@@ -1,0 +1,12 @@
+{
+ "id": "2023-05",
+ "title": "Two directions of a change, two groups in each panel",
+ "message": "Does a change in one direction affect one group more than the other, and does the opposite change do the same?",
+ "why": [
+  "Both panels have the same axes, so the two directions can be compared at a glance.",
+  "Each panel title says which difference is shown.",
+  "Colour and marker both tell the groups apart, and each panel has its own legend."
+ ],
+ "change": "Put the estimates in block 1, one row per panel, group and period, and rewrite the panel titles.",
+ "differs": "The period labels are a little smaller, so that they do not touch."
+}

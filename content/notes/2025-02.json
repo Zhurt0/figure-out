@@ -1,0 +1,12 @@
+{
+ "id": "2025-02",
+ "title": "Ratio as dots above its two parts, three event lines",
+ "message": "When a ratio jumps at an event, which of its two parts moved?",
+ "why": [
+  "The upper panel shows the ratio and the lower one shows its two parts over the same weeks.",
+  "The three event lines differ in pattern as well as colour and carry their dates on the plot.",
+  "Zero has the same height on both y axes of the lower panel."
+ ],
+ "change": "Change the three event dates and their texts, then the two scales of the lower panel.",
+ "differs": "The third event line has a long and a short dash in place of dash and dot, and the two line names are coloured."
+}

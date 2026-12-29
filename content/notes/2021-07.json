@@ -1,0 +1,12 @@
+{
+ "id": "2021-07",
+ "title": "Paired bars above and below zero, two groups",
+ "message": "Where did each group gain and lose, and was the change larger for one group?",
+ "why": [
+  "Gains go up and losses go down from one zero line.",
+  "The two groups stand side by side in a dark and a light shade of one colour, so they also part in grey print.",
+  "Small intervals sit on the bar ends."
+ ],
+ "change": "Put in your means and intervals, and the names of your categories in the local acts.",
+ "differs": ""
+}

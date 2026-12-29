@@ -1,0 +1,12 @@
+{
+ "id": "2021-01",
+ "title": "Two outcomes on one plot with trend breaks in boxes",
+ "message": "When does each of two outcomes leave its earlier trend, and by how much per period?",
+ "why": [
+  "Grey filled and white circles keep the two outcomes apart without colour.",
+  "Vertical lines mark the base period, the first treated period and the start.",
+  "Each box gives the trend breaks and points with an arrow to its own line."
+ ],
+ "change": "Put your estimates and intervals for both outcomes in block 1, and your own trend breaks in the boxes.",
+ "differs": "The boxes stay inside the plot instead of covering the axis, their headings are bold, all period labels stand on one line, and the panel title is left out."
+}

@@ -1,0 +1,12 @@
+{
+ "id": "2024-08",
+ "title": "Effects by year with start and stop marked",
+ "message": "Does the effect last after the programme has stopped?",
+ "why": [
+  "Dashed lines with text on the plot show when the programme starts and stops.",
+  "The two panels repeat the same test with another comparison, and have the same time axis.",
+  "Red dots on green intervals keep the estimate apart from its interval."
+ ],
+ "change": "Bring one row per panel and year, and set the places and texts of the two dashed lines.",
+ "differs": ""
+}

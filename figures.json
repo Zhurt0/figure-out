@@ -1,0 +1,1670 @@
+{
+ "name": "aea-featured-graph",
+ "site": "https://zhurt0.github.io/figure-out/",
+ "data": "All data in the do-files are made up.",
+ "rights": "The do-files are our own code. The published charts belong to the AEA and the authors: follow the links, do not copy them. Cite the paper whose design you follow.",
+ "types": [
+  {
+   "slug": "event_study",
+   "name": "Event study with intervals",
+   "question": "Did the outcome move after the event, and was it flat before?",
+   "use_when": "Units are treated at a known date and you have several periods on both sides.",
+   "do_not_use_when": "Few periods before the event, or many units treated at different dates with a plain two-way fixed effects model behind the dots. Say which estimator you used.",
+   "figures": [
+    "2026-01",
+    "2026-03",
+    "2026-10",
+    "2025-04",
+    "2025-06",
+    "2024-01",
+    "2024-03",
+    "2024-09",
+    "2024-10",
+    "2023-03",
+    "2023-05",
+    "2021-01",
+    "2021-09"
+   ]
+  },
+  {
+   "slug": "effect_path",
+   "name": "Effect by age or time since treatment",
+   "question": "How does an effect grow or fade, when there is no period before to show?",
+   "use_when": "Trials, programmes and exposure by year: one estimate for each age or year since the start.",
+   "do_not_use_when": "If you do have years before, show them: use the event study.",
+   "figures": [
+    "2026-07",
+    "2025-08",
+    "2024-08"
+   ]
+  },
+  {
+   "slug": "event_lines",
+   "name": "Paths around an event, several groups",
+   "question": "Do groups or places take different paths after the same kind of event?",
+   "use_when": "The comparison between groups is the message and the event is the same for all.",
+   "do_not_use_when": "When the reader must judge each line's precision. With more than about seven lines, grey out all but one.",
+   "figures": [
+    "2024-06",
+    "2023-02",
+    "2021-10"
+   ]
+  },
+  {
+   "slug": "series_shock",
+   "name": "Series around a dated shock",
+   "question": "What did the raw numbers do when the shock hit?",
+   "use_when": "The date is known, data are monthly or weekly, and the jump can be seen without a model.",
+   "do_not_use_when": "Slow changes or several shocks at once. The picture alone is not a causal estimate.",
+   "figures": [
+    "2026-06",
+    "2025-02",
+    "2025-05",
+    "2024-04",
+    "2022-02",
+    "2022-10"
+   ]
+  },
+  {
+   "slug": "series_trend",
+   "name": "Long trends, one or several groups",
+   "question": "How did a level, share or gap change over the years?",
+   "use_when": "Opening figure of a paper; two to six groups; long periods.",
+   "do_not_use_when": "More than six lines in one plot, or a claim about causes.",
+   "figures": [
+    "2025-01",
+    "2025-09",
+    "2025-10",
+    "2023-01",
+    "2023-10",
+    "2022-01",
+    "2022-03",
+    "2022-04",
+    "2022-09",
+    "2021-03",
+    "2021-04"
+   ]
+  },
+  {
+   "slug": "synthetic",
+   "name": "Treated unit against a weighted comparison",
+   "question": "What would have happened to this one place without the policy?",
+   "use_when": "One or few treated places, a long period before, many places to draw on.",
+   "do_not_use_when": "A poor fit before the policy, or a short period before it.",
+   "figures": [
+    "2022-05"
+   ]
+  },
+  {
+   "slug": "binscatter",
+   "name": "Binned scatter with a fit, by group",
+   "question": "What shape does the relation between two variables have?",
+   "use_when": "Many observations; you want to show the form and not only a slope.",
+   "do_not_use_when": "Small samples. Do not read the spread of the dots as the spread of the data.",
+   "figures": [
+    "2026-04",
+    "2022-07",
+    "2021-08"
+   ]
+  },
+  {
+   "slug": "rd",
+   "name": "Regression discontinuity",
+   "question": "Does the outcome jump where a rule changes at a cutoff?",
+   "use_when": "Treatment depends on a score crossing a known cutoff that people cannot fine-tune.",
+   "do_not_use_when": "Few observations near the cutoff, or signs that people sort around it.",
+   "figures": [
+    "2025-07",
+    "2024-07",
+    "2022-06"
+   ]
+  },
+  {
+   "slug": "threshold_density",
+   "name": "Distribution around a threshold",
+   "question": "Do people pile up at, or avoid, a certain value?",
+   "use_when": "Tax kinks, eligibility limits, social norms such as earning more than one's husband.",
+   "do_not_use_when": "Rounded values: heaps at round numbers look like behaviour.",
+   "figures": [
+    "2021-05"
+   ]
+  },
+  {
+   "slug": "coef_groups",
+   "name": "Estimates by group or quartile",
+   "question": "For whom is the effect large?",
+   "use_when": "One effect estimated in a few groups that were chosen in advance.",
+   "do_not_use_when": "Many groups picked after seeing the data. Overlapping intervals do not prove that two effects are equal.",
+   "figures": [
+    "2026-09",
+    "2021-06"
+   ]
+  },
+  {
+   "slug": "bars",
+   "name": "Bars by group",
+   "question": "How large are a few group means or effects, and do they differ?",
+   "use_when": "Two to eight groups; the size counted from zero matters.",
+   "do_not_use_when": "Many periods, or when a small difference far from zero is the point. Bars must start at zero.",
+   "figures": [
+    "2026-02",
+    "2025-03",
+    "2021-02",
+    "2021-07"
+   ]
+  },
+  {
+   "slug": "quantile",
+   "name": "Effects along the distribution",
+   "question": "Is the gap or effect the same at the bottom and at the top?",
+   "use_when": "Outcomes such as wages where the mean hides the story.",
+   "do_not_use_when": "Small groups at the far ends. An effect on a quantile is not the effect on the person who was there.",
+   "figures": [
+    "2026-08"
+   ]
+  },
+  {
+   "slug": "dose_profile",
+   "name": "Outcome along a dose, by group",
+   "question": "Does the outcome rise or fall with the amount, and does the slope differ by group?",
+   "use_when": "A few ordered levels on x: minutes, share of the year, number of children. Also two by two designs.",
+   "do_not_use_when": "Unordered categories, or levels with very few people.",
+   "figures": [
+    "2023-07",
+    "2023-08",
+    "2023-09"
+   ]
+  },
+  {
+   "slug": "stacked_area",
+   "name": "Stacked areas",
+   "question": "What is a total made of, and how does the mix change?",
+   "use_when": "Parts add up to a whole and change slowly; three to six parts.",
+   "do_not_use_when": "When the reader must follow a middle layer closely: its base moves. Use lines.",
+   "figures": [
+    "2026-05"
+   ]
+  },
+  {
+   "slug": "cdf",
+   "name": "Cumulative distributions",
+   "question": "Where in the distribution do two groups differ?",
+   "use_when": "Trials and two-group comparisons where no bin width should be chosen.",
+   "do_not_use_when": "Readers who only need the mean, or more than three groups.",
+   "figures": [
+    "2024-02"
+   ]
+  },
+  {
+   "slug": "raincloud",
+   "name": "Dots, box and density together",
+   "question": "What do the answers really look like: spread, heaps, tails?",
+   "use_when": "Surveys and small samples with a few groups.",
+   "do_not_use_when": "Large registers: dots merge, and single people may not be shown.",
+   "figures": [
+    "2024-05"
+   ]
+  },
+  {
+   "slug": "labelled_scatter",
+   "name": "Scatter with named points",
+   "question": "How do places compare on two measures, and which one is where?",
+   "use_when": "Countries, municipalities or industries that readers know by name.",
+   "do_not_use_when": "Names of single firms or people. More than about a hundred points.",
+   "figures": [
+    "2023-04",
+    "2023-06"
+   ]
+  },
+  {
+   "slug": "map",
+   "name": "Map",
+   "question": "Where is it?",
+   "use_when": "The place itself explains the result: a canal, a border, a coast.",
+   "do_not_use_when": "When the message is a ranking or a relation. Large empty areas catch the eye.",
+   "figures": [
+    "2022-08"
+   ]
+  }
+ ],
+ "figures": [
+  {
+   "id": "2026-01",
+   "type": "event_study",
+   "type_name": "Event study with intervals",
+   "title": "Event study with two marked base periods",
+   "answers": "Did the outcome move after the event, and was it flat before?",
+   "why_it_works": [
+    "Hollow circles let the interval behind them be seen.",
+    "Both base periods stand at zero without an interval, so a reader sees what the rest is compared with.",
+    "One number in the empty corner sums up the effect."
+   ],
+   "change_first": "Put your estimates in t, b, lo and hi, and give the base periods b = 0 with no interval.",
+   "differs_from_original": "",
+   "do_file": "do/2026-01.do",
+   "list_year": 2026,
+   "aea_title": "The hidden social costs of cancer",
+   "aea_page": "https://www.aeaweb.org/research/chart/health-shocks-prompt-crime",
+   "figure": "Figure 1",
+   "citation": "Andersen, Steffen, Elin Colmsjö, Gianpaolo Parise, and Kim Peijnenburg. 2026. \"Breaking Bad: How Health Shocks Prompt Crime.\" American Economic Journal: Applied Economics 18 (1): 88–119.",
+   "doi": "https://doi.org/10.1257/app.20220769",
+   "replication_package": [
+    "https://doi.org/10.3886/E198861"
+   ]
+  },
+  {
+   "id": "2026-02",
+   "type": "bars",
+   "type_name": "Bars by group",
+   "title": "Hanging bars in two panels, tests printed below",
+   "answers": "Is the loss larger for one group than for the other, and does that hold after both kinds of event?",
+   "why_it_works": [
+    "Losses hang down from a red zero line, so the sign is seen before any number is read.",
+    "The difference between the two bars, its F statistic and its p-value stand right under them.",
+    "The tests across panels stand below the axis, away from the bars."
+   ],
+   "change_first": "Put in your four estimates and standard errors; if they come from one regression, replace the test by your own from test or lincom.",
+   "differs_from_original": "",
+   "do_file": "do/2026-02.do",
+   "list_year": 2026,
+   "aea_title": "The effect of parental death on individual earnings",
+   "aea_page": "https://www.aeaweb.org/research/chart/parental-death-labor-market",
+   "figure": "Figure 2",
+   "citation": "Jensen, Mathias Fjællegaard, and Ning Zhang. 2026. \"Effects of Parental Death on Labor Market Outcomes.\" American Economic Review 116 (5): 1811–1836.",
+   "doi": "https://doi.org/10.1257/aer.20240432",
+   "replication_package": [
+    "https://doi.org/10.3886/E239029"
+   ]
+  },
+  {
+   "id": "2026-03",
+   "type": "event_study",
+   "type_name": "Event study with intervals",
+   "title": "Event study with three groups side by side",
+   "answers": "How does the effect develop over time in three groups at once?",
+   "why_it_works": [
+    "Each group sits slightly beside the others within a year, so the intervals do not cover one another.",
+    "Colour and marker shape both tell the groups apart.",
+    "A single coloured line separates the years before from the years after."
+   ],
+   "change_first": "Bring one row per group and period with b, lo and hi, and set the base period to b = 0 without an interval.",
+   "differs_from_original": "",
+   "do_file": "do/2026-03.do",
+   "list_year": 2026,
+   "aea_title": "Devolving power to local governments",
+   "aea_page": "https://www.aeaweb.org/research/chart/government-decentralizing-development-brazil",
+   "figure": "Panel A of Figure 6",
+   "citation": "Dahis, Ricardo, and Christiane Szerman. 2026. \"Decentralizing Development: The Economic Impacts of Government Splits.\" American Economic Journal: Applied Economics 18 (3): 220–253.",
+   "doi": "https://doi.org/10.1257/app.20240009",
+   "replication_package": [
+    "https://doi.org/10.3886/E209961"
+   ]
+  },
+  {
+   "id": "2026-04",
+   "type": "binscatter",
+   "type_name": "Binned scatter with a fit, by group",
+   "title": "Binned means on a log axis, slopes in the legend",
+   "answers": "Is the slope between two variables steeper in one group than in another?",
+   "why_it_works": [
+    "The slope and its standard error stand in the legend beside the name of the group.",
+    "The y-axis is in logs but its labels are plain numbers.",
+    "Colour and marker shape both differ, so the groups can be told apart where they overlap."
+   ],
+   "change_first": "Put in your variables, and choose y-axis labels that are evenly spaced in logs in the local ylab.",
+   "differs_from_original": "The x-axis has a title; the original has none.",
+   "do_file": "do/2026-04.do",
+   "list_year": 2026,
+   "aea_title": "Resource misallocation",
+   "aea_page": "https://www.aeaweb.org/research/chart/management-misallocation-mexico-us",
+   "figure": "Figure 3",
+   "citation": "Bloom, Nicholas, Leonardo Iacovone, Mariana Pereira-López, and John Van Reenen. 2026. \"Management and Misallocation in Mexico.\" American Economic Journal: Macroeconomics 18 (2): 429–456.",
+   "doi": "https://doi.org/10.1257/mac.20220034",
+   "replication_package": []
+  },
+  {
+   "id": "2026-05",
+   "type": "stacked_area",
+   "type_name": "Stacked areas",
+   "title": "Stacked layers below and above parity, log scale",
+   "answers": "Which parts make up the gap between two groups, and how do they change?",
+   "why_it_works": [
+    "Layers go down from parity at 1, so the lower edge of the last layer is the total without the parts that raise it.",
+    "The log scale lets the parts add up.",
+    "Names stand in or beside the layers, and an arrow points at a thin one."
+   ],
+   "change_first": "Put in the parts in logs, those that lower the ratio apart from those that raise it, then move the names.",
+   "differs_from_original": "",
+   "do_file": "do/2026-05.do",
+   "list_year": 2026,
+   "aea_title": "Measuring welfare",
+   "aea_page": "https://www.aeaweb.org/research/chart/race-economic-well-being-us",
+   "figure": "Figure 3",
+   "citation": "Brouillette, Jean-Félix, Charles I. Jones, and Peter J. Klenow. 2025. \"Race and Economic Well-Being in the United States.\" American Economic Review: Insights 7 (4): 429–446.",
+   "doi": "https://doi.org/10.1257/aeri.20240467",
+   "replication_package": [
+    "https://doi.org/10.3886/E212862"
+   ]
+  },
+  {
+   "id": "2026-06",
+   "type": "series_shock",
+   "type_name": "Series around a dated shock",
+   "title": "Two groups beside three states, change since the start",
+   "answers": "How did two groups fare after a shock, and into which states did people move?",
+   "why_it_works": [
+    "The three lines on the right sum to zero, so a loss in one state shows up as a gain in another.",
+    "Lines differ in pattern as well as colour, so the figure can be printed in black and white.",
+    "The drop is so sharp that it needs no event line."
+   ],
+   "change_first": "Change the names of the groups and states, and check that zero is the same starting month in all series.",
+   "differs_from_original": "",
+   "do_file": "do/2026-06.do",
+   "list_year": 2026,
+   "aea_title": "The effects of remote work on the disability employment gap",
+   "aea_page": "https://www.aeaweb.org/research/chart/work-from-home-disability",
+   "figure": "Figure 1",
+   "citation": "Bloom, Nicholas, Gordon B. Dahl, and Dan-Olof Rooth. 2026. \"Work from Home and Disability Employment.\" American Economic Review: Insights 8 (2): 179–195.",
+   "doi": "https://doi.org/10.1257/aeri.20240538",
+   "replication_package": [
+    "https://doi.org/10.3886/E228047"
+   ]
+  },
+  {
+   "id": "2026-07",
+   "type": "effect_path",
+   "type_name": "Effect by age or time since treatment",
+   "title": "Effect in one group, and its gap to the other",
+   "answers": "Is the effect in one group also different from the effect in the other group?",
+   "why_it_works": [
+    "The left panel shows the effect itself and the right panel tests the difference between groups.",
+    "Pale spikes without caps let the joined markers stand in front.",
+    "The dashed red zero line shows the reference at every year."
+   ],
+   "change_first": "Bring one row per panel and year, and set the base year in the local base.",
+   "differs_from_original": "Both panels have exactly the same y scale; in the original the scales differ slightly.",
+   "do_file": "do/2026-07.do",
+   "list_year": 2026,
+   "aea_title": "Technological change and the transformation of women's work in the twentieth century",
+   "aea_page": "https://www.aeaweb.org/research/chart/gender-biased-technological-change",
+   "figure": "Figure 4",
+   "citation": "Ager, Philipp, Marc Goñi, and Kjell G. Salvanes. 2026. \"Gender-Biased Technological Change: Milking Machines and the Exodus of Women from Farming.\" American Economic Review 116 (1): 246–286.",
+   "doi": "https://doi.org/10.1257/aer.20240167",
+   "replication_package": [
+    "https://doi.org/10.3886/E235542"
+   ]
+  },
+  {
+   "id": "2026-08",
+   "type": "quantile",
+   "type_name": "Effects along the distribution",
+   "title": "Effects by quantile for five groups with pale bands",
+   "answers": "Is the gap larger at the bottom or at the top of the distribution?",
+   "why_it_works": [
+    "Colour and marker both differ between the groups.",
+    "The bands are see-through and lie behind all lines, so they may overlap.",
+    "The zero line is black and the grid is grey, so the reference is easy to find."
+   ],
+   "change_first": "Put in one row per quantile and group with the estimate and the ends of its interval, then the group names.",
+   "differs_from_original": "The legend stands at the lower left, where the made-up lines leave room; in the original it is at the lower right.",
+   "do_file": "do/2026-08.do",
+   "list_year": 2026,
+   "aea_title": "Gender and income",
+   "aea_page": "https://www.aeaweb.org/research/chart/nonbinary-transgender-identities-earnings",
+   "figure": "Figure 1",
+   "citation": "Carpenter, Christopher S., Donn Feir, Krishna Pendakur, and Casey Warman. 2026. \"Nonbinary and Transgender Identities and Earnings: Evidence from a National Census.\" American Economic Review: Insights 8 (1): 36–52.",
+   "doi": "https://doi.org/10.1257/aeri.20240571",
+   "replication_package": []
+  },
+  {
+   "id": "2026-09",
+   "type": "coef_groups",
+   "type_name": "Estimates by group or quartile",
+   "title": "Effects by quartile in two panels, dots joined",
+   "answers": "Does the effect change from low to high along two different traits?",
+   "why_it_works": [
+    "Both panels have the same y-axis, so the two traits can be compared.",
+    "A thin line joins the dots, so the direction from low to high is seen.",
+    "Only the ends are named low and high; black is the only colour."
+   ],
+   "change_first": "Put in your estimates and intervals for both traits, and the two panel names.",
+   "differs_from_original": "The panel letters are left out.",
+   "do_file": "do/2026-09.do",
+   "list_year": 2026,
+   "aea_title": "The effects of tariffs on consumer credit terms",
+   "aea_page": "https://www.aeaweb.org/research/chart/consumer-credit-incidence-tariffs",
+   "figure": "Figure 9",
+   "citation": "Hankins, Kristine W., Morteza Momeni, and David Sovich. 2026. \"Consumer Credit and the Incidence of Tariffs: Evidence from the Auto Industry.\" American Economic Review 116 (2): 627–673.",
+   "doi": "https://doi.org/10.1257/aer.20230432",
+   "replication_package": [
+    "https://doi.org/10.3886/E231722"
+   ]
+  },
+  {
+   "id": "2026-10",
+   "type": "event_study",
+   "type_name": "Event study with intervals",
+   "title": "Event study for all, then split two ways",
+   "answers": "Does the average effect hide differences between periods or between groups?",
+   "why_it_works": [
+    "The average stands alone on top, so it is read first.",
+    "The two panels below split the same estimate and keep the same time axis.",
+    "Dark dots on paler intervals keep the estimates visible where the intervals overlap."
+   ],
+   "change_first": "Bring one row per series and period, and set which series belong to which panel in the foreach line.",
+   "differs_from_original": "The groups in the third panel stand further apart than in the original, so that fewer intervals overlap.",
+   "do_file": "do/2026-10.do",
+   "list_year": 2026,
+   "aea_title": "Unionization and wage inequality",
+   "aea_page": "https://www.aeaweb.org/research/chart/unions-wage-higher-education",
+   "figure": "Figure 2",
+   "citation": "Baker, Michael, Yosh Halberstam, Kory Kroft, Alexandre Mas, and Derek Messacar. 2026. \"The Impact of Unions on the Wage Distribution: Evidence from Higher Education.\" American Economic Review: Insights 8 (2): 196–213.",
+   "doi": "https://doi.org/10.1257/aeri.20240722",
+   "replication_package": [
+    "https://doi.org/10.3886/E234261"
+   ]
+  },
+  {
+   "id": "2025-01",
+   "type": "series_trend",
+   "type_name": "Long trends, one or several groups",
+   "title": "Six small panels with the same comparison line",
+   "answers": "How does each group compare with one common comparison group over a long time?",
+   "why_it_works": [
+    "The same comparison line and the same scale stand in all panels, so panels can be compared.",
+    "Points show which years were measured: every ten years first, every year later.",
+    "Crosses mark points that rest on few observations."
+   ],
+   "change_first": "Put in your panels, years and rates, and set the rule that marks points with few observations.",
+   "differs_from_original": "",
+   "do_file": "do/2025-01.do",
+   "list_year": 2025,
+   "aea_title": "The immigration–crime link",
+   "aea_page": "https://www.aeaweb.org/research/chart/incarceration-immigrants-us-born",
+   "figure": "Figure 1",
+   "citation": "Abramitzky, Ran, Leah Boustan, Elisa Jácome, Santiago Pérez, and Juan David Torres. 2024. \"Law-Abiding Immigrants: The Incarceration Gap between Immigrants and the US-Born, 1870–2020.\" American Economic Review: Insights 6 (4): 453–471.",
+   "doi": "https://doi.org/10.1257/aeri.20230459",
+   "replication_package": [
+    "https://doi.org/10.3886/E197981"
+   ]
+  },
+  {
+   "id": "2025-02",
+   "type": "series_shock",
+   "type_name": "Series around a dated shock",
+   "title": "Ratio as dots above its two parts, three event lines",
+   "answers": "When a ratio jumps at an event, which of its two parts moved?",
+   "why_it_works": [
+    "The upper panel shows the ratio and the lower one shows its two parts over the same weeks.",
+    "The three event lines differ in pattern as well as colour and carry their dates on the plot.",
+    "Zero has the same height on both y axes of the lower panel."
+   ],
+   "change_first": "Change the three event dates and their texts, then the two scales of the lower panel.",
+   "differs_from_original": "The third event line has a long and a short dash in place of dash and dot, and the two line names are coloured.",
+   "do_file": "do/2025-02.do",
+   "list_year": 2025,
+   "aea_title": "The George Floyd Effect",
+   "aea_page": "https://www.aeaweb.org/research/chart/community-engagement-law-enforcement",
+   "figure": "Figure 3",
+   "citation": "Ang, Desmond, Panka Bencsik, Jesse Bruhn, and Ellora Derenoncourt. 2025. \"Community Engagement with Law Enforcement after High-Profile Acts of Police Violence.\" American Economic Review: Insights 7 (1): 124–140.",
+   "doi": "https://doi.org/10.1257/aeri.20230572",
+   "replication_package": [
+    "https://doi.org/10.3886/E203321"
+   ]
+  },
+  {
+   "id": "2025-03",
+   "type": "bars",
+   "type_name": "Bars by group",
+   "title": "Sorted bars with names and values inside",
+   "answers": "Which of many groups has the highest share, and by how much?",
+   "why_it_works": [
+    "Each bar carries its own name and value, so there is no legend and no tilted text.",
+    "The bars are sorted, so the order is the message.",
+    "The bars are pale, so the black intervals and the text stand out."
+   ],
+   "change_first": "Put in your shares, and the name of each group as up to four short words in w1 to w4.",
+   "differs_from_original": "",
+   "do_file": "do/2025-03.do",
+   "list_year": 2025,
+   "aea_title": "Bias in academic networking",
+   "aea_page": "https://www.aeaweb.org/research/charts/discrimination-academic-networks-twitter",
+   "figure": "Figure 1",
+   "citation": "Ajzenman, Nicolás, Bruno Ferman, and Pedro C. Sant'Anna. 2025. \"Discrimination in the Formation of Academic Networks: A Field Experiment on #EconTwitter.\" American Economic Review: Insights 7 (3): 357–375.",
+   "doi": "https://doi.org/10.1257/aeri.20240298",
+   "replication_package": [
+    "https://doi.org/10.3886/E210084"
+   ]
+  },
+  {
+   "id": "2025-04",
+   "type": "event_study",
+   "type_name": "Event study with intervals",
+   "title": "Estimates on the left, group averages on the right",
+   "answers": "Does the estimated effect come from the treated group or from the comparison group?",
+   "why_it_works": [
+    "Each row shows one outcome twice, as estimates and as the averages behind them.",
+    "The vertical line marks the last year before the policy, where the two groups meet.",
+    "Both estimate panels have one scale."
+   ],
+   "change_first": "Put the group averages and the estimates in block 1, one row per outcome and year.",
+   "differs_from_original": "The panels on the right start in the same year as those on the left; in the original they start one year later.",
+   "do_file": "do/2025-04.do",
+   "list_year": 2025,
+   "aea_title": "Regulation and conglomerate production",
+   "aea_page": "https://www.aeaweb.org/research/chart/regulating-conglomerates-energy-china",
+   "figure": "Figure 3",
+   "citation": "Chen, Qiaoyi, Zhao Chen, Zhikuo Liu, Juan Carlos Suárez Serrato, and Daniel Yi Xu. 2025. \"Regulating Conglomerates: Evidence from an Energy Conservation Program in China.\" American Economic Review 115 (2): 408–447.",
+   "doi": "https://doi.org/10.1257/aer.20211455",
+   "replication_package": [
+    "https://doi.org/10.3886/E196012"
+   ]
+  },
+  {
+   "id": "2025-05",
+   "type": "series_shock",
+   "type_name": "Series around a dated shock",
+   "title": "Dots with one fitted line on each side of an event",
+   "answers": "Does the trend in the difference between two groups break at the event?",
+   "why_it_works": [
+    "The dots show every quarter, so the reader can judge how well the straight lines fit.",
+    "Both fitted lines run to the event line, so a jump and a change of slope can both be seen.",
+    "The difference is set to zero in the last quarter before the event."
+   ],
+   "change_first": "Change the base quarter; the fitted lines and the event line follow from it.",
+   "differs_from_original": "A little taller than the original, so that the text stays readable in a small picture.",
+   "do_file": "do/2025-05.do",
+   "list_year": 2025,
+   "aea_title": "The effects of unemployment benefit duration",
+   "aea_page": "https://www.aeaweb.org/research/chart/unemployment-benefit-extensions-2014",
+   "figure": "Figure 1",
+   "citation": "Hagedorn, Marcus, Iourii Manovskii, and Kurt Mitman. 2025. \"The Impact of Unemployment Benefit Extensions on Employment: The 2014 Employment Miracle?\" American Economic Journal: Macroeconomics 17 (4): 168–203.",
+   "doi": "https://doi.org/10.1257/mac.20200239",
+   "replication_package": [
+    "https://doi.org/10.3886/E205681"
+   ]
+  },
+  {
+   "id": "2025-06",
+   "type": "event_study",
+   "type_name": "Event study with intervals",
+   "title": "A difference on top, its two parts below",
+   "answers": "Which of the two groups drives the change in the difference between them?",
+   "why_it_works": [
+    "The difference stands on top and the two groups below it, all with one scale.",
+    "The 90 percent interval lies on the 95 percent interval in a stronger colour.",
+    "The dashed line stands between the last untreated and the first treated year."
+   ],
+   "change_first": "Put the estimates and standard errors in block 1, one row per panel and year.",
+   "differs_from_original": "",
+   "do_file": "do/2025-06.do",
+   "list_year": 2025,
+   "aea_title": "Tackling gender inequality in the labor market",
+   "aea_page": "https://www.aeaweb.org/research/chart/pay-transparency-gender-equality",
+   "figure": "Figure 2",
+   "citation": "Blundell, Jack, Emma Duchini, Ştefania Simion, and Arthur Turrell. 2025. \"Pay Transparency and Gender Equality.\" American Economic Journal: Economic Policy 17 (2): 418–445.",
+   "doi": "https://doi.org/10.1257/pol.20220766",
+   "replication_package": [
+    "https://doi.org/10.3886/E194342"
+   ]
+  },
+  {
+   "id": "2025-07",
+   "type": "rd",
+   "type_name": "Regression discontinuity",
+   "title": "Regression discontinuity with a curve on each side",
+   "answers": "Does the outcome jump at the cutoff when the relation is curved?",
+   "why_it_works": [
+    "Few bins with equally many units keep the picture calm.",
+    "The curves stop at the cutoff, so the jump can be read off the vertical line.",
+    "Dots in blue and curves in black keep data and fit apart."
+   ],
+   "change_first": "Put your running variable, centred at the cutoff, and your outcome in block 1.",
+   "differs_from_original": "",
+   "do_file": "do/2025-07.do",
+   "list_year": 2025,
+   "aea_title": "Moving toward the center",
+   "aea_page": "https://www.aeaweb.org/research/charts/strategic-platform-adjustments-elections",
+   "figure": "Panel A of Figure 5",
+   "citation": "Di Tella, Rafael, Randy Kotti, Caroline Le Pennec, and Vincent Pons. 2025. \"Keep Your Enemies Closer: Strategic Platform Adjustments during US and French Elections.\" American Economic Review 115 (8): 2488–2528.",
+   "doi": "https://doi.org/10.1257/aer.20231045",
+   "replication_package": [
+    "https://doi.org/10.3886/E232001",
+    "https://doi.org/10.3886/E226001"
+   ]
+  },
+  {
+   "id": "2025-08",
+   "type": "effect_path",
+   "type_name": "Effect by age or time since treatment",
+   "title": "Effects by age in four panels on one scale",
+   "answers": "At which age does an effect appear, and is it the same for each programme and sample?",
+   "why_it_works": [
+    "All four panels have the same scale, so sizes can be compared at a glance.",
+    "The grey band shows the uncertainty without hiding the joined dots.",
+    "A thin zero line lies over the band, so it is clear where the band includes zero."
+   ],
+   "change_first": "Bring one row per panel and age, and set the y labels and range to fit your numbers.",
+   "differs_from_original": "",
+   "do_file": "do/2025-08.do",
+   "list_year": 2025,
+   "aea_title": "The effect of informational and financial interventions on student outcomes",
+   "aea_page": "https://www.aeaweb.org/research/chart/career-guidance-financial-aid",
+   "figure": "Figure 1",
+   "citation": "Renée, Laetitia. 2025. \"The Long-Term Effects of Career Guidance in High School and Student Financial Aid: Evidence from a Randomized Experiment.\" American Economic Journal: Applied Economics 17 (2): 165–183.",
+   "doi": "https://doi.org/10.1257/app.20230342",
+   "replication_package": [
+    "https://doi.org/10.3886/E197802"
+   ]
+  },
+  {
+   "id": "2025-09",
+   "type": "series_trend",
+   "type_name": "Long trends, one or several groups",
+   "title": "Monthly line in a pale band with grey period blocks",
+   "answers": "How does an estimate move over many years, and how sure is it?",
+   "why_it_works": [
+    "One dark line in a pale band keeps the estimate and its range apart.",
+    "Grey blocks behind the line mark periods such as recessions without extra words.",
+    "A light grid in both directions helps to read off dates and values."
+   ],
+   "change_first": "Put in your monthly estimates with the ends of the band, then the first and last month of each grey block.",
+   "differs_from_original": "The grid lies under the band and stops at the frame; in the original it runs on top and past the frame.",
+   "do_file": "do/2025-09.do",
+   "list_year": 2025,
+   "aea_title": "Still too big to fail?",
+   "aea_page": "https://www.aeaweb.org/research/chart/too-big-to-fail-decline",
+   "figure": "Figure 3",
+   "citation": "Berndt, Antje, Darrell Duffie, and Yichao Zhu. 2025. \"The Decline of Too Big to Fail.\" American Economic Review 115 (3): 945–974.",
+   "doi": "https://doi.org/10.1257/aer.20220846",
+   "replication_package": [
+    "https://doi.org/10.3886/E199621"
+   ]
+  },
+  {
+   "id": "2025-10",
+   "type": "series_trend",
+   "type_name": "Long trends, one or several groups",
+   "title": "Five lines named at their right ends",
+   "answers": "How do several units move over the weeks of one season?",
+   "why_it_works": [
+    "Each line has its own colour and dash.",
+    "The name stands at the end of the line, so the eye does not go back to a legend.",
+    "The y axis starts near the lowest value, which makes the moves visible."
+   ],
+   "change_first": "Put in one variable per unit, ordered by the last value from high to low, and the names in the same order.",
+   "differs_from_original": "The dash and dot line has long and short dashes instead.",
+   "do_file": "do/2025-10.do",
+   "list_year": 2025,
+   "aea_title": "Beating the heat",
+   "aea_page": "https://www.aeaweb.org/research/chart/pay-cooler-day-baseball",
+   "figure": "Figure 2",
+   "citation": "Kuruc, Kevin, Melissa LoPalo, and Sean O'Connor. 2025. \"The Willingness to Pay for a Cooler Day: Evidence from 50 Years of Major League Baseball Games.\" American Economic Journal: Applied Economics 17 (1): 126–159.",
+   "doi": "https://doi.org/10.1257/app.20220606",
+   "replication_package": [
+    "https://doi.org/10.3886/E192427"
+   ]
+  },
+  {
+   "id": "2024-01",
+   "type": "event_study",
+   "type_name": "Event study with intervals",
+   "title": "Joined circles with grey intervals and a line before year 0",
+   "answers": "Was the outcome flat before the event, and how does the effect move after it?",
+   "why_it_works": [
+    "The dark line carries the path, and the grey intervals stay behind it.",
+    "The dashed line stands between the last year before and the first year after.",
+    "Light grid lines let the reader take off values."
+   ],
+   "change_first": "Put your estimates and interval ends in block 1, and name the outcome in the title.",
+   "differs_from_original": "The circles have a plain light grey fill.",
+   "do_file": "do/2024-01.do",
+   "list_year": 2024,
+   "aea_title": "The educational benefits of public libraries",
+   "aea_page": "https://www.aeaweb.org/research/charts/public-library-returns-investment",
+   "figure": "Panel A of Figure 3",
+   "citation": "Gilpin, Gregory, Ezra Karger, and Peter Nencka. 2024. \"The Returns to Public Library Investment.\" American Economic Journal: Economic Policy 16 (2): 78–109.",
+   "doi": "https://doi.org/10.1257/pol.20210300",
+   "replication_package": [
+    "https://doi.org/10.3886/E190961"
+   ]
+  },
+  {
+   "id": "2024-02",
+   "type": "cdf",
+   "type_name": "Cumulative distributions",
+   "title": "Two cumulative distributions as step lines",
+   "answers": "At which values of the outcome do two groups differ?",
+   "why_it_works": [
+    "The full distribution of both groups is shown without choosing bins.",
+    "The distance between the lines can be read at every value.",
+    "Solid black against dashed grey works without colour."
+   ],
+   "change_first": "Put in one row per person with the outcome and the group, then set the range of the x axis.",
+   "differs_from_original": "",
+   "do_file": "do/2024-02.do",
+   "list_year": 2024,
+   "aea_title": "Remote learning",
+   "aea_page": "https://www.aeaweb.org/research/charts/college-online-learning-covid",
+   "figure": "Figure 2",
+   "citation": "Kofoed, Michael S., Lucas Gebhart, Dallas Gilmore, and Ryan Moschitto. 2024. \"Zooming to Class? Experimental Evidence on College Students’ Online Learning during COVID-19.\" American Economic Review: Insights 6 (3): 324–340.",
+   "doi": "https://doi.org/10.1257/aeri.20230077",
+   "replication_package": [
+    "https://doi.org/10.3886/E193362"
+   ]
+  },
+  {
+   "id": "2024-03",
+   "type": "event_study",
+   "type_name": "Event study with intervals",
+   "title": "Circles on plain spikes with joint tests printed",
+   "answers": "Are the estimates jointly zero before the reform, and jointly different from zero after it?",
+   "why_it_works": [
+    "The two p-values stand above the periods they test.",
+    "Plain spikes without caps keep many intervals light.",
+    "The dashed lines cross at the base period."
+   ],
+   "change_first": "Put your estimates and standard errors in block 1, and take the two p-values from joint tests after your own regression.",
+   "differs_from_original": "The p-values stand clear of the intervals; in the original one of them touches an interval.",
+   "do_file": "do/2024-03.do",
+   "list_year": 2024,
+   "aea_title": "Age limits for judges",
+   "aea_page": "https://www.aeaweb.org/research/charts/mandatory-retirement-judges-us",
+   "figure": "Figure 2",
+   "citation": "Ash, Elliott, and W. Bentley MacLeod. 2024. \"Mandatory Retirement for Judges Improved the Performance of US State Supreme Courts.\" American Economic Journal: Economic Policy 16 (1): 518–548.",
+   "doi": "https://doi.org/10.1257/pol.20210667",
+   "replication_package": [
+    "https://doi.org/10.3886/E185261"
+   ]
+  },
+  {
+   "id": "2024-04",
+   "type": "series_shock",
+   "type_name": "Series around a dated shock",
+   "title": "Weekly series with grey blocks for dated periods",
+   "answers": "How does the outcome move while a programme is in place and after it ends?",
+   "why_it_works": [
+    "Each grey block carries its own text, so no legend is needed.",
+    "The y axis starts at zero, so the size of the drop or rise can be read as a share.",
+    "The line is broken where weeks are left out, so nobody reads a value there."
+   ],
+   "change_first": "Change the start and end dates of the two blocks and their texts.",
+   "differs_from_original": "The texts stand between two grid lines; in the original a grid line runs through them.",
+   "do_file": "do/2024-04.do",
+   "list_year": 2024,
+   "aea_title": "Job search and unemployment insurance",
+   "aea_page": "https://www.aeaweb.org/research/charts/job-finding-unemployment-benefits",
+   "figure": "Figure 4",
+   "citation": "Ganong, Peter, Fiona Greig, Pascal Noel, Daniel M. Sullivan, and Joseph Vavra. 2024. \"Spending and Job-Finding Impacts of Expanded Unemployment Benefits: Evidence from Administrative Micro Data.\" American Economic Review 114 (9): 2898–2939.",
+   "doi": "https://doi.org/10.1257/aer.20220973",
+   "replication_package": [
+    "https://doi.org/10.3886/E198945"
+   ]
+  },
+  {
+   "id": "2024-05",
+   "type": "raincloud",
+   "type_name": "Dots, box and density together",
+   "title": "Dots, box and half a density for each question",
+   "answers": "How do single answers spread, and where do the mean and the median lie?",
+   "why_it_works": [
+    "Each answer is a dot, so heaps at round numbers can be seen.",
+    "The box and the cross give quartiles, median and mean at one glance.",
+    "A second panel with its own scale shows the long tail without pressing the others flat."
+   ],
+   "change_first": "Put your answers and groups in block 1, then set the ends of the two scales and the bandwidths in block 2.",
+   "differs_from_original": "",
+   "do_file": "do/2024-05.do",
+   "list_year": 2024,
+   "aea_title": "Carbon pricing",
+   "aea_page": "https://www.aeaweb.org/research/charts/pricing-carbon-expert-recommendations",
+   "figure": "Figure 1",
+   "citation": "Drupp, Moritz A., Frikk Nesje, and Robert C. Schmidt. 2024. \"Pricing Carbon: Evidence from Expert Recommendations.\" American Economic Journal: Economic Policy 16 (4): 68–99.",
+   "doi": "https://doi.org/10.1257/pol.20220571",
+   "replication_package": [
+    "https://doi.org/10.3886/E188642"
+   ]
+  },
+  {
+   "id": "2024-06",
+   "type": "event_lines",
+   "type_name": "Paths around an event, several groups",
+   "title": "All units in grey, average in black, one in red",
+   "answers": "Is one unit unusual compared with all other units after the same kind of event?",
+   "why_it_works": [
+    "Every unit is shown in thin grey, so the spread is visible and not only the average.",
+    "Only two lines have weight: the average and the unit of interest.",
+    "All paths are set to 100 at the event, so units of different size can be compared."
+   ],
+   "change_first": "Bring one row per unit and month with 100 at the event, and set the id of the unit to be drawn in red.",
+   "differs_from_original": "A second line in the note says what the three line colours mean, and all units pass through exactly 100 at the event.",
+   "do_file": "do/2024-06.do",
+   "list_year": 2024,
+   "aea_title": "Recovering from economic depressions",
+   "aea_page": "https://www.aeaweb.org/research/charts/depressions-gold-standard-recovery",
+   "figure": "Figure 11",
+   "citation": "Ellison, Martin, Sang Seok Lee, and Kevin Hjortshøj O’Rourke. 2024. \"The Ends of 27 Big Depressions.\" American Economic Review 114 (1): 134–168.",
+   "doi": "https://doi.org/10.1257/aer.20221479",
+   "replication_package": [
+    "https://doi.org/10.3886/E191743"
+   ]
+  },
+  {
+   "id": "2024-07",
+   "type": "rd",
+   "type_name": "Regression discontinuity",
+   "title": "Six regression discontinuities with bin intervals",
+   "answers": "Which of several outcomes jump at the same cutoff?",
+   "why_it_works": [
+    "All panels have the same form, so the reader learns it once.",
+    "Pale broken lines for the intervals leave the fit in front.",
+    "Intervals and fits stop at the cutoff, so the jump stays open."
+   ],
+   "change_first": "Put your data in long form, one row per unit and outcome, and set the cutoff and the axis labels.",
+   "differs_from_original": "The intervals are short dashes, where the original has fine dots.",
+   "do_file": "do/2024-07.do",
+   "list_year": 2024,
+   "aea_title": "The optimal size of local governments",
+   "aea_page": "https://www.aeaweb.org/research/charts/polity-size-government-performance",
+   "figure": "Figure 2",
+   "citation": "Narasimhan, Veda, and Jeffrey Weaver. 2024. \"Polity Size and Local Government Performance: Evidence from India.\" American Economic Review 114 (11): 3385–3426.",
+   "doi": "https://doi.org/10.1257/aer.20221712",
+   "replication_package": [
+    "https://doi.org/10.3886/E202444"
+   ]
+  },
+  {
+   "id": "2024-08",
+   "type": "effect_path",
+   "type_name": "Effect by age or time since treatment",
+   "title": "Effects by year with start and stop marked",
+   "answers": "Does the effect last after the programme has stopped?",
+   "why_it_works": [
+    "Dashed lines with text on the plot show when the programme starts and stops.",
+    "The two panels repeat the same test with another comparison, and have the same time axis.",
+    "Red dots on green intervals keep the estimate apart from its interval."
+   ],
+   "change_first": "Bring one row per panel and year, and set the places and texts of the two dashed lines.",
+   "differs_from_original": "",
+   "do_file": "do/2024-08.do",
+   "list_year": 2024,
+   "aea_title": "Policy interventions in conflict areas",
+   "aea_page": "https://www.aeaweb.org/research/charts/cash-transfer-conflict-niger",
+   "figure": "Figure 1",
+   "citation": "Premand, Patrick, and Dominic Rohner. 2024. \"Cash and Conflict: Large-Scale Experimental Evidence from Niger.\" American Economic Review: Insights 6 (1): 137–153.",
+   "doi": "https://doi.org/10.1257/aeri.20230069",
+   "replication_package": [
+    "https://doi.org/10.3886/E192721"
+   ]
+  },
+  {
+   "id": "2024-09",
+   "type": "event_study",
+   "type_name": "Event study with intervals",
+   "title": "White circles on a line, two dates with arrows",
+   "answers": "Does the outcome change after the cause, and what was known at the time?",
+   "why_it_works": [
+    "White circles on the line stay clear where the interval, the line and zero meet.",
+    "The coloured zero line is the only colour, so it is found at once.",
+    "Short notes with arrows put the dates of the story on the plot."
+   ],
+   "change_first": "Put your years and estimates in block 1, then move the two notes and arrows to your dates.",
+   "differs_from_original": "The arrow heads are open instead of filled.",
+   "do_file": "do/2024-09.do",
+   "list_year": 2024,
+   "aea_title": "The costs of species extinction",
+   "aea_page": "https://www.aeaweb.org/research/charts/keystone-species-collapse-india",
+   "figure": "Figure 4",
+   "citation": "Frank, Eyal, and Anant Sudarshan. 2024. \"The Social Costs of Keystone Species Collapse: Evidence from the Decline of Vultures in India.\" American Economic Review 114 (10): 3007–3040.",
+   "doi": "https://doi.org/10.1257/aer.20230016",
+   "replication_package": [
+    "https://doi.org/10.3886/E196461"
+   ]
+  },
+  {
+   "id": "2024-10",
+   "type": "event_study",
+   "type_name": "Event study with intervals",
+   "title": "Four outcomes, two kinds of event, one legend",
+   "answers": "Does the effect come from the event itself or from the reason behind it?",
+   "why_it_works": [
+    "The second group has the same event for another reason and works as a check in every panel.",
+    "Colour, marker and line pattern all tell the two groups apart.",
+    "One legend serves all four panels."
+   ],
+   "change_first": "Put the estimates in block 1, one row per outcome, group and period, and name the four outcomes.",
+   "differs_from_original": "",
+   "do_file": "do/2024-10.do",
+   "list_year": 2024,
+   "aea_title": "Curtailing Mafia influence",
+   "aea_page": "https://www.aeaweb.org/research/charts/organized-crime-economic-growth",
+   "figure": "Figure 5",
+   "citation": "Fenizia, Alessandra, and Raffaele Saggio. 2024. \"Organized Crime and Economic Growth: Evidence from Municipalities Infiltrated by the Mafia.\" American Economic Review 114 (7): 2171–2200.",
+   "doi": "https://doi.org/10.1257/aer.20221687",
+   "replication_package": [
+    "https://doi.org/10.3886/E197843"
+   ]
+  },
+  {
+   "id": "2023-01",
+   "type": "series_trend",
+   "type_name": "Long trends, one or several groups",
+   "title": "Three panels of long trends with a boxed legend each",
+   "answers": "How have the shares of several groups changed over many decades?",
+   "why_it_works": [
+    "Colour, dash and hollow marker all differ, so the lines can be told apart in grey print.",
+    "Markers sit on the years that were measured, and straight lines join them.",
+    "Each panel has its own legend, because the groups differ between panels."
+   ],
+   "change_first": "Put in your years and one variable per group for each panel, then the group names and the ranges of the axes.",
+   "differs_from_original": "Two lines have long and short dashes instead of dash and dot, and the third panel is a little taller than the others.",
+   "do_file": "do/2023-01.do",
+   "list_year": 2023,
+   "aea_title": "Latin American immigration to the United States",
+   "aea_page": "https://www.aeaweb.org/research/charts/immigration-latin-america-historical-us",
+   "figure": "Figure 1",
+   "citation": "Hanson, Gordon, Pia Orrenius, and Madeline Zavodny. 2023. \"US Immigration from Latin America in Historical Perspective.\" Journal of Economic Perspectives 37 (1): 199–222.",
+   "doi": "https://doi.org/10.1257/jep.37.1.199",
+   "replication_package": [
+    "https://doi.org/10.3886/E183147"
+   ]
+  },
+  {
+   "id": "2023-02",
+   "type": "event_lines",
+   "type_name": "Paths around an event, several groups",
+   "title": "Paths around an event for seven groups, two outcomes",
+   "answers": "How do many groups move after the same event, in two outcomes?",
+   "why_it_works": [
+    "Colour, marker and line pattern all differ, so seven paths can be followed without intervals.",
+    "The two panels share the time axis and one legend.",
+    "All paths start near zero, so the fan after the event is easy to see."
+   ],
+   "change_first": "Bring one row per group and period with the two outcomes, and give the names, colours and markers of your groups.",
+   "differs_from_original": "",
+   "do_file": "do/2023-02.do",
+   "list_year": 2023,
+   "aea_title": "Comparing labor market efficiency across Europe",
+   "aea_page": "https://www.aeaweb.org/research/charts/job-loss-across-countries",
+   "figure": "Figure 1",
+   "citation": "Bertheau, Antoine, Edoardo Maria Acabbi, Cristina Barceló, Andreas Gulyas, Stefano Lombardi, and Raffaele Saggio. 2023. \"The Unequal Consequences of Job Loss across Countries.\" American Economic Review: Insights 5 (3): 393–408.",
+   "doi": "https://doi.org/10.1257/aeri.20220006",
+   "replication_package": [
+    "https://doi.org/10.3886/E172381"
+   ]
+  },
+  {
+   "id": "2023-03",
+   "type": "event_study",
+   "type_name": "Event study with intervals",
+   "title": "Two groups side by side, circles and squares",
+   "answers": "Does the effect appear only in the group that should be affected?",
+   "why_it_works": [
+    "The two groups stand slightly apart, so their intervals can be read in the same period.",
+    "Colour and marker both tell the groups apart.",
+    "The paler intervals keep the comparison group in the background."
+   ],
+   "change_first": "Put the estimates for both groups in block 1, one row per group and period.",
+   "differs_from_original": "The legend stands at the top left, where the made-up data leave room.",
+   "do_file": "do/2023-03.do",
+   "list_year": 2023,
+   "aea_title": "Early childhood education and crime reduction",
+   "aea_page": "https://www.aeaweb.org/research/charts/early-childhood-education-adult-criminality",
+   "figure": "Figure 2",
+   "citation": "Anders, John, Andrew C. Barr, and Alexander A. Smith. 2023. \"The Effect of Early Childhood Education on Adult Criminality: Evidence from the 1960s through 1990s.\" American Economic Journal: Economic Policy 15 (1): 37–69.",
+   "doi": "https://doi.org/10.1257/pol.20200660",
+   "replication_package": [
+    "https://doi.org/10.3886/E140241"
+   ]
+  },
+  {
+   "id": "2023-04",
+   "type": "labelled_scatter",
+   "type_name": "Scatter with named points",
+   "title": "Bubble scatter with names and a key for size",
+   "answers": "Where does each unit stand on two measures, and how much does it weigh in the total?",
+   "why_it_works": [
+    "The name stands beside each bubble in the colour of its region.",
+    "The area shows the weight, and a key with three circles tells how to read it.",
+    "Small and large units can be compared in one picture."
+   ],
+   "change_first": "Put your units in block 1, with a clock position for each name so that names do not touch.",
+   "differs_from_original": "The paler bubble for a union of countries is left out; the font has serifs but is not the journal's.",
+   "do_file": "do/2023-04.do",
+   "list_year": 2023,
+   "aea_title": "Climate policies around the world",
+   "aea_page": "https://www.aeaweb.org/research/charts/climate-policies-across-countries",
+   "figure": "Figure 1",
+   "citation": "Clausing, Kimberly A., and Catherine Wolfram. 2023. \"Carbon Border Adjustments, Climate Clubs, and Subsidy Races When Climate Policies Vary.\" Journal of Economic Perspectives 37 (3): 137–162.",
+   "doi": "https://doi.org/10.1257/jep.37.3.137",
+   "replication_package": [
+    "https://doi.org/10.3886/E192048"
+   ]
+  },
+  {
+   "id": "2023-05",
+   "type": "event_study",
+   "type_name": "Event study with intervals",
+   "title": "Two directions of a change, two groups in each panel",
+   "answers": "Does a change in one direction affect one group more than the other, and does the opposite change do the same?",
+   "why_it_works": [
+    "Both panels have the same axes, so the two directions can be compared at a glance.",
+    "Each panel title says which difference is shown.",
+    "Colour and marker both tell the groups apart, and each panel has its own legend."
+   ],
+   "change_first": "Put the estimates in block 1, one row per panel, group and period, and rewrite the panel titles.",
+   "differs_from_original": "The period labels are a little smaller, so that they do not touch.",
+   "do_file": "do/2023-05.do",
+   "list_year": 2023,
+   "aea_title": "Bonding with the boss",
+   "aea_page": "https://www.aeaweb.org/research/charts/gender-gap-schmoozing-southeast-asia",
+   "figure": "Figure 6",
+   "citation": "Cullen, Zoë, and Ricardo Perez-Truglia. 2023. \"The Old Boys’ Club: Schmoozing and the Gender Gap.\" American Economic Review 113 (7): 1703–1740.",
+   "doi": "https://doi.org/10.1257/aer.20210863",
+   "replication_package": [
+    "https://doi.org/10.3886/E182243"
+   ]
+  },
+  {
+   "id": "2023-06",
+   "type": "labelled_scatter",
+   "type_name": "Scatter with named points",
+   "title": "Scatter with a three-letter code at every dot",
+   "answers": "How do two measures go together across many units, and which unit is where?",
+   "why_it_works": [
+    "Every dot has a short code, so any unit can be found.",
+    "One colour and light lines leave the room to the codes.",
+    "No fitted line, so the reader sees the spread itself."
+   ],
+   "change_first": "Put your codes and two variables in block 1, then set width and height in block 2 to the size of your codes.",
+   "differs_from_original": "The code looks for a free place for each label, so labels do not overlap as some do in the original.",
+   "do_file": "do/2023-06.do",
+   "list_year": 2023,
+   "aea_title": "Implications of work experience for economic development",
+   "aea_page": "https://www.aeaweb.org/research/charts/human-capital-accumulation-work",
+   "figure": "Figure 3",
+   "citation": "Jedwab, Remi, Paul Romer, Asif M. Islam, and Roberto Samaniego. 2023. \"Human Capital Accumulation at Work: Estimates for the World and Implications for Development.\" American Economic Journal: Macroeconomics 15 (3): 191–223.",
+   "doi": "https://doi.org/10.1257/mac.20210002",
+   "replication_package": [
+    "https://doi.org/10.3886/E176481"
+   ]
+  },
+  {
+   "id": "2023-07",
+   "type": "dose_profile",
+   "type_name": "Outcome along a dose, by group",
+   "title": "Outcome along a dose, three groups in two panels",
+   "answers": "How does the outcome change with the dose, and do the groups part in one setting but not in the other?",
+   "why_it_works": [
+    "The same groups keep the same colour and marker in both panels.",
+    "Bands are one pale grey for all groups, so the lines stay in front.",
+    "The y-axis runs from 0 to 1 in both panels, and one legend serves both."
+   ],
+   "change_first": "Put in your means and intervals per dose, group and panel, and set the x-axis labels to your doses.",
+   "differs_from_original": "",
+   "do_file": "do/2023-07.do",
+   "list_year": 2023,
+   "aea_title": "Social identity and labor market decisions",
+   "aea_page": "https://www.aeaweb.org/research/charts/labor-supply-castes-india",
+   "figure": "Figure 1",
+   "citation": "Oh, Suanna. 2023. \"Does Identity Affect Labor Supply?\" American Economic Review 113 (8): 2055–2083.",
+   "doi": "https://doi.org/10.1257/aer.20211826",
+   "replication_package": [
+    "https://doi.org/10.3886/E184161"
+   ]
+  },
+  {
+   "id": "2023-08",
+   "type": "dose_profile",
+   "type_name": "Outcome along a dose, by group",
+   "title": "Two factors, two crossing lines, values written out",
+   "answers": "Does the effect of one factor change sign with the level of a second factor?",
+   "why_it_works": [
+    "Four means need only two lines, and the crossing shows the interaction.",
+    "Values and line names stand on the plot, so no legend is needed.",
+    "The y-axis starts at zero, so the gaps keep their true size."
+   ],
+   "change_first": "Put your four means in block 1 and the names of the two factors in block 2.",
+   "differs_from_original": "The names of the lines stand on white, so that the grid does not run through them.",
+   "do_file": "do/2023-08.do",
+   "list_year": 2023,
+   "aea_title": "Delegating authority",
+   "aea_page": "https://www.aeaweb.org/research/charts/coordination-organization-design-volatility",
+   "figure": "Panel A of Figure 3",
+   "citation": "Dessein, Wouter, Desmond (Ho-Fu) Lo, and Chieko Minami. 2022. \"Coordination and Organization Design: Theory and Micro-Evidence.\" American Economic Journal: Microeconomics 14 (4): 804–843.",
+   "doi": "https://doi.org/10.1257/mic.20200307",
+   "replication_package": [
+    "https://doi.org/10.3886/E138281"
+   ]
+  },
+  {
+   "id": "2023-09",
+   "type": "dose_profile",
+   "type_name": "Outcome along a dose, by group",
+   "title": "Outcome along a dose for three groups, zero line on top",
+   "answers": "Does the outcome move with the dose, and does it do so equally in all groups?",
+   "why_it_works": [
+    "The red line at zero shows at once that all values lie below the expectation.",
+    "Each group has its own colour and its own marker, so it also reads in grey.",
+    "Points stand at the mean dose of their step, not at even distances."
+   ],
+   "change_first": "Put the group means and mean doses in block 1 and the names of the groups in block 2.",
+   "differs_from_original": "",
+   "do_file": "do/2023-09.do",
+   "list_year": 2023,
+   "aea_title": "Unequal growth in learning",
+   "aea_page": "https://www.aeaweb.org/research/charts/remote-hybrid-educational-consequences",
+   "figure": "Figure 2",
+   "citation": "Goldhaber, Dan, Thomas J. Kane, Andrew McEachin, Emily Morton, Tyler Patterson, and Douglas O. Staiger. 2023. \"The Educational Consequences of Remote and Hybrid Instruction during the Pandemic.\" American Economic Review: Insights 5 (3): 377–392.",
+   "doi": "https://doi.org/10.1257/aeri.20220180",
+   "replication_package": [
+    "https://doi.org/10.3886/E179641"
+   ]
+  },
+  {
+   "id": "2023-10",
+   "type": "series_trend",
+   "type_name": "Long trends, one or several groups",
+   "title": "Index lines with one series in red and names beside them",
+   "answers": "Does the outcome grow faster than the things that might explain it?",
+   "why_it_works": [
+    "All series are 100 in one base year, so series in different units share one axis.",
+    "The outcome is red and the possible causes are blue and green.",
+    "Names stand beside the lines in the colour of the line, so no legend is needed."
+   ],
+   "change_first": "Put in your series, set the base year, and move the names to free places near the lines.",
+   "differs_from_original": "",
+   "do_file": "do/2023-10.do",
+   "list_year": 2023,
+   "aea_title": "The cost of building highways",
+   "aea_page": "https://www.aeaweb.org/research/charts/infrastructure-costs-highways-us",
+   "figure": "Figure 5",
+   "citation": "Brooks, Leah, and Zachary Liscow. 2023. \"Infrastructure Costs.\" American Economic Journal: Applied Economics 15 (2): 1–30.",
+   "doi": "https://doi.org/10.1257/app.20200398",
+   "replication_package": [
+    "https://doi.org/10.3886/E144281"
+   ]
+  },
+  {
+   "id": "2022-01",
+   "type": "series_trend",
+   "type_name": "Long trends, one or several groups",
+   "title": "Two measures side by side for the same two groups",
+   "answers": "Do two groups part in the same way on a wide and on a narrow measure?",
+   "why_it_works": [
+    "Each group keeps its shade and its marker in both panels.",
+    "Each panel has its own scale, so small changes in the smaller measure can be seen.",
+    "Hollow markers show every survey year without hiding the line."
+   ],
+   "change_first": "Change the y labels of each panel, and tell the reader that the scales differ and do not start at zero.",
+   "differs_from_original": "The original is set in the journal's serif font.",
+   "do_file": "do/2022-01.do",
+   "list_year": 2022,
+   "aea_title": "Childcare and inequality",
+   "aea_page": "https://www.aeaweb.org/research/charts/mothers-socioeconomic-status-time-spent",
+   "figure": "Figure 1",
+   "citation": "Flood, Sarah, Joel McMurry, Aaron Sojourner, and Matthew Wiswall. 2022. \"Inequality in Early Care Experienced by US Children.\" Journal of Economic Perspectives 36 (2): 199–222.",
+   "doi": "https://doi.org/10.1257/jep.36.2.199",
+   "replication_package": [
+    "https://doi.org/10.3886/E163061",
+    "https://doi.org/10.3886/E165661"
+   ]
+  },
+  {
+   "id": "2022-02",
+   "type": "series_shock",
+   "type_name": "Series around a dated shock",
+   "title": "Actual series above, expected series below",
+   "answers": "How did a series and the expectations about it move around two dates?",
+   "why_it_works": [
+    "The panels share one time axis, and the red lines are at the same dates in both.",
+    "Line pattern and colour both differ, so close series can be told apart.",
+    "White legend boxes lie inside the empty upper left corners."
+   ],
+   "change_first": "Bring one row per month with your series, and set the two dates in the local dates.",
+   "differs_from_original": "The font is Times, not the journal's own serif font.",
+   "do_file": "do/2022-02.do",
+   "list_year": 2022,
+   "aea_title": "Inflation expectations and economic outcomes",
+   "aea_page": "https://www.aeaweb.org/research/charts/inflation-expected-realized-history",
+   "figure": "Figure 4",
+   "citation": "Binder, Carola, and Rupal Kamdar. 2022. \"Expected and Realized Inflation in Historical Perspective.\" Journal of Economic Perspectives 36 (3): 131–155.",
+   "doi": "https://doi.org/10.1257/jep.36.3.131",
+   "replication_package": [
+    "https://doi.org/10.3886/E166881"
+   ]
+  },
+  {
+   "id": "2022-03",
+   "type": "series_trend",
+   "type_name": "Long trends, one or several groups",
+   "title": "Two series in different units on two y axes",
+   "answers": "Do two measures in different units move together over time?",
+   "why_it_works": [
+    "Colour and marker tell the two series apart.",
+    "A tick for every year and a label for every second one keep the axis readable.",
+    "The two scales are chosen so that the lines run close together, which is a choice of the author."
+   ],
+   "change_first": "Change the two scales, and say in the note how they were chosen.",
+   "differs_from_original": "The legend stands at the top right and says which axis each line belongs to; the original does not say it. The original is set in the journal's serif font.",
+   "do_file": "do/2022-03.do",
+   "list_year": 2022,
+   "aea_title": "The income gap in China",
+   "aea_page": "https://www.aeaweb.org/research/charts/china-income-gap-rural-urban",
+   "figure": "Figure 3",
+   "citation": "Zhang, Junsen. 2021. \"A Survey on Income Inequality in China.\" Journal of Economic Literature 59 (4): 1191–1239.",
+   "doi": "https://doi.org/10.1257/jel.20201495",
+   "replication_package": [
+    "https://doi.org/10.3886/E119261"
+   ]
+  },
+  {
+   "id": "2022-04",
+   "type": "series_trend",
+   "type_name": "Long trends, one or several groups",
+   "title": "Four lines read as two pairs, one panel per region",
+   "answers": "How far do taxes narrow the gap between two income groups, and is it the same in two regions?",
+   "why_it_works": [
+    "Hue tells the group and depth of colour tells before or after taxes, so four lines are read as two pairs.",
+    "Both panels have one scale, so levels can be compared across regions.",
+    "One legend with two headings serves both panels."
+   ],
+   "change_first": "Change the value label that names the two panels, then the group names.",
+   "differs_from_original": "The headings in the legend stand above the texts, not above the line samples.",
+   "do_file": "do/2022-04.do",
+   "list_year": 2022,
+   "aea_title": "Predistribution vs redistribution",
+   "aea_page": "https://www.aeaweb.org/research/charts/equality-predistribution-europe-us",
+   "figure": "Figure 8",
+   "citation": "Blanchet, Thomas, Lucas Chancel, and Amory Gethin. 2022. \"Why Is Europe More Equal than the United States?\" American Economic Journal: Applied Economics 14 (4): 480–518.",
+   "doi": "https://doi.org/10.1257/app.20200703",
+   "replication_package": [
+    "https://doi.org/10.3886/E150641"
+   ]
+  },
+  {
+   "id": "2022-05",
+   "type": "synthetic",
+   "type_name": "Treated unit against a weighted comparison",
+   "title": "Treated unit and synthetic control with policy steps",
+   "answers": "Does the treated unit leave its weighted comparison after the policy?",
+   "why_it_works": [
+    "The two lines lie close together before the policy, which the reader can check.",
+    "Solid black against dashed blue also works in grey print.",
+    "Each step of the policy has a vertical line with its text along it."
+   ],
+   "change_first": "Put in the two series, the base quarter, and the date and text of each policy step.",
+   "differs_from_original": "The texts end below the lines; in the original one text crosses the solid line.",
+   "do_file": "do/2022-05.do",
+   "list_year": 2022,
+   "aea_title": "Higher pay, fewer hours",
+   "aea_page": "https://www.aeaweb.org/research/charts/seattle-minimum-wage-increase",
+   "figure": "Figure 5",
+   "citation": "Jardim, Ekaterina, Mark C. Long, Robert Plotnick, Emma van Inwegen, Jacob Vigdor, and Hilary Wething. 2022. \"Minimum-Wage Increases and Low-Wage Employment: Evidence from Seattle.\" American Economic Journal: Economic Policy 14 (2): 263–314.",
+   "doi": "https://doi.org/10.1257/pol.20180578",
+   "replication_package": [
+    "https://doi.org/10.3886/E133921"
+   ]
+  },
+  {
+   "id": "2022-06",
+   "type": "rd",
+   "type_name": "Regression discontinuity",
+   "title": "Regression discontinuity with the estimate printed",
+   "answers": "Does the outcome jump at the cutoff, in two groups?",
+   "why_it_works": [
+    "Binned means show the data, and the two lines show the jump.",
+    "The estimate, its standard error and the bandwidth stand in the panel.",
+    "Both panels have the same y-axis."
+   ],
+   "change_first": "Put in your running variable and outcomes, and the bandwidths from your own estimation.",
+   "differs_from_original": "The estimate comes from a plain linear regression within the bandwidth, computed in the do-file.",
+   "do_file": "do/2022-06.do",
+   "list_year": 2022,
+   "aea_title": "Political turnover and education quality in Brazil",
+   "aea_page": "https://www.aeaweb.org/research/charts/political-bureaucratic-turnover-education-brazil",
+   "figure": "Figure 4",
+   "citation": "Akhtari, Mitra, Diana Moreira, and Laura Trucco. 2022. \"Political Turnover, Bureaucratic Turnover, and the Quality of Public Services.\" American Economic Review 112 (2): 442–493.",
+   "doi": "https://doi.org/10.1257/aer.20171867",
+   "replication_package": [
+    "https://doi.org/10.3886/E150323"
+   ]
+  },
+  {
+   "id": "2022-07",
+   "type": "binscatter",
+   "type_name": "Binned scatter with a fit, by group",
+   "title": "Binned scatter after controls, with one line",
+   "answers": "Is there a straight link between two variables once the controls are taken out?",
+   "why_it_works": [
+    "About twenty binned means stand in for all rows, so the cloud can be read.",
+    "The far bin is left in view, so the reader can judge how much the line leans on it.",
+    "One line in a second colour gives the slope."
+   ],
+   "change_first": "Put in your x, y and controls, and set the y-axis labels to your range.",
+   "differs_from_original": "",
+   "do_file": "do/2022-07.do",
+   "list_year": 2022,
+   "aea_title": "The far-reaching legacy of lynchings",
+   "aea_page": "https://www.aeaweb.org/research/charts/lynchings-contemporary-voting-blacks",
+   "figure": "Right panel of Figure 5",
+   "citation": "Williams, Jhacova. 2022. \"Historical Lynchings and the Contemporary Voting Behavior of Blacks.\" American Economic Journal: Applied Economics 14 (3): 224–253.",
+   "doi": "https://doi.org/10.1257/app.20190549",
+   "replication_package": [
+    "https://doi.org/10.3886/E136741"
+   ]
+  },
+  {
+   "id": "2022-08",
+   "type": "map",
+   "type_name": "Map",
+   "title": "Two maps before and after with the same grey classes",
+   "answers": "Did the outcome change along a line, such as a road or a canal, after an event?",
+   "why_it_works": [
+    "Both maps use the same five classes, so shades can be compared.",
+    "The thick line and the named towns show where to look.",
+    "Grey shades from white to dark keep the order of the classes."
+   ],
+   "change_first": "Replace the made-up districts with your own boundary file and merge your two values to it.",
+   "differs_from_original": "A real map needs a boundary file (spshape2dta and grmap come with Stata 15); here made-up districts on a crooked grid take its place.",
+   "do_file": "do/2022-08.do",
+   "list_year": 2022,
+   "aea_title": "China’s Grand Canal",
+   "aea_page": "https://www.aeaweb.org/research/charts/disrupted-trade-conflict-china",
+   "figure": "Figure 3",
+   "citation": "Cao, Yiming, and Shuo Chen. 2022. \"Rebel on the Canal: Disrupted Trade Access and Social Conflict in China, 1650–1911.\" American Economic Review 112 (5): 1555–1590.",
+   "doi": "https://doi.org/10.1257/aer.20201283",
+   "replication_package": [
+    "https://doi.org/10.3886/E157781"
+   ]
+  },
+  {
+   "id": "2022-09",
+   "type": "series_trend",
+   "type_name": "Long trends, one or several groups",
+   "title": "Index with a band that is not symmetric",
+   "answers": "How has an estimate moved since the first year, and how sure is each value?",
+   "why_it_works": [
+    "The band is light and lies behind the line, so the estimates are read first.",
+    "The very wide interval in one year is shown in full and not cut.",
+    "Dots mark the years that are measured; the line between them is only a guide."
+   ],
+   "change_first": "Divide the estimate and both ends of its interval by the estimate in the first year.",
+   "differs_from_original": "",
+   "do_file": "do/2022-09.do",
+   "list_year": 2022,
+   "aea_title": "Monopsony trends",
+   "aea_page": "https://www.aeaweb.org/research/charts/monopsony-us-labor-market",
+   "figure": "Figure 4",
+   "citation": "Yeh, Chen, Claudia Macaluso, and Brad Hershbein. 2022. \"Monopsony in the US Labor Market.\" American Economic Review 112 (7): 2099–2138.",
+   "doi": "https://doi.org/10.1257/aer.20200025",
+   "replication_package": [
+    "https://doi.org/10.3886/E162581"
+   ]
+  },
+  {
+   "id": "2022-10",
+   "type": "series_shock",
+   "type_name": "Series around a dated shock",
+   "title": "Raw months and smooth lines around a dated law",
+   "answers": "Did a monthly series change when a law was proposed, signed and put in force?",
+   "why_it_works": [
+    "The raw values stay visible behind the smooth lines, so the noise can be judged.",
+    "Three dashed lines carry the names of the steps on the plot.",
+    "Dots and crosses, solid and dashed lines tell the series apart without colour."
+   ],
+   "change_first": "Bring one row per month with the two series, and set the three dates and the bandwidth of the smooth lines.",
+   "differs_from_original": "",
+   "do_file": "do/2022-10.do",
+   "list_year": 2022,
+   "aea_title": "Testing the pollution-haven hypothesis",
+   "aea_page": "https://www.aeaweb.org/research/charts/environmental-regulation-displacement-batteries",
+   "figure": "Figure 2",
+   "citation": "Tanaka, Shinsuke, Kensuke Teshima, and Eric Verhoogen. 2022. \"North-South Displacement Effects of Environmental Regulation: The Case of Battery Recycling.\" American Economic Review: Insights 4 (3): 271–288.",
+   "doi": "https://doi.org/10.1257/aeri.20210201",
+   "replication_package": [
+    "https://doi.org/10.3886/E148361"
+   ]
+  },
+  {
+   "id": "2021-01",
+   "type": "event_study",
+   "type_name": "Event study with intervals",
+   "title": "Two outcomes on one plot with trend breaks in boxes",
+   "answers": "When does each of two outcomes leave its earlier trend, and by how much per period?",
+   "why_it_works": [
+    "Grey filled and white circles keep the two outcomes apart without colour.",
+    "Vertical lines mark the base period, the first treated period and the start.",
+    "Each box gives the trend breaks and points with an arrow to its own line."
+   ],
+   "change_first": "Put your estimates and intervals for both outcomes in block 1, and your own trend breaks in the boxes.",
+   "differs_from_original": "The boxes stay inside the plot instead of covering the axis, their headings are bold, all period labels stand on one line, and the panel title is left out.",
+   "do_file": "do/2021-01.do",
+   "list_year": 2021,
+   "aea_title": "The long-run benefits of Medicaid",
+   "aea_page": "https://www.aeaweb.org/research/charts/childhood-insurance-medicaid-adult-health",
+   "figure": "Panel B of Figure 6",
+   "citation": "Goodman-Bacon, Andrew. 2021. \"The Long-Run Effects of Childhood Insurance Coverage: Medicaid Implementation, Adult Health, and Labor Market Outcomes.\" American Economic Review 111 (8): 2550–2593.",
+   "doi": "https://doi.org/10.1257/aer.20171671",
+   "replication_package": [
+    "https://doi.org/10.3886/E130328",
+    "https://doi.org/10.3886/E127621"
+   ]
+  },
+  {
+   "id": "2021-02",
+   "type": "bars",
+   "type_name": "Bars by group",
+   "title": "Paired bars with two lines on a second axis",
+   "answers": "Did the outcome change because more people are in the high categories, or because the rate within each category changed?",
+   "why_it_works": [
+    "Bars show how many people are in each category; lines show the rate within it.",
+    "Both axes start at zero and share one x-axis, so size and rate are read together.",
+    "Period names stand next to the bars and lines, so there is no legend."
+   ],
+   "change_first": "Put in your shares and rates, and keep the ratio of the two axis ranges the same when you change one.",
+   "differs_from_original": "The original is set in a serif font; this uses the default font of Stata.",
+   "do_file": "do/2021-02.do",
+   "list_year": 2021,
+   "aea_title": "Regressive innovation",
+   "aea_page": "https://www.aeaweb.org/research/charts/opioid-innovation-negative-consequences",
+   "figure": "Figure 4",
+   "citation": "Cutler, David M., and Edward L. Glaeser. 2021. \"When Innovation Goes Wrong: Technological Regress and the Opioid Epidemic.\" Journal of Economic Perspectives 35 (4): 171–196.",
+   "doi": "https://doi.org/10.1257/jep.35.4.171",
+   "replication_package": [
+    "https://doi.org/10.3886/E138262"
+   ]
+  },
+  {
+   "id": "2021-03",
+   "type": "series_trend",
+   "type_name": "Long trends, one or several groups",
+   "title": "Two sources over centuries with an open break",
+   "answers": "How has a share moved over centuries when no single source covers them all?",
+   "why_it_works": [
+    "The two sources have their own shade and are not joined, so the reader sees where the source changes.",
+    "Both have a value in the decade where they meet, which shows how far they differ.",
+    "Only light horizontal lines stand behind the data."
+   ],
+   "change_first": "Change the names of the two sources and the range of years.",
+   "differs_from_original": "A title was added to the y axis; the original has none. The original is set in the journal's serif font.",
+   "do_file": "do/2021-03.do",
+   "list_year": 2021,
+   "aea_title": "The top 10 percent through the ages",
+   "aea_page": "https://www.aeaweb.org/research/charts/economic-inequality-preindustrial-times",
+   "figure": "Figure 8",
+   "citation": "Alfani, Guido. 2021. \"Economic Inequality in Preindustrial Times: Europe and Beyond.\" Journal of Economic Literature 59 (1): 3–44.",
+   "doi": "https://doi.org/10.1257/jel.20191449",
+   "replication_package": [
+    "https://doi.org/10.3886/E119067"
+   ]
+  },
+  {
+   "id": "2021-04",
+   "type": "series_trend",
+   "type_name": "Long trends, one or several groups",
+   "title": "Actual and counterfactual series, arrows split the rise",
+   "answers": "How much of the rise since a base year comes from one part of the total?",
+   "why_it_works": [
+    "Both series meet in the base year, so the gap after it is the contribution of the part held fixed.",
+    "The arrows at the right turn that gap into two numbers that add up to the whole rise.",
+    "Filled circles and hollow squares keep the series apart without colour."
+   ],
+   "change_first": "Change the base year; the fixed series, the arrows and their numbers follow from it.",
+   "differs_from_original": "The arrows have filled heads. The original is set in the journal's serif font.",
+   "do_file": "do/2021-04.do",
+   "list_year": 2021,
+   "aea_title": "Business incomes at the top",
+   "aea_page": "https://www.aeaweb.org/research/chart/inequality-pass-through-income-us",
+   "figure": "Figure 3",
+   "citation": "Kopczuk, Wojciech, and Eric Zwick. 2020. \"Business Incomes at the Top.\" Journal of Economic Perspectives 34 (4): 27–51.",
+   "doi": "https://doi.org/10.1257/jep.34.4.27",
+   "replication_package": []
+  },
+  {
+   "id": "2021-05",
+   "type": "threshold_density",
+   "type_name": "Distribution around a threshold",
+   "title": "Binned distribution with a fit on each side of a threshold",
+   "answers": "Is there a jump in the distribution at a threshold?",
+   "why_it_works": [
+    "Dots show the raw share in each narrow bin.",
+    "The smooth line is fitted apart on each side, so a jump is not smoothed away.",
+    "Units exactly at the threshold are shown both in and out."
+   ],
+   "change_first": "Put in one row per unit with the variable and the kind of unit, then set the threshold and the width of a bin.",
+   "differs_from_original": "",
+   "do_file": "do/2021-05.do",
+   "list_year": 2021,
+   "aea_title": "Relative Income in Households",
+   "aea_page": "https://www.aeaweb.org/research/charts/coworking-couples-earnings-gender-breadwinner",
+   "figure": "Figure 9",
+   "citation": "Zinovyeva, Natalia, and Maryna Tverdostup. 2021. \"Gender Identity, Coworking Spouses, and Relative Income within Households.\" American Economic Journal: Applied Economics 13 (4): 258–284.",
+   "doi": "https://doi.org/10.1257/app.20180542",
+   "replication_package": [
+    "https://doi.org/10.3886/E120468"
+   ]
+  },
+  {
+   "id": "2021-06",
+   "type": "coef_groups",
+   "type_name": "Estimates by group or quartile",
+   "title": "One estimate and interval per quartile",
+   "answers": "Does the effect grow or shrink from the lowest to the highest quartile of a group variable?",
+   "why_it_works": [
+    "One dot and one interval per quartile, and nothing else.",
+    "The interval is in another colour than the dot, so both are seen where they meet.",
+    "A solid zero line shows at once which intervals reach zero."
+   ],
+   "change_first": "Put in your four estimates and intervals, and set the y-axis labels to your range.",
+   "differs_from_original": "",
+   "do_file": "do/2021-06.do",
+   "list_year": 2021,
+   "aea_title": "Trickle down corruption",
+   "aea_page": "https://www.aeaweb.org/research/charts/corruption-test-cheating-mexico",
+   "figure": "Figure 3",
+   "citation": "Ajzenman, Nicolás. 2021. \"The Power of Example: Corruption Spurs Corruption.\" American Economic Journal: Applied Economics 13 (2): 230–257.",
+   "doi": "https://doi.org/10.1257/app.20180612",
+   "replication_package": [
+    "https://doi.org/10.3886/E118971"
+   ]
+  },
+  {
+   "id": "2021-07",
+   "type": "bars",
+   "type_name": "Bars by group",
+   "title": "Paired bars above and below zero, two groups",
+   "answers": "Where did each group gain and lose, and was the change larger for one group?",
+   "why_it_works": [
+    "Gains go up and losses go down from one zero line.",
+    "The two groups stand side by side in a dark and a light shade of one colour, so they also part in grey print.",
+    "Small intervals sit on the bar ends."
+   ],
+   "change_first": "Put in your means and intervals, and the names of your categories in the local acts.",
+   "differs_from_original": "",
+   "do_file": "do/2021-07.do",
+   "list_year": 2021,
+   "aea_title": "How COVID-19 exacerbated the gender gap in academia",
+   "aea_page": "https://www.aeaweb.org/research/charts/covid-disruptions-gender-gap-academia",
+   "figure": "Figure 2",
+   "citation": "Deryugina, Tatyana, Olga Shurchkov, and Jenna Stearns. 2021. \"COVID-19 Disruptions Disproportionately Affect Female Academics.\" AEA Papers and Proceedings 111: 164–168.",
+   "doi": "https://doi.org/10.1257/pandp.20211017",
+   "replication_package": [
+    "https://doi.org/10.3886/E139263",
+    "https://doi.org/10.3886/E131761"
+   ]
+  },
+  {
+   "id": "2021-08",
+   "type": "binscatter",
+   "type_name": "Binned scatter with a fit, by group",
+   "title": "Binned means joined by lines, with a 45 degree line",
+   "answers": "How much steeper does the link become when the x-variable is measured in another way?",
+   "why_it_works": [
+    "Binned means are joined by lines, so the shape is seen and not only a slope.",
+    "A grey 45 degree line shows what a one-for-one link would look like.",
+    "Colour and marker shape both tell the four measures apart."
+   ],
+   "change_first": "Put in your data in long form, one row per person and measure, with x and y in the same unit.",
+   "differs_from_original": "",
+   "do_file": "do/2021-08.do",
+   "list_year": 2021,
+   "aea_title": "Building a family dynasty",
+   "aea_page": "https://www.aeaweb.org/research/charts/extended-family-dynasty-education",
+   "figure": "Figure 1",
+   "citation": "Adermon, Adrian, Mikael Lindahl, and Mårten Palme. 2021. \"Dynastic Human Capital, Inequality, and Intergenerational Mobility.\" American Economic Review 111 (5): 1523–1548.",
+   "doi": "https://doi.org/10.1257/aer.20190553",
+   "replication_package": [
+    "https://doi.org/10.3886/E123761"
+   ]
+  },
+  {
+   "id": "2021-09",
+   "type": "event_study",
+   "type_name": "Event study with intervals",
+   "title": "Joined estimates in a grey band with an outline",
+   "answers": "How does the effect move from period to period, and when is it different from zero?",
+   "why_it_works": [
+    "The band closes to a point in the base year, so the reader sees what all else is compared with.",
+    "The dotted lines lie on the band and stay visible.",
+    "Small ticks show every period, but only a few years are written out."
+   ],
+   "change_first": "Put your years, estimates and interval ends in block 1, and set the base year.",
+   "differs_from_original": "",
+   "do_file": "do/2021-09.do",
+   "list_year": 2021,
+   "aea_title": "Increasing access to knowledge",
+   "aea_page": "https://www.aeaweb.org/research/charts/copyright-protections-scientific-innovation",
+   "figure": "Figure 4",
+   "citation": "Biasi, Barbara, and Petra Moser. 2021. \"Effects of Copyrights on Science: Evidence from the WWII Book Republication Program.\" American Economic Journal: Microeconomics 13 (4): 218–260.",
+   "doi": "https://doi.org/10.1257/mic.20190113",
+   "replication_package": [
+    "https://doi.org/10.3886/E118468"
+   ]
+  },
+  {
+   "id": "2021-10",
+   "type": "event_lines",
+   "type_name": "Paths around an event, several groups",
+   "title": "Event paths: colour for group, fill for kind",
+   "answers": "Do two groups part after an event, and does the gap depend on the kind of unit?",
+   "why_it_works": [
+    "Colour shows the group and filled or hollow markers show the kind, so four paths need only two codes.",
+    "The event is named beside the dashed line.",
+    "The long-run numbers with standard errors are printed in an empty corner."
+   ],
+   "change_first": "Bring b and se for the four series, and replace the long-run numbers in the corner with your own estimates.",
+   "differs_from_original": "The printed numbers have a white box, so that the grid line does not run through them.",
+   "do_file": "do/2021-10.do",
+   "list_year": 2021,
+   "aea_title": "Understanding the child penalty",
+   "aea_page": "https://www.aeaweb.org/research/charts/child-penalties-biological-adoptive-families",
+   "figure": "Panel A of Figure 1",
+   "citation": "Kleven, Henrik, Camille Landais, and Jakob Egholt Søgaard. 2021. \"Does Biology Drive Child Penalties? Evidence from Biological and Adoptive Families.\" American Economic Review: Insights 3 (2): 183–198.",
+   "doi": "https://doi.org/10.1257/aeri.20200260",
+   "replication_package": [
+    "https://doi.org/10.3886/E120831"
+   ]
+  }
+ ]
+}

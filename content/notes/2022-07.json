@@ -1,0 +1,12 @@
+{
+ "id": "2022-07",
+ "title": "Binned scatter after controls, with one line",
+ "message": "Is there a straight link between two variables once the controls are taken out?",
+ "why": [
+  "About twenty binned means stand in for all rows, so the cloud can be read.",
+  "The far bin is left in view, so the reader can judge how much the line leans on it.",
+  "One line in a second colour gives the slope."
+ ],
+ "change": "Put in your x, y and controls, and set the y-axis labels to your range.",
+ "differs": ""
+}

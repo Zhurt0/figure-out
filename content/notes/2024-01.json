@@ -1,0 +1,12 @@
+{
+ "id": "2024-01",
+ "title": "Joined circles with grey intervals and a line before year 0",
+ "message": "Was the outcome flat before the event, and how does the effect move after it?",
+ "why": [
+  "The dark line carries the path, and the grey intervals stay behind it.",
+  "The dashed line stands between the last year before and the first year after.",
+  "Light grid lines let the reader take off values."
+ ],
+ "change": "Put your estimates and interval ends in block 1, and name the outcome in the title.",
+ "differs": "The circles have a plain light grey fill."
+}

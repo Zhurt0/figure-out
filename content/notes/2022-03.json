@@ -1,0 +1,12 @@
+{
+ "id": "2022-03",
+ "title": "Two series in different units on two y axes",
+ "message": "Do two measures in different units move together over time?",
+ "why": [
+  "Colour and marker tell the two series apart.",
+  "A tick for every year and a label for every second one keep the axis readable.",
+  "The two scales are chosen so that the lines run close together, which is a choice of the author."
+ ],
+ "change": "Change the two scales, and say in the note how they were chosen.",
+ "differs": "The legend stands at the top right and says which axis each line belongs to; the original does not say it. The original is set in the journal's serif font."
+}

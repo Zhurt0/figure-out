@@ -1,0 +1,12 @@
+{
+ "id": "2021-08",
+ "title": "Binned means joined by lines, with a 45 degree line",
+ "message": "How much steeper does the link become when the x-variable is measured in another way?",
+ "why": [
+  "Binned means are joined by lines, so the shape is seen and not only a slope.",
+  "A grey 45 degree line shows what a one-for-one link would look like.",
+  "Colour and marker shape both tell the four measures apart."
+ ],
+ "change": "Put in your data in long form, one row per person and measure, with x and y in the same unit.",
+ "differs": ""
+}

@@ -1,0 +1,125 @@
+{
+ "types": {
+  "event_study": "事件研究图（带区间）",
+  "effect_path": "处理后各期或各年龄的效应",
+  "event_lines": "事件前后多组走势",
+  "series_shock": "冲击前后的时间序列",
+  "series_trend": "长期趋势（一组或多组）",
+  "synthetic": "处理单位与加权对照",
+  "binscatter": "分组分箱散点与拟合线",
+  "rd": "断点回归",
+  "threshold_density": "门槛附近的分布",
+  "coef_groups": "按组或分位的估计值",
+  "bars": "分组柱状图",
+  "quantile": "沿分布的效应",
+  "dose_profile": "结果随剂量变化（分组）",
+  "stacked_area": "堆积面积图",
+  "cdf": "累积分布",
+  "raincloud": "散点、箱线与密度合图",
+  "labelled_scatter": "标注名称的散点图",
+  "map": "地图"
+ },
+ "cards": {
+  "Authors' replication package": "作者的复现包",
+  "Not as in the original:": "与原图不同之处：",
+  ", drawn with made-up data": "，用虚构数据绘制",
+  "AEA list of": "AEA 榜单",
+  "Change first:": "先改这里：",
+  "Design after": "设计参照",
+  " of": "，出自",
+  "Original chart at the AEA": "AEA 网站上的原图",
+  "Stata code": "Stata 代码",
+  "Copy": "复制",
+  "Copied": "已复制",
+  "Press Ctrl+C": "请按 Ctrl+C",
+  "Download": "下载",
+  " figure": " 张图",
+  " figures": " 张图"
+ },
+ "page": [
+  [
+   "{{N}} figure designs from the AEA's yearly lists of featured charts, each redrawn in Stata with made-up data: copy the code, or give the skill to your AI agent.",
+   "AEA 每年精选图表榜单中的 {{N}} 种图形设计，全部用 Stata 和虚构数据重画：可以直接复制代码，也可以把 skill 交给你的 AI 助手。"
+  ],
+  [
+   "Give it to your AI agent",
+   "交给你的 AI 助手"
+  ],
+  [
+   "The AEA featured graph skill holds all {{N}} programs, and tells the agent how to choose a design for your question, put in your data and check the picture.",
+   "AEA featured graph skill 包含全部 {{N}} 个程序，并告诉 AI 助手如何按你的问题选图、换上你的数据、检查成图。"
+  ],
+  [
+   "Download the skill",
+   "下载 skill"
+  ],
+  [
+   "read it first",
+   "先看内容"
+  ],
+  [
+   "Unzip into your agent's skills folder. For Claude Code:",
+   "解压到 AI 助手的 skills 文件夹。Claude Code 用户放在："
+  ],
+  [
+   "<li>Ask, for example: <em>“Draw my event study in the design of figure 2026-01”</em>, or <em>“Which AEA featured graph fits these estimates?”</em></li>",
+   "<li>然后直接提要求，例如<em>“按 2026-01 的设计画我的事件研究图”</em>，或<em>“这组估计值适合哪张 AEA featured graph？”</em></li>"
+  ],
+  [
+   "The agent hands you a do-file. You run it on your own data.",
+   "AI 助手会给你一个 do 文件，你在自己的数据上运行。"
+  ],
+  [
+   "Search a design, an author, a topic",
+   "搜索图形、作者或主题"
+  ],
+  [
+   "Search the figures",
+   "搜索图表"
+  ],
+  [
+   "Year of the list",
+   "榜单年份"
+  ],
+  [
+   "All years",
+   "全部年份"
+  ],
+  [
+   "Kind of figure",
+   "图形类型"
+  ],
+  [
+   ">All <i>{{N}}</i>",
+   ">全部 <i>{{N}}</i>"
+  ],
+  [
+   "No figure matches. Try one word, or choose all kinds and years.",
+   "没有符合的图。可以只输入一个词，或选择全部类型和年份。"
+  ],
+  [
+   "All programs ran in Stata 18 under <code>version 15</code>. Lists:",
+   "全部程序已在 Stata 18 中以 <code>version 15</code> 运行。历年榜单："
+  ],
+  [
+   "By the same author:",
+   "同一作者的其他网站："
+  ],
+  [
+   " and <a href=\"https://zhurt0.github.io/beautiful-danish-data/datamark/\">",
+   " 和 <a href=\"https://zhurt0.github.io/beautiful-danish-data/datamark/\">"
+  ],
+  [
+   "Every year the American Economic Association lists its ten most-viewed Featured Charts. Figure Out takes all 60 from 2021 to 2026 and shows the code that draws each one. Copy the code, swap in your data, and the chart is yours. Or download the skill and let your AI agent draw it for you.",
+   "美国经济学会每年公布浏览量最高的十张 Featured Charts。Figure Out 收齐了 2021 到 2026 年的 60 张，给出画每一张图的代码。复制代码，换上你的数据，图就是你的；也可以下载 skill，让你的 AI 助手替你画。"
+  ],
+  [
+   "The pictures here are redrawn from made-up data, so they show the form and no finding. This site is not affiliated with the AEA. If your figure follows one of these charts, cite its paper.",
+   "这里的图都是用虚构数据重画的，只展示形式，不代表任何发现。本站与 AEA 无关。如果你的图沿用了其中某张的形式，请引用原论文。"
+  ],
+  [
+   "The programs are our own work, written after looking at the published figures; they are not the authors' code. The original charts belong to the AEA and the authors and are linked, not copied.",
+   "程序是我们看着已发表的图自己写的，不是作者的代码。原图版权属于 AEA 和作者，这里只给链接，没有复制。"
+  ]
+ ]
+}

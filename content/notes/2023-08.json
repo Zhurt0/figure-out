@@ -1,0 +1,12 @@
+{
+ "id": "2023-08",
+ "title": "Two factors, two crossing lines, values written out",
+ "message": "Does the effect of one factor change sign with the level of a second factor?",
+ "why": [
+  "Four means need only two lines, and the crossing shows the interaction.",
+  "Values and line names stand on the plot, so no legend is needed.",
+  "The y-axis starts at zero, so the gaps keep their true size."
+ ],
+ "change": "Put your four means in block 1 and the names of the two factors in block 2.",
+ "differs": "The names of the lines stand on white, so that the grid does not run through them."
+}

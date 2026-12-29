@@ -1,0 +1,12 @@
+{
+ "id": "2023-06",
+ "title": "Scatter with a three-letter code at every dot",
+ "message": "How do two measures go together across many units, and which unit is where?",
+ "why": [
+  "Every dot has a short code, so any unit can be found.",
+  "One colour and light lines leave the room to the codes.",
+  "No fitted line, so the reader sees the spread itself."
+ ],
+ "change": "Put your codes and two variables in block 1, then set width and height in block 2 to the size of your codes.",
+ "differs": "The code looks for a free place for each label, so labels do not overlap as some do in the original."
+}

@@ -1,0 +1,12 @@
+{
+ "id": "2021-02",
+ "title": "Paired bars with two lines on a second axis",
+ "message": "Did the outcome change because more people are in the high categories, or because the rate within each category changed?",
+ "why": [
+  "Bars show how many people are in each category; lines show the rate within it.",
+  "Both axes start at zero and share one x-axis, so size and rate are read together.",
+  "Period names stand next to the bars and lines, so there is no legend."
+ ],
+ "change": "Put in your shares and rates, and keep the ratio of the two axis ranges the same when you change one.",
+ "differs": "The original is set in a serif font; this uses the default font of Stata."
+}

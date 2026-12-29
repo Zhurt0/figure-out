@@ -1,0 +1,12 @@
+{
+ "id": "2022-08",
+ "title": "Two maps before and after with the same grey classes",
+ "message": "Did the outcome change along a line, such as a road or a canal, after an event?",
+ "why": [
+  "Both maps use the same five classes, so shades can be compared.",
+  "The thick line and the named towns show where to look.",
+  "Grey shades from white to dark keep the order of the classes."
+ ],
+ "change": "Replace the made-up districts with your own boundary file and merge your two values to it.",
+ "differs": "A real map needs a boundary file (spshape2dta and grmap come with Stata 15); here made-up districts on a crooked grid take its place."
+}

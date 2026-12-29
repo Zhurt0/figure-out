@@ -1,0 +1,12 @@
+{
+ "id": "2023-01",
+ "title": "Three panels of long trends with a boxed legend each",
+ "message": "How have the shares of several groups changed over many decades?",
+ "why": [
+  "Colour, dash and hollow marker all differ, so the lines can be told apart in grey print.",
+  "Markers sit on the years that were measured, and straight lines join them.",
+  "Each panel has its own legend, because the groups differ between panels."
+ ],
+ "change": "Put in your years and one variable per group for each panel, then the group names and the ranges of the axes.",
+ "differs": "Two lines have long and short dashes instead of dash and dot, and the third panel is a little taller than the others."
+}

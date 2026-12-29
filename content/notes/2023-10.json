@@ -1,0 +1,12 @@
+{
+ "id": "2023-10",
+ "title": "Index lines with one series in red and names beside them",
+ "message": "Does the outcome grow faster than the things that might explain it?",
+ "why": [
+  "All series are 100 in one base year, so series in different units share one axis.",
+  "The outcome is red and the possible causes are blue and green.",
+  "Names stand beside the lines in the colour of the line, so no legend is needed."
+ ],
+ "change": "Put in your series, set the base year, and move the names to free places near the lines.",
+ "differs": ""
+}

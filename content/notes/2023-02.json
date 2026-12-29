@@ -1,0 +1,12 @@
+{
+ "id": "2023-02",
+ "title": "Paths around an event for seven groups, two outcomes",
+ "message": "How do many groups move after the same event, in two outcomes?",
+ "why": [
+  "Colour, marker and line pattern all differ, so seven paths can be followed without intervals.",
+  "The two panels share the time axis and one legend.",
+  "All paths start near zero, so the fan after the event is easy to see."
+ ],
+ "change": "Bring one row per group and period with the two outcomes, and give the names, colours and markers of your groups.",
+ "differs": ""
+}

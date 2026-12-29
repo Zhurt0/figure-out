@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="{{LANG}}">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{NAME}}: {{TITLE}}</title>
+<meta name="description" content="{{N}} figure designs from the AEA's yearly lists of featured charts, each redrawn in Stata with made-up data: copy the code, or give the skill to your AI agent.">
+<meta name="author" content="Rentian Zhu">
+<link rel="canonical" href="{{SELF}}">
+<link rel="alternate" hreflang="en" href="{{URL}}">
+<link rel="alternate" hreflang="zh" href="{{URL}}zh/">
+<style>
+:root { --ink: #1c2430; --soft: #566072; --line: #dde1e7; --bg: #ffffff; --pale: #f4f6f8; --acc: #0b5c6b; --serif: "Source Serif 4", "Iowan Old Style", Palatino, Georgia, serif; --sans: system-ui, -apple-system, "Segoe UI", Helvetica, Arial, sans-serif; --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+* { box-sizing: border-box; margin: 0; }
+html { scroll-behavior: smooth; scroll-padding-top: 70px; }
+body { font: 16px/1.55 var(--sans); color: var(--ink); background: var(--bg); }
+.w { max-width: 1120px; margin: 0 auto; padding: 0 24px; }
+a { color: var(--acc); }
+a:focus-visible, button:focus-visible, summary:focus-visible, input:focus-visible, select:focus-visible { outline: 2px solid var(--acc); outline-offset: 2px; }
+header { padding: 44px 0 30px; }
+.by { font-size: .86rem; display: flex; justify-content: space-between; }
+h1 { font: 700 clamp(2.1rem, 6vw, 3.3rem)/1.1 var(--serif); margin: 6px 0 12px; }
+.tag { font: italic 1.35rem/1.4 var(--serif); margin-bottom: 14px; }
+.lead { font: 1.2rem/1.55 var(--serif); max-width: 42em; }
+:lang(zh) .tag, :lang(zh) em { font-style: normal; }
+.note { font-size: .92rem; color: var(--soft); max-width: 54em; margin-top: 12px; }
+.skill { background: var(--pale); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); padding: 34px 0; }
+.skill .w { display: grid; grid-template-columns: 1fr 1fr; gap: 14px 48px; }
+h2 { font: 700 1.6rem/1.25 var(--serif); margin-bottom: 10px; }
+.skill h2, .skill .get { grid-column: 1; }
+.skill p + p { margin-top: 10px; }
+.skill ol { grid-column: 2; grid-row: 1 / span 3; padding-left: 1.2em; }
+.skill li { margin-bottom: 9px; }
+.get { display: flex; flex-wrap: wrap; gap: 10px 18px; align-items: center; }
+.btn { display: inline-block; background: var(--acc); color: #fff; text-decoration: none; font-weight: 600; padding: 11px 20px; border-radius: 6px; }
+.btn:hover { background: #084854; }
+code { font: .88em var(--mono); }
+.tools { position: sticky; top: 0; background: var(--bg); border-bottom: 1px solid var(--line); padding: 10px 0; z-index: 2; }
+.tools .w { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+.tools input, .tools select { font: inherit; font-size: 1rem; padding: 7px 10px; border: 1px solid #aeb6c2; border-radius: 6px; background: #fff; color: inherit; }
+.tools input { flex: 1 1 200px; min-width: 0; }
+.count { font-size: .86rem; color: var(--soft); min-width: 7em; }
+.chips { padding: 22px 0 4px; display: flex; flex-wrap: wrap; gap: 8px; }
+.chip { font: inherit; font-size: .86rem; padding: 5px 12px; border: 1px solid var(--line); background: #fff; color: inherit; border-radius: 99px; cursor: pointer; }
+.chip i { font-style: normal; color: var(--soft); }
+.chip:hover { border-color: var(--acc); }
+.chip[aria-pressed="true"] { background: var(--acc); border-color: var(--acc); color: #fff; } .chip[aria-pressed="true"] i { color: #fff; }
+.fig { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 0 36px; padding: 36px 0; border-bottom: 1px solid var(--line); }
+.fig[hidden] { display: none; }
+.pic img { width: 100%; height: auto; display: block; }
+.kind { font-size: .82rem; color: var(--soft); }
+.t { font: 700 1.3rem/1.3 var(--serif); margin: 2px 0 8px; } .t a { color: inherit; text-decoration: none; } .t a:hover { text-decoration: underline; }
+.txt ul { padding-left: 1.1em; margin: 10px 0; font-size: .95rem; } .txt li { margin-bottom: 4px; }
+.chg, .cite { font-size: .88rem; margin-top: 8px; } .cite { color: var(--soft); overflow-wrap: anywhere; }
+.code { grid-column: 1 / -1; margin-top: 14px; min-width: 0; }
+summary { cursor: pointer; font-weight: 600; color: var(--acc); width: max-content; padding: 4px 0; }
+.bar { display: flex; gap: 16px; align-items: center; margin: 8px 0; font-size: .92rem; }
+.copy { font: inherit; font-weight: 600; padding: 6px 16px; border: 1px solid var(--acc); background: #fff; color: var(--acc); border-radius: 6px; cursor: pointer; }
+pre { background: var(--pale); border: 1px solid var(--line); border-radius: 6px; padding: 16px; overflow: auto; max-height: 560px; font-size: 13px; line-height: 1.5; } pre code { font-size: inherit; }
+.none { padding: 50px 0; color: var(--soft); }
+footer { padding: 36px 0 60px; font-size: .9rem; color: var(--soft); } footer p { max-width: 62em; margin-bottom: 8px; }
+@media (max-width: 800px) { .skill .w, .fig { grid-template-columns: minmax(0, 1fr); } .skill ol { grid-column: 1; grid-row: auto; } .txt { margin-top: 14px; } .w { padding: 0 16px; } .chips { flex-wrap: nowrap; overflow-x: auto; padding-bottom: 8px; } .chip { flex: none; } }
+</style>
+</head>
+<body>
+<header><div class="w">
+<p class="by"><a href="https://zhurt0.github.io/rentianzhu/">Rentian Zhu</a><a href="{{OTHER}}" lang="{{OTHERLANG}}">{{OTHERNAME}}</a></p>
+<h1>{{NAME}}</h1>
+<p class="tag">{{TAGLINE}}</p>
+<p class="lead">Every year the American Economic Association lists its ten most-viewed Featured Charts. Figure Out takes all 60 from 2021 to 2026 and shows the code that draws each one. Copy the code, swap in your data, and the chart is yours. Or download the skill and let your AI agent draw it for you.</p>
+<p class="note">The pictures here are redrawn from made-up data, so they show the form and no finding. This site is not affiliated with the AEA. If your figure follows one of these charts, cite its paper.</p>
+</div></header>
+<section class="skill" id="skill"><div class="w">
+<h2>Give it to your AI agent</h2>
+<div><p>The AEA featured graph skill holds all {{N}} programs, and tells the agent how to choose a design for your question, put in your data and check the picture.</p></div>
+<p class="get"><a class="btn" href="{{ROOT}}aea-featured-graph.zip" download>Download the skill</a> <span>{{ZIP_KB}} KB · <a href="{{ROOT}}SKILL.md">read it first</a></span></p>
+<ol><li>Unzip into your agent's skills folder. For Claude Code: <code>~/.claude/skills/</code></li>
+<li>Ask, for example: <em>“Draw my event study in the design of figure 2026-01”</em>, or <em>“Which AEA featured graph fits these estimates?”</em></li>
+<li>The agent hands you a do-file. You run it on your own data.</li></ol>
+</div></section>
+<div class="tools"><div class="w"><input id="q" type="search" placeholder="Search a design, an author, a topic" aria-label="Search the figures" autocomplete="off"><select id="y" aria-label="Year of the list"><option value="">All years</option>{{YOPTS}}</select><span class="count" id="n" aria-live="polite">{{N}}{{MANY}}</span></div></div>
+<main class="w">
+<div class="chips" role="group" aria-label="Kind of figure"><button type="button" class="chip" data-t="" aria-pressed="true">All <i>{{N}}</i></button>{{CHIPS}}</div>
+{{CARDS}}
+<p class="none" id="none" hidden>No figure matches. Try one word, or choose all kinds and years.</p>
+</main>
+<footer><div class="w">
+<p>The programs are our own work, written after looking at the published figures; they are not the authors' code. The original charts belong to the AEA and the authors and are linked, not copied.</p>
+<p>All programs ran in Stata 18 under <code>version 15</code>. Lists: <a href="https://www.aeaweb.org/research/chart/top-ten-charts-2026">2026</a>, <a href="https://www.aeaweb.org/research/charts/top-ten-charts-2025">2025</a>, <a href="https://www.aeaweb.org/research/charts/top-ten-charts-2024">2024</a>, <a href="https://www.aeaweb.org/research/charts/top-ten-charts-2023">2023</a>, <a href="https://www.aeaweb.org/research/charts/top-ten-charts-2022">2022</a>, <a href="https://www.aeaweb.org/research/charts/top-ten-chart-of-the-week-2021">2021</a>. By the same author: <a href="https://zhurt0.github.io/beautiful-danish-data/">Beautiful Danish Data</a> and <a href="https://zhurt0.github.io/beautiful-danish-data/datamark/">Datamark</a>.</p>
+</div></footer>
+<script>
+(function () {
+  var figs = [].slice.call(document.querySelectorAll('.fig')), chips = [].slice.call(document.querySelectorAll('.chip')), q = document.getElementById('q'), y = document.getElementById('y'), t = '';
+  function plain(s) { return s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/ø/g, 'o').replace(/æ/g, 'ae').replace(/å/g, 'a'); }
+  figs.forEach(function (f) { f.w = plain(f.dataset.w); });
+  function show() {
+    var words = plain(q.value).split(/\s+/).filter(Boolean), n = 0;
+    figs.forEach(function (f) { var ok = (!t || f.dataset.t === t) && (!y.value || f.dataset.y === y.value) && words.every(function (w) { return f.w.indexOf(w) >= 0; }); f.hidden = !ok; if (ok) n++; });
+    document.getElementById('n').textContent = n + (n === 1 ? '{{ONE}}' : '{{MANY}}'); document.getElementById('none').hidden = n > 0;
+  }
+  chips.forEach(function (c) { c.onclick = function () { t = c.dataset.t; chips.forEach(function (d) { d.setAttribute('aria-pressed', d === c); }); show(); }; });
+  q.oninput = show; y.onchange = show;
+  document.addEventListener('click', function (ev) {
+    if (!ev.target.classList.contains('copy')) return;
+    var b = ev.target, code = b.closest('.code').querySelector('code').textContent;
+    navigator.clipboard.writeText(code).then(function () { b.textContent = '{{COPIED}}'; }, function () { b.textContent = '{{PRESS}}'; var r = document.createRange(); r.selectNodeContents(b.closest('.code').querySelector('code')); getSelection().removeAllRanges(); getSelection().addRange(r); }).then(function () { setTimeout(function () { b.textContent = '{{COPY}}'; }, 1800); });
+  });
+})();
+</script>
+</body>
+</html>

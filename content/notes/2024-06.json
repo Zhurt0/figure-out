@@ -1,0 +1,12 @@
+{
+ "id": "2024-06",
+ "title": "All units in grey, average in black, one in red",
+ "message": "Is one unit unusual compared with all other units after the same kind of event?",
+ "why": [
+  "Every unit is shown in thin grey, so the spread is visible and not only the average.",
+  "Only two lines have weight: the average and the unit of interest.",
+  "All paths are set to 100 at the event, so units of different size can be compared."
+ ],
+ "change": "Bring one row per unit and month with 100 at the event, and set the id of the unit to be drawn in red.",
+ "differs": "A second line in the note says what the three line colours mean, and all units pass through exactly 100 at the event."
+}
