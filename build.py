@@ -14,7 +14,7 @@ for c in charts:
               "replication_package": c["replication"]["urls"] if c["replication"]["found"] else []})
 assert len(F) == 60 and len({f["title"] for f in F}) == 60, [t for t in {f["title"] for f in F} if [f["title"] for f in F].count(t) > 1]
 types = [{k: T[t][k] for k in ("slug", "name", "question", "use_when", "do_not_use_when")} | {"figures": [f["id"] for f in F if f["type"] == t]} for t in ORDER]
-index = {"name": "aea-featured-graph", "site": SITE["url"], "data": "All data in the do-files are made up.", "rights": "The do-files are our own code. The published charts belong to the AEA and the authors: follow the links, do not copy them. Cite the paper whose design you follow.", "types": types, "figures": F}
+index = {"name": "aea-featured-graph", "site": SITE["url"], "data": "All data in the do-files are made up.", "license": "CC BY 4.0, https://creativecommons.org/licenses/by/4.0/. Credit: Rentian Zhu, Figure Out, " + SITE["url"], "rights": "The do-files are our own code. The published charts belong to the AEA and the authors: follow the links, do not copy them. Cite the paper whose design you follow.", "types": types, "figures": F}
 (R / "figures.json").write_text(json.dumps(index, ensure_ascii=False, indent=1) + "\n")
 yrs = f'{min(f["list_year"] for f in F)} to {max(f["list_year"] for f in F)}'
 table = "| The question | Type | Figures |\n|---|---|---|\n" + "\n".join(f'| {t["question"]} | {t["name"]} | {", ".join(t["figures"])} |' for t in types)

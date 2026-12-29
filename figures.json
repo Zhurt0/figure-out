@@ -2,6 +2,7 @@
  "name": "aea-featured-graph",
  "site": "https://zhurt0.github.io/figure-out/",
  "data": "All data in the do-files are made up.",
+ "license": "CC BY 4.0, https://creativecommons.org/licenses/by/4.0/. Credit: Rentian Zhu, Figure Out, https://zhurt0.github.io/figure-out/",
  "rights": "The do-files are our own code. The published charts belong to the AEA and the authors: follow the links, do not copy them. Cite the paper whose design you follow.",
  "types": [
   {
