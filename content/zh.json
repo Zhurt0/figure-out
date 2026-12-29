@@ -48,10 +48,6 @@
    "交给你的 AI 助手"
   ],
   [
-   "The AEA featured graph skill holds all {{N}} programs, and tells the agent how to choose a design for your question, put in your data and check the picture.",
-   "AEA featured graph skill 包含全部 {{N}} 个程序，并告诉 AI 助手如何按你的问题选图、换上你的数据、检查成图。"
-  ],
-  [
    "Download the skill",
    "下载 skill"
   ],
@@ -104,18 +100,6 @@
    "程序是我们看着已发表的图自己写的，不是作者的代码。原图版权属于 AEA 和作者，这里只给链接，没有复制。"
   ],
   [
-   "<p>Then ask, for example: <em>“Draw my event study in the design of figure 2026-01”</em>, or <em>“Which AEA featured graph fits these estimates?”</em></p>",
-   "<p>装好后直接提要求，例如<em>“按 2026-01 的设计画我的事件研究图”</em>，或<em>“这组估计值适合哪张 AEA featured graph？”</em></p>"
-  ],
-  [
-   "Install it: paste into a terminal",
-   "安装：粘贴到终端"
-  ],
-  [
-   "This is the folder of Claude Code. For another agent, change the folder.",
-   "这是 Claude Code 的文件夹；其他 AI 助手请换成它自己的文件夹。"
-  ],
-  [
    "aria-label=\"From basic Stata to a journal figure\"",
    "aria-label=\"从 Stata 默认图到期刊水准\""
   ],
@@ -138,6 +122,14 @@
   [
    "Typeface:",
    "字体："
+  ],
+  [
+   "Paste into a terminal:",
+   "粘贴到终端："
+  ],
+  [
+   "The folder is for Claude Code; for another agent, change it.",
+   "这是 Claude Code 的文件夹，其他 AI 助手请自行更换。"
   ]
  ]
 }

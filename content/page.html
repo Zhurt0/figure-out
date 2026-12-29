@@ -31,20 +31,19 @@ a:focus-visible, button:focus-visible, summary:focus-visible, input:focus-visibl
 h1 { font: 700 1.7rem/1.1 var(--serif); letter-spacing: .04em; text-transform: uppercase; margin-top: 2px; white-space: nowrap; color: var(--blue); } h1 b { color: var(--navy); }
 .right { display: flex; align-items: center; gap: 8px 18px; font-size: .88rem; }
 .lang { display: flex; order: 2; font-size: .8rem; letter-spacing: .04em; border: 1px solid var(--line); border-radius: 999px; overflow: hidden; } .lang > * { padding: 3px 11px; } .lang span { background: var(--navy); color: #fff; } .lang a { color: var(--soft); }
-.intro { padding: 40px 0 34px; }
-.tag { font: 700 clamp(1.7rem, 4.6vw, 2.5rem)/1.2 var(--serif); color: var(--navy); margin-bottom: 14px; }
-.lead { font: 1.2rem/1.55 var(--serif); max-width: 42em; }
+.intro { padding: 32px 0; border-bottom: 1px solid var(--line); }
+.intro .w { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); gap: 24px 44px; align-items: start; }
+.tag { font: 700 1.75rem/1.2 var(--serif); text-wrap: balance; color: var(--navy); margin-bottom: 14px; }
+.lead { font: 1.1rem/1.5 var(--serif); max-width: 42em; }
 :lang(zh) em { font-style: normal; }
 .note { font-size: .92rem; color: var(--soft); max-width: 54em; margin-top: 12px; }
-.skill { background: var(--pale); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); padding: 34px 0; }
-.skill .w { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); gap: 20px 48px; }
+.skill { background: var(--pale); border: 1px solid var(--line); border-radius: 10px; padding: 18px 20px 20px; } .skill h2 { font-size: 1.25rem; margin-bottom: 6px; }
 h2 { font: 700 1.6rem/1.25 var(--serif); margin-bottom: 10px;  color: var(--navy); }
-.skill p + p { margin-top: 10px; }
 .get { display: flex; flex-wrap: wrap; gap: 10px 18px; align-items: center; }
-.skill p.get { margin-top: 18px; }
+.skill p.get { margin-top: 14px; }
 .lab { font-weight: 600; font-size: .92rem; } .hint { font-size: .86rem; color: var(--soft); }
 .cmd { display: flex; align-items: flex-start; gap: 12px; margin: 7px 0; padding: 12px; background: #fff; border: 1px solid var(--line); border-radius: 6px; }
-.cmd code { flex: 1; min-width: 0; overflow-wrap: anywhere; line-height: 1.5; }
+.cmd { align-items: center; flex-wrap: wrap; } .cmd code { flex: 1 1 262px; min-width: 0; font-size: 12px; line-height: 1.6; } .cmd span { white-space: nowrap; }
 .steps { padding-top: 36px; padding-bottom: 36px; }
 .nav { display: flex; flex-wrap: wrap; gap: 8px; margin: 16px 0; }
 .nav button { font: inherit; font-size: .9rem; min-width: 38px; min-height: 38px; padding: 4px 12px; border: 1px solid #aeb6c2; border-radius: 6px; background: #fff; color: inherit; cursor: pointer; }
@@ -81,11 +80,11 @@ code { font: .88em var(--mono); }
 .code { grid-column: 1 / -1; margin-top: 14px; min-width: 0; }
 summary { cursor: pointer; font-weight: 600; color: var(--navy); width: max-content; padding: 4px 0; }
 .bar { display: flex; gap: 16px; align-items: center; margin: 8px 0; font-size: .92rem; }
-.copy { font: inherit; font-weight: 600; padding: 6px 16px; border: 1px solid var(--navy); background: #fff; color: var(--navy); border-radius: 6px; cursor: pointer; }
+.copy:not(.btn) { font: inherit; font-weight: 600; padding: 6px 16px; border: 1px solid var(--navy); background: #fff; color: var(--navy); border-radius: 6px; cursor: pointer; } button.btn { font: inherit; font-weight: 600; border: 0; cursor: pointer; padding: 8px 18px; }
 pre { background: #fff; border: 1px solid var(--line); border-radius: 6px; padding: 16px; overflow: auto; max-height: 560px; font-size: 13px; line-height: 1.5; } pre code { font-size: inherit; }
 .none { padding: 50px 0; color: var(--soft); }
 footer { padding: 36px 0 60px; font-size: .9rem; color: var(--soft); } footer p { max-width: 62em; margin-bottom: 8px; }
-@media (max-width: 800px) { .skill .w, .fig { grid-template-columns: minmax(0, 1fr); } .stage { grid-template-columns: minmax(0, 1fr); gap: 16px 0; } .txt { margin-top: 14px; } .w { padding: 0 16px; } .top .w { flex-wrap: wrap; position: relative; } .lang { position: absolute; top: 2px; right: 16px; } .chips { flex-wrap: nowrap; overflow-x: auto; padding-bottom: 8px; } .chip { flex: none; } }
+@media (max-width: 800px) { .intro .w, .fig { grid-template-columns: minmax(0, 1fr); } .stage { grid-template-columns: minmax(0, 1fr); gap: 16px 0; } .txt { margin-top: 14px; } .w { padding: 0 16px; } .top .w { flex-wrap: wrap; position: relative; } .lang { position: absolute; top: 2px; right: 16px; } .chips { flex-wrap: nowrap; overflow-x: auto; padding-bottom: 8px; } .chip { flex: none; } }
 </style>
 </head>
 <body>
@@ -95,18 +94,14 @@ footer { padding: 36px 0 60px; font-size: .9rem; color: var(--soft); } footer p 
 <div class="right"><p class="lang">{{LANGS}}</p><nav aria-label="Other sites"><a href="https://zhurt0.github.io/beautiful-danish-data/{{ZH}}datamark/">Datamark</a> · <a href="https://zhurt0.github.io/beautiful-danish-data/{{ZH}}">Beautiful Danish Data</a></nav></div>
 </div></header>
 <section class="intro"><div class="w">
-<p class="tag">{{TAGLINE}}</p>
+<div><p class="tag">{{TAGLINE}}</p>
 <p class="lead">Every year the American Economic Association lists its ten most-viewed Featured Charts. Figure Out takes all 60 from 2021 to 2026 and shows the code that draws each one. Copy the code, swap in your data, and the chart is yours. Or download the skill and let your AI agent draw it for you.</p>
-<p class="note">The pictures here are redrawn from made-up data, so they show the form and no finding. This site is not affiliated with the AEA. If your figure follows one of these charts, cite its paper.</p>
-</div></section>
-<section class="skill" id="skill"><div class="w">
-<div><h2>Give it to your AI agent</h2>
-<p>The AEA featured graph skill holds all {{N}} programs, and tells the agent how to choose a design for your question, put in your data and check the picture.</p>
-<p>Then ask, for example: <em>“Draw my event study in the design of figure 2026-01”</em>, or <em>“Which AEA featured graph fits these estimates?”</em></p>
+<p class="note">The pictures here are redrawn from made-up data, so they show the form and no finding. This site is not affiliated with the AEA. If your figure follows one of these charts, cite its paper.</p></div>
+<div class="skill" id="skill"><h2>Give it to your AI agent</h2>
+<p class="lab">Paste into a terminal:</p>
+<div class="cmd" data-box><code><span>git clone --depth 1</span> <span>https://github.com/Zhurt0/figure-out</span> <span>~/.claude/skills/aea-featured-graph</span></code><button type="button" class="btn copy">{{COPY}}</button></div>
+<p class="hint">The folder is for Claude Code; for another agent, change it.</p>
 <p class="get"><a class="btn" href="{{ROOT}}aea-featured-graph.zip" download>Download the skill</a> <span>{{ZIP_KB}} KB · <a href="{{ROOT}}SKILL.md">read it first</a></span></p></div>
-<div><p class="lab">Install it: paste into a terminal</p>
-<div class="cmd" data-box><code>git clone --depth 1 https://github.com/Zhurt0/figure-out ~/.claude/skills/aea-featured-graph</code><button type="button" class="copy">{{COPY}}</button></div>
-<p class="hint">This is the folder of Claude Code. For another agent, change the folder.</p></div>
 </div></section>
 <section class="steps w" id="steps" aria-label="From basic Stata to a journal figure">
 <h2>From basic Stata to a journal figure</h2>
