@@ -35,23 +35,29 @@ for f in F:
 assert len({z["title"] for z in NZ.values()}) == len(F) and set(ZH["types"]) == set(ORDER)
 
 
-def card(f, zh):
+def figure(f, zh):
+    """The card in the library, and the window that it opens."""
     s, root, n = (lambda x: ZH["cards"][x]) if zh else (lambda x: x), "../" if zh else "", NZ[f["id"]] if zh else {"title": f["title"], "message": f["answers"], "why": f["why_it_works"], "change": f["change_first"], "differs": f["differs_from_original"]}
     kind = ZH["types"][f["type"]] if zh else f["type_name"]
     pack = "".join(" · " + link(u, s("Authors' replication package")) for u in f["replication_package"][:1])
     cite = e(f["citation"]) + " " + link(f["doi"], e(f["doi"].replace("https://doi.org/", "doi:")))
     words = " ".join([n["title"], n["message"], kind, f["title"], f["type_name"], f["aea_title"], f["citation"], f["id"]]).lower()
     differs = f"""<p class="chg"><b>{s("Not as in the original:")}</b> {e(n["differs"])}</p>""" if n["differs"] else ""
-    return f'''<article class="fig" id="f{f["id"]}" data-t="{f["type"]}" data-y="{f["list_year"]}" data-w="{e(words)}">
-<div class="pic"><img src="{root}{pic(f"png/{f["id"]}.png")}" alt="{e(n["title"])}{s(", drawn with made-up data")}" loading="lazy" width="650"></div>
+    src, alt = root + pic(f"png/{f['id']}.png"), e(n["title"]) + s(", drawn with made-up data")
+    card = f'''<a class="card" href="#f{f["id"]}" data-t="{f["type"]}" data-y="{f["list_year"]}" data-w="{e(words)}"><h3>{e(n["title"])}</h3><span class="shot"><img src="{src}" alt="{alt}" loading="lazy"></span><span class="kind">{e(kind)} · {f["list_year"]}</span></a>'''
+    show = f'''<div class="show" id="show"><div class="head"><span class="no">Fig. {f["id"]}</span><h2>{e(n["title"])}</h2><a class="view" href="#c{f["id"]}">{s("View code")}</a></div>
+<a class="shot" href="#f{f["id"]}"><img src="{src}" alt="{alt}"></a>
+<div class="foot"><em>{s("Made-up data")}</em><span class="pos" aria-live="polite">01 / {len(F)}</span><span><button type="button" class="turn" aria-label="{s("Previous figure")}">←</button><button type="button" class="turn" aria-label="{s("Next figure")}">→</button></span></div></div>'''
+    return card, show, f'''<dialog id="f{f["id"]}" aria-label="{e(n["title"])}"><div class="shut"><button type="button" aria-label="{s("Close")}">×</button></div><div class="fig">
+<div class="pic"><img src="{src}" alt="{alt}" loading="lazy"></div>
 <div class="txt"><p class="kind">{e(kind)} · {s("AEA list of")} {f["list_year"]}</p>
-<h2 class="t"><a href="#f{f["id"]}">{e(n["title"])}</a></h2>
+<h3 class="t">{e(n["title"])}</h3>
 <p>{e(n["message"])}</p>
 <ul>{"".join(f"<li>{e(w)}</li>" for w in n["why"])}</ul>
 <p class="chg"><b>{s("Change first:")}</b> {e(n["change"])}</p>{differs}
 <p class="cite"><b>{s("Design after")} {e(f["figure"])}{s(" of")}</b> {cite}<br>{link(f["aea_page"], s("Original chart at the AEA"))}{pack}</p></div>
-<details class="code" data-box><summary>{s("Stata code")}</summary><div class="bar"><button type="button" class="copy">{s("Copy")}</button><a href="{root}{f["do_file"]}" download>{s("Download")} {f["id"]}.do</a></div><pre><code>{e((R / f["do_file"]).read_text())}</code></pre></details>
-</article>'''
+<div class="code" data-box><h4>{s("Stata code")}</h4><div class="bar"><button type="button" class="copy">{s("Copy")}</button><a href="{root}{f["do_file"]}" download>{s("Download")} {f["id"]}.do</a></div><pre><code>{e((R / f["do_file"]).read_text())}</code></pre></div>
+</div></dialog>'''
 
 
 def steps(zh):
@@ -74,14 +80,16 @@ def write(zh):
     if zh:
         for a, b in ZH["page"]:      # the English sentence of page.html, then the Chinese one
             assert out.count(a) == 1, (out.count(a), a); out = out.replace(a, b)
-    opts = "".join(f'<button type="button" class="chip" data-t="{t["slug"]}" aria-pressed="false">{e(ZH["types"][t["slug"]] if zh else t["name"])} <i>{len(t["figures"])}</i></button>' for t in types)
+    opts = "".join(f'<option value="{t["slug"]}">{e(ZH["types"][t["slug"]] if zh else t["name"])} ({len(t["figures"])})</option>' for t in types)
     s = (lambda x: ZH["cards"][x]) if zh else (lambda x: x)
-    for k, v in {"NAME": e(SITE["name"]), "TAGLINE": e(SITE["tagline_zh" if zh else "tagline"]), "TITLE": e(SITE["tagline_zh" if zh else "tagline"].rstrip(".。")), "SELF": SITE["url"] + ("zh/" if zh else ""), "URL": SITE["url"], "ROOT": "../" if zh else "", "LANG": "zh-CN" if zh else "en",
-                 "ZH": "zh/" if zh else "", "LANGS": '<a href="../" lang="en">EN</a><span>中文</span>' if zh else '<span>EN</span><a href="zh/" lang="zh-CN">中文</a>', "N": str(len(F)), "YEARS": yrs.replace(" to ", " 至 ") if zh else yrs, "CHIPS": opts,
-                 "ONE": s(" figure"), "MANY": s(" figures"), "COPY": s("Copy"), "COPIED": s("Copied"), "PRESS": s("Press Ctrl+C"), "STEPS": steps(zh), "PLAY": s("Play"), "PAUSE": s("Pause"),
-                 "YOPTS": "".join(f"<option>{y}</option>" for y in sorted({f["list_year"] for f in F}, reverse=True)), "ZIP_KB": f"{len(buf.getvalue()) / 1000:.0f}"}.items():
+    tag, end = (e(SITE[k + ("_zh" if zh else "")]) for k in ("tagline", "tagline_end")); assert tag.endswith(end)
+    cards, shows, dialogs = zip(*(figure(f, zh) for f in F))
+    for k, v in {"NAME": e(SITE["name"]), "TAGLINE": tag.replace(end, f"<em>{end}</em>"), "TITLE": e(SITE["tagline_zh" if zh else "tagline"].rstrip(".。")), "SELF": SITE["url"] + ("zh/" if zh else ""), "URL": SITE["url"], "ROOT": "../" if zh else "", "LANG": "zh-CN" if zh else "en",
+                 "ZH": "zh/" if zh else "", "LANGS": '<a href="../" lang="en">EN</a> / <span>中文</span>' if zh else '<span>EN</span> / <a href="zh/" lang="zh-CN">中文</a>', "N": str(len(F)), "YEARS": yrs.replace(" to ", " 至 ") if zh else yrs, "TOPTS": opts, "SPAN": yrs.replace(" to ", "–"),
+                 "COPY": s("Copy"), "COPIED": s("Copied"), "PRESS": s("Press Ctrl+C"), "STEPS": steps(zh), "SHOW": shows[0], "PLAY": s("Play"), "PAUSE": s("Pause"),
+                 "YOPTS": "".join(f"<option>{y}</option>" for y in sorted({f["list_year"] for f in F}, reverse=True))}.items():
         out = out.replace("{{" + k + "}}", v)
-    assert not re.search(r"\{\{(?!CARDS)[A-Z]", out); out = out.replace("{{CARDS}}", "\n".join(card(f, zh) for f in F))
+    assert not re.search(r"\{\{(?!CARDS|DIALOGS)[A-Z]", out); out = out.replace("{{CARDS}}", "\n".join(cards)).replace("{{DIALOGS}}", "\n".join(dialogs))
     (R / ("zh/index.html" if zh else "index.html")).write_text(out); return out
 
 

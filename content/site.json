@@ -2,5 +2,7 @@
  "name": "Figure Out",
  "tagline": "How the best charts in economics are made.",
  "tagline_zh": "经济学里最好的图是怎么画出来的。",
- "url": "https://zhurt0.github.io/figure-out/"
+ "url": "https://zhurt0.github.io/figure-out/",
+ "tagline_end": "are made.",
+ "tagline_end_zh": "是怎么画出来的。"
 }

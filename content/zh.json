@@ -33,10 +33,13 @@
   "Copied": "已复制",
   "Press Ctrl+C": "请按 Ctrl+C",
   "Download": "下载",
-  " figure": " 张图",
-  " figures": " 张图",
   "Play": "播放",
-  "Pause": "暂停"
+  "Pause": "暂停",
+  "View code": "查看代码",
+  "Made-up data": "虚构数据",
+  "Previous figure": "上一张图",
+  "Next figure": "下一张图",
+  "Close": "关闭"
  },
  "page": [
   [
@@ -44,16 +47,12 @@
    "AEA 每年精选图表榜单中的 {{N}} 种图形设计，全部用 Stata 和虚构数据重画：可以直接复制代码，也可以把 skill 交给你的 AI 助手。"
   ],
   [
-   "Give it to your AI agent",
-   "交给你的 AI 助手"
-  ],
-  [
    "Download the skill",
    "下载 skill"
   ],
   [
-   "read it first",
-   "先看内容"
+   "Read the skill first",
+   "先看 skill 内容"
   ],
   [
    "Search a design, an author, a topic",
@@ -74,14 +73,6 @@
   [
    "Kind of figure",
    "图形类型"
-  ],
-  [
-   ">All <i>{{N}}</i>",
-   ">全部 <i>{{N}}</i>"
-  ],
-  [
-   "No figure matches. Try one word, or choose all kinds and years.",
-   "没有符合的图。可以只输入一个词，或选择全部类型和年份。"
   ],
   [
    "All programs ran in Stata 18 under <code>version 15</code>. Lists:",
@@ -112,10 +103,6 @@
    "同一组虚构估计值，画七次。每一步只改一件事，改动的代码行有标记。−1 处的圆圈没有区间：它是基期，设定为零，其他各期都和它比较。"
   ],
   [
-   "› Useful links",
-   "› 实用链接"
-  ],
-  [
    "Other sites",
    "其他网站"
   ],
@@ -124,12 +111,32 @@
    "字体："
   ],
   [
-   "Paste into a terminal:",
-   "粘贴到终端："
-  ],
-  [
    "The folder is for Claude Code; for another agent, change it.",
    "这是 Claude Code 的文件夹，其他 AI 助手请自行更换。"
+  ],
+  [
+   "Browse charts ↓",
+   "浏览图表 ↓"
+  ],
+  [
+   "Or give it to your AI agent: paste into a terminal",
+   "或者交给你的 AI 助手：粘贴到终端"
+  ],
+  [
+   "Chart library<",
+   "图库<"
+  ],
+  [
+   "All types",
+   "全部类型"
+  ],
+  [
+   "Show all {{N}} charts",
+   "显示全部 {{N}} 张图"
+  ],
+  [
+   "No figure matches. Try one word, or choose all types and years.",
+   "没有符合的图。可以只输入一个词，或选择全部类型和年份。"
   ]
  ]
 }
