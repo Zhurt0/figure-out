@@ -45,10 +45,7 @@ def figure(f, zh):
     differs = f"""<p class="chg"><b>{s("Not as in the original:")}</b> {e(n["differs"])}</p>""" if n["differs"] else ""
     src, alt = root + pic(f"png/{f['id']}.png"), e(n["title"]) + s(", drawn with made-up data")
     card = f'''<a class="card" href="#f{f["id"]}" data-t="{f["type"]}" data-y="{f["list_year"]}" data-w="{e(words)}"><h3>{e(n["title"])}</h3><span class="shot"><img src="{src}" alt="{alt}" loading="lazy"></span><span class="kind">{e(kind)} · {f["list_year"]}</span></a>'''
-    show = f'''<div class="show" id="show"><div class="head"><span class="no">Fig. {f["id"]}</span><h2>{e(n["title"])}</h2><a class="view" href="#c{f["id"]}">{s("View code")}</a></div>
-<a class="shot" href="#f{f["id"]}"><img src="{src}" alt="{alt}"></a>
-<div class="foot"><em>{s("Made-up data")}</em><span class="pos" aria-live="polite">01 / {len(F)}</span><span><button type="button" class="turn" aria-label="{s("Previous figure")}">←</button><button type="button" class="turn" aria-label="{s("Next figure")}">→</button></span></div></div>'''
-    return card, show, f'''<dialog id="f{f["id"]}" aria-label="{e(n["title"])}"><div class="shut"><button type="button" aria-label="{s("Close")}">×</button></div><div class="fig">
+    return card, f'''<dialog id="f{f["id"]}" aria-label="{e(n["title"])}"><div class="shut"><button type="button" aria-label="{s("Close")}">×</button></div><div class="fig">
 <div class="pic"><img src="{src}" alt="{alt}" loading="lazy"></div>
 <div class="txt"><p class="kind">{e(kind)} · {s("AEA list of")} {f["list_year"]}</p>
 <h3 class="t">{e(n["title"])}</h3>
@@ -61,8 +58,8 @@ def figure(f, zh):
 
 
 def steps(zh):
-    """The seven steps from Stata's default to a finished figure: what is shown is the code of steps/<k>.do that drew steps/<k>.png."""
-    root, z = ("../", "_zh") if zh else ("", ""); L = json.loads((C / "steps.json").read_text()); pics = says = nav = ""; old = []
+    """The seven steps from Stata's default to a finished figure, and the window with their code: the code of steps/<k>.do that drew steps/<k>.png."""
+    root, z = ("../", "_zh") if zh else ("", ""); L = json.loads((C / "steps.json").read_text()); pics = says = nav = codes = ""; old = []
     c, s_ = next(f for f in F if f["id"] == "2026-01"), (lambda x: ZH["cards"][x]) if zh else (lambda x: x)      # the design that the steps end in
     for k, s in enumerate(L, 1):
         new = (R / "steps" / f"{k}.do").read_text().split("* THE FIGURE\n")[1].split("graph export")[0].strip().split("\n")
@@ -70,9 +67,11 @@ def steps(zh):
         same = {i for b in difflib.SequenceMatcher(None, flat(old), flat(new), False).get_matching_blocks() for i in range(b.b, b.b + b.size)}
         code = "".join(f"<span{'' if k == 1 or i in same else ' class="new"'}>{e(x)}</span>" for i, x in enumerate(new)); old = new; on = ' class="on"' if k == 1 else ""
         pics += f'<img{on} src="{root}{pic(f"steps/{k}.png")}" width="1300" height="945" alt="{e(s["title" + z])}">'
-        says += f'<div{on}><h3>{k}. {e(s["title" + z])}</h3><p>{e(s["why" + z])}</p><pre><code>{code}</code></pre></div>'
+        says += f'<p{on}><b>{k}. {e(s["title" + z])}{"：" if zh else "."}</b> {e(s["why" + z])}</p>'
+        codes += f'<h4 id="step-{k}">{k}. {e(s["title" + z])}</h4><p>{e(s["why" + z])}</p><pre><code>{code}</code></pre>\n'
         nav += f'<button type="button" data-k aria-label="{k}. {e(s["title" + z])}"{' aria-current="step"' if k == 1 else ""}>{k}</button>'
-    return f'<div class="nav"><button type="button" class="play">{{{{PLAY}}}}</button>{nav}</div>\n<div class="stage"><div class="pics">{pics}</div><div class="says">{says}</div></div>\n<p class="cite"><b>{s_("Design after")} <a href="#f{c["id"]}">{e(c["figure"])}</a>{s_(" of")}</b> {e(c["citation"])} {link(c["doi"], e(c["doi"].replace("https://doi.org/", "doi:")))}</p>'
+    show = f'<div class="pics">{pics}</div>\n<div class="says">{says}</div>\n<div class="nav"><button type="button" class="play">{{{{PLAY}}}}</button>{nav}<em>{s_("Made-up data")}</em></div>'
+    return show, codes + f'<p class="cite"><b>{s_("Design after")} <a href="#f{c["id"]}">{e(c["figure"])}</a>{s_(" of")}</b> {e(c["citation"])} {link(c["doi"], e(c["doi"].replace("https://doi.org/", "doi:")))}</p>'
 
 
 def write(zh):
@@ -83,10 +82,10 @@ def write(zh):
     opts = "".join(f'<option value="{t["slug"]}">{e(ZH["types"][t["slug"]] if zh else t["name"])} ({len(t["figures"])})</option>' for t in types)
     s = (lambda x: ZH["cards"][x]) if zh else (lambda x: x)
     tag, end = (e(SITE[k + ("_zh" if zh else "")]) for k in ("tagline", "tagline_end")); assert tag.endswith(end)
-    cards, shows, dialogs = zip(*(figure(f, zh) for f in F))
+    show, codes = steps(zh); cards, dialogs = zip(*(figure(f, zh) for f in F))
     for k, v in {"NAME": e(SITE["name"]), "TAGLINE": tag.replace(end, f"<em>{end}</em>"), "TITLE": e(SITE["tagline_zh" if zh else "tagline"].rstrip(".。")), "SELF": SITE["url"] + ("zh/" if zh else ""), "URL": SITE["url"], "ROOT": "../" if zh else "", "LANG": "zh-CN" if zh else "en",
                  "ZH": "zh/" if zh else "", "LANGS": '<a href="../" lang="en">EN</a> / <span>中文</span>' if zh else '<span>EN</span> / <a href="zh/" lang="zh-CN">中文</a>', "N": str(len(F)), "YEARS": yrs.replace(" to ", " 至 ") if zh else yrs, "TOPTS": opts, "SPAN": yrs.replace(" to ", "–"),
-                 "COPY": s("Copy"), "COPIED": s("Copied"), "PRESS": s("Press Ctrl+C"), "STEPS": steps(zh), "SHOW": shows[0], "PLAY": s("Play"), "PAUSE": s("Pause"),
+                 "COPY": s("Copy"), "COPIED": s("Copied"), "PRESS": s("Press Ctrl+C"), "STEPS": show, "STEPCODE": codes, "VIEW": s("View code"), "CLOSE": s("Close"), "PLAY": s("Play"), "PAUSE": s("Pause"),
                  "YOPTS": "".join(f"<option>{y}</option>" for y in sorted({f["list_year"] for f in F}, reverse=True))}.items():
         out = out.replace("{{" + k + "}}", v)
     assert not re.search(r"\{\{(?!CARDS|DIALOGS)[A-Z]", out); out = out.replace("{{CARDS}}", "\n".join(cards)).replace("{{DIALOGS}}", "\n".join(dialogs))
