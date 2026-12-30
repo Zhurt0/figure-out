@@ -47,7 +47,7 @@ h2 { font: 700 1.6rem/1.25 var(--serif); margin-bottom: 10px;  color: var(--navy
 .nav button[aria-current="step"] { background: var(--navy); border-color: var(--navy); color: #fff; }
 .nav .play { border-color: var(--navy); color: var(--navy); font-weight: 600; min-width: 6.5em; }
 .pics, .says { display: grid; min-width: 0; }
-.pics > *, .says > * { grid-area: 1 / 1; opacity: 0; visibility: hidden; transition: opacity .5s, visibility .5s; min-width: 0; }
+.pics > *, .says > * { grid-area: 1 / 1; opacity: 0; visibility: hidden; transition: opacity .3s, visibility .3s; min-width: 0; }
 .pics > .on, .says > .on { opacity: 1; visibility: visible; }
 .pics img { width: 100%; height: auto; display: block; mix-blend-mode: multiply; }
 .says { margin-top: 8px; font-size: .95rem; } .says b { color: var(--navy); }
@@ -158,8 +158,9 @@ footer .in { border-top: 1px solid var(--rule); padding: 26px 0 56px; } footer {
   /* the seven steps: they play once when they come into view, and stop when the reader takes over */
   var S = document.getElementById('steps'), nav = [].slice.call(S.querySelectorAll('.nav [data-k]')), play = S.querySelector('.play'), view = S.querySelector('.view'), last = nav.length - 1, k = 0, timer = 0;
   function step(n) { k = n; view.href = '#step-' + (n + 1); nav.forEach(function (b, i) { if (i === n) b.setAttribute('aria-current', 'step'); else b.removeAttribute('aria-current'); }); ['.pics', '.says'].forEach(function (c) { [].forEach.call(S.querySelector(c).children, function (x, i) { x.classList.toggle('on', i === n); }); }); }
-  function stop() { clearInterval(timer); timer = 0; play.textContent = '{{PLAY}}'; }
-  function start() { if (k === last) step(0); play.textContent = '{{PAUSE}}'; timer = setInterval(function () { step(k + 1); if (k === last) stop(); }, 4000); }
+  function stop() { clearTimeout(timer); timer = 0; play.textContent = '{{PLAY}}'; }
+  function start() { if (k === last) step(0); play.textContent = '{{PAUSE}}'; next(); }
+  function next() { timer = setTimeout(function () { step(k + 1); if (k === last) stop(); else next(); }, 1000 + S.querySelector('.says .on').textContent.length * (document.documentElement.lang === 'en' ? 15 : 45)); }   // a longer text stays longer
   view.onclick = stop;
   play.onclick = function () { if (timer) stop(); else start(); };
   nav.forEach(function (b, i) { b.onclick = function () { stop(); step(i); }; });
